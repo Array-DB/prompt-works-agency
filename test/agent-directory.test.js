@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createFoundation,AgentDirectory,parseAgentDefinition,createStudio} from '../src/agency/index.js';
+const manager={selectStartup:()=> 'mock',parseTarget:()=>({}),complete:async()=>({text:'{"type":"finish","answer":"ok"}'})};
+function setup(t){const root=mkdtempSync(join(tmpdir(),'directory-'));const f=createFoundation({schemaVersion:1},{manager,lifecycleFile:join(root,'agents.db')});const d=new AgentDirectory(f,{file:join(root,'directory.db')});t.after(async()=>{d.close();await f.close();rmSync(root,{recursive:true,force:true});});return {f,d,root};}
+const profile={id:'researcher',instructions:'Research',tools:[],role:'research'};
+test('JSON definition validation',()=>{assert.equal(parseAgentDefinition(JSON.stringify(profile)).role,'research');assert.throws(()=>parseAgentDefinition(JSON.stringify({...profile,tools:['shell']})));});
+test('restricted YAML definitions',()=>{assert.equal(parseAgentDefinition('id: researcher\ninstructions: Research\nrole: research\ntools: []',{format:'yaml'}).id,'researcher');assert.throws(()=>parseAgentDefinition('id: a\nid: b',{format:'yaml'}));});
+test('proposal approval and lineage',t=>{const {d,f}=setup(t);const p=d.submit('assistant',profile);assert.throws(()=>d.approve(p.id));d.approve(p.id,{confirm:true});assert.equal(d.lineage('researcher')[0].parent,'assistant');assert.equal(f.services.lifecycle.get('researcher').state,'active');});
+test('pending proposal persists',t=>{const {d,f,root}=setup(t);const p=d.submit('assistant',profile);const other=new AgentDirectory(f,{file:join(root,'directory.db')});try{assert.equal(other.get(p.id).state,'pending');other.reject(p.id,{confirm:true});assert.throws(()=>d.approve(p.id,{confirm:true}));}finally{other.close();}});
+test('persistent mailbox and lifecycle denial',t=>{const {d,f}=setup(t);d.send('assistant','developer','hello');assert.equal(d.inbox('developer')[0].body,'hello');f.services.lifecycle.transition('developer','suspended');assert.throws(()=>d.inbox('developer'));});
+test('inbox execution',async t=>{const {d}=setup(t);d.send('assistant','developer','hello');assert.equal((await d.runInbox('developer','review')).status,'completed');});
+test('generated proposal is persisted',async t=>{const root=mkdtempSync(join(tmpdir(),'gen-'));const f=createFoundation({schemaVersion:1},{manager:{...manager,complete:async()=>({text:JSON.stringify({id:'researcher',instructions:'Research',tools:[]})})},lifecycleFile:join(root,'a.db')});const d=new AgentDirectory(f,{file:join(root,'d.db')});try{assert.equal((await d.propose('assistant','research')).state,'pending');}finally{d.close();await f.close();rmSync(root,{recursive:true,force:true});}});
+test('persistent studio serves lifecycle state',async t=>{const root=mkdtempSync(join(tmpdir(),'studio-'));const token='a'.repeat(32);const s=createStudio({schemaVersion:1},{manager,token,lifecycleFile:join(root,'a.db'),queueFile:join(root,'q.db')});const {port}=await s.server.listen();try{s.services.lifecycle.transition('developer','suspended');const r=await fetch(`http://127.0.0.1:${port}/overview`,{headers:{authorization:'Bearer '+token}});assert.equal((await r.json()).agents.find(a=>a.id==='developer').state,'suspended');}finally{await s.server.close();await s.close();rmSync(root,{recursive:true,force:true});}});

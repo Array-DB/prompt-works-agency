@@ -1,0 +1,26 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: prompt-works-ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - prompt-works-ollama-data:/root/.ollama
+
+  qwen-bootstrap:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    restart: "no"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        until ollama list >/dev/null 2>&1; do sleep 2; done;
+        ollama list | grep -Fq 'qwen3:4b-instruct-2507-q4_K_M' || ollama pull qwen3:4b-instruct-2507-q4_K_M
+
+volumes:
+  prompt-works-ollama-data:
+    name: prompt-works-ollama-data

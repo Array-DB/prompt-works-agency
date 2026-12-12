@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {Agency,ProviderIntelligence} from '../src/agency/index.js';
+import {ProviderManager} from '../src/providers/manager.js';
+const route={id:'one',provider:'mock',model:'m',capabilities:['text'],inputRate:2,outputRate:4};
+const setup=(completeExact=async r=>({provider:r.provider,model:r.model,text:'ok',usage:{input_tokens:100,output_tokens:50}}),file)=>{const a=new Agency({manager:{selectStartup:x=>x,parseTarget:x=>x,completeExact}});const p=new ProviderIntelligence(a,{file});p.register(route);return p;};
+test('route validation and capabilities',()=>{const p=setup();assert.throws(()=>p.register(route));assert.equal(p.eligible('assistant',['vision']).length,0);p.close();});
+test('strict provider path bypasses manager fallback',async()=>{const m=Object.create(ProviderManager.prototype);m.providers=new Map([['mock',{isConfigured:()=>true,complete:async()=>({text:'ok'})}]]);assert.equal((await m.completeExact({provider:'mock',model:'m'})).model,'m');});
+test('fallback only uses eligible routes',async()=>{const calls=[];const p=setup(async r=>{calls.push(r.model);if(r.model==='m')throw Object.assign(Error('unavailable'),{status:503});return {...r,text:'ok'};});p.register({...route,id:'two',model:'n',capabilities:['vision']});p.register({...route,id:'three',model:'o'});await p.run('assistant','hi',{required:['text'],fallback:true});assert.deepEqual(calls,['m','o']);p.close();});
+test('health excludes failed routes and redacts errors',async()=>{const p=setup();await p.probe('one',()=>{throw Error('secret');});assert.equal(p.eligible('assistant').length,0);assert.ok(!JSON.stringify(p.diagnostics()).includes('secret'));p.close();});
+test('persistent accounting survives restart',async()=>{const d=mkdtempSync(join(tmpdir(),'provider-'));try{const file=join(d,'usage.db');let p=setup(undefined,file);await p.run('assistant','hi');p.close();p=setup(undefined,file);assert.equal(p.metrics()[0].estimatedUSD,.0004);p.close();}finally{rmSync(d,{recursive:true,force:true});}});
+test('failed attempts retain unknown cost',async()=>{const p=setup(async()=>{throw Error('secret');});await assert.rejects(p.run('assistant','hi'));assert.equal(p.metrics()[0].estimatedUSD,null);assert.equal(p.metrics()[0].completed,0);p.close();});
+test('agent preference does not override capabilities',()=>{const p=setup();p.register({...route,id:'two',capabilities:['vision']});p.prefer('assistant','two');assert.equal(p.eligible('assistant')[0].id,'two');assert.equal(p.eligible('assistant',['text'])[0].id,'one');p.close();});
+test('mismatched model is rejected and not priced',async()=>{const p=setup(async()=>({provider:'mock',model:'other'}));await assert.rejects(p.run('assistant','hi'),/mismatch/);assert.equal(p.metrics()[0].pricedAttempts,0);p.close();});

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAgency, SecretBroker, ScopedWorkspace, UsageBudget, InferenceBudget} from '../src/agency/index.js';
+import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+test('secret grants are scoped and revocable',async()=>{const b=new SecretBroker();b.set('key','test');await assert.rejects(b.use('worker','key',x=>x),/denied/);b.grant('worker','key');assert.equal(await b.use('worker','key',x=>x.length),4);b.revoke('worker','key');await assert.rejects(b.use('worker','key',x=>x),/denied/);b.clear();});
+test('workspace exact grants deny other files',async()=>{const dir=await mkdtemp(join(tmpdir(),'pw-scope-'));try{await writeFile(join(dir,'a'),'ok');await writeFile(join(dir,'b'),'private');const w=new ScopedWorkspace(dir,{paths:['a']});assert.equal(await w.read('a'),'ok');await assert.rejects(w.read('b'),/denied/);}finally{await rm(dir,{recursive:true,force:true});}});
+test('direct agent tool invocation requires profile grant',async()=>{const a=createAgency({allowedTools:['read']});a.requireToolProfiles();a.tools.register({id:'read',validate:()=>true,execute:()=>42});await assert.rejects(a.invokeTool('read',{}, {agent:'assistant'}),/permission denied/);a.agents.register({id:'worker',instructions:'test',tools:['read']});assert.equal(await a.invokeTool('read',{}, {agent:'worker'}),42);});
+test('failed inference locks budget',async()=>{const a=createAgency({manager:{selectStartup:()=>'',parseTarget:()=>({}),complete:async()=>{throw Error('offline');}}});const b=new InferenceBudget({budget:new UsageBudget({maxTokens:10,maxMicroUSD:10}),estimate:()=>({tokens:2,microUSD:1})});a.setInferenceBudget(b);await assert.rejects(a.run('assistant','test'),/offline/);assert.equal(b.snapshot().locked,true);});
+test('reservation cannot be settled twice',()=>{const b=new InferenceBudget({budget:new UsageBudget({maxTokens:10,maxMicroUSD:10}),estimate:()=>({tokens:2,microUSD:1})});const r=b.reserve({});b.settle(r,{input_tokens:1,output_tokens:1});assert.throws(()=>b.settle(r,{input_tokens:1,output_tokens:1}),/Unknown/);});

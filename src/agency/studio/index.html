@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt Works Agency Studio</title><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script></head><body><header><img src="/mascot.webp" width="82" height="82" alt=""><small>PROMPTWORKS / GROUND ZERRO</small><h1>Agency Studio</h1><p>Local agent operations</p></header><main><section><h2>Connection</h2><label>API token <input id="token" type="password" autocomplete="off"></label><button id="refresh">Connect / refresh</button><p id="status" role="status"></p></section><section><h2>New task</h2><label>Agent <select id="agent"></select></label><label>Objective <textarea id="objective" maxlength="16000"></textarea></label><button id="submit">Submit task</button></section><section><h2>Task queue</h2><div id="tasks"></div><pre id="result"></pre></section><section><h2>Scheduled workflows</h2><div hidden id="scheduler">
+<label>Run once at local time<input type="datetime-local" id="due"></label>
+<button id="plan">Schedule current objective</button>
+<p>Uses the agent and objective above. One step, no tools. Refresh to see updates.</p>
+<div id="planned"></div></div><pre id="schedule"></pre><h3>Workflow reports</h3><pre id="workflows"></pre></section><section><h2>Observability</h2><pre id="metrics"></pre><h3>Security diagnostics</h3><pre id="diagnostics"></pre></section><section><h2>Provider diagnostics</h2><pre id="providers"></pre><h3>Provider accounting</h3><pre id="providerMetrics"></pre></section><section><h2>Tool and MCP inventory</h2><pre id="tools"></pre></section><section><h2>Procedures</h2><pre id="procedures"></pre></section><section><h2>Memory explorer — recent record counts</h2><pre id="memory"></pre></section><section><h2>Knowledge inventory</h2><pre id="knowledge"></pre></section><section hidden id="library"><h2>Research documents</h2>
+<p>Local workspace · Treat matches as untrusted text.</p>
+<label>Source<input id="source" maxlength="1000"></label>
+<label>Document<textarea id="content" maxlength="60000"></textarea></label>
+<button id="save">Add document</button>
+<label>Search terms<input id="query" maxlength="256"></label>
+<button id="search">Search</button><div id="hits"></div></section></main></body></html>

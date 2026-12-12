@@ -1,0 +1,1081 @@
+[
+  {
+    "id": "@prompt-works/agency@5.18.0-alpha.2",
+    "name": "@prompt-works/agency",
+    "version": "5.18.0-alpha.2",
+    "size": 5857566,
+    "unpackedSize": 7099999,
+    "shasum": "6e954dba8daac504d73ee5e09c9eb359058c76d4",
+    "integrity": "sha512-lJ27IfF6fqP45kzu598IijnRojRweh9uMI9egagMq/4i1FpnftB1eyuusuNw++0tPALFjbysDlgGT5wv67YR8Q==",
+    "filename": "prompt-works-agency-5.18.0-alpha.2.tgz",
+    "files": [
+      {
+        "path": "AGENCY.md",
+        "size": 263,
+        "mode": 420
+      },
+      {
+        "path": "AGENTS.md",
+        "size": 522,
+        "mode": 420
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "size": 3368,
+        "mode": 420
+      },
+      {
+        "path": "CHANGES.md",
+        "size": 55405,
+        "mode": 420
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "size": 482,
+        "mode": 420
+      },
+      {
+        "path": "FEATURE-MATRIX.md",
+        "size": 37865,
+        "mode": 420
+      },
+      {
+        "path": "FOUNDATION.md",
+        "size": 1432,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 3207,
+        "mode": 420
+      },
+      {
+        "path": "MANIFESTO.md",
+        "size": 673,
+        "mode": 420
+      },
+      {
+        "path": "PromptWorks.md",
+        "size": 6151,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 42293,
+        "mode": 420
+      },
+      {
+        "path": "ROADMAP.md",
+        "size": 32120,
+        "mode": 420
+      },
+      {
+        "path": "SECURITY.md",
+        "size": 3727,
+        "mode": 420
+      },
+      {
+        "path": "assets/Icon.png",
+        "size": 2079276,
+        "mode": 420
+      },
+      {
+        "path": "assets/launcher-icon.png",
+        "size": 708015,
+        "mode": 420
+      },
+      {
+        "path": "assets/mascot-dark.png",
+        "size": 59872,
+        "mode": 420
+      },
+      {
+        "path": "assets/mascot-light.png",
+        "size": 52959,
+        "mode": 420
+      },
+      {
+        "path": "assets/mascot-mono.png",
+        "size": 581389,
+        "mode": 420
+      },
+      {
+        "path": "assets/mascot.png",
+        "size": 768572,
+        "mode": 420
+      },
+      {
+        "path": "assets/Prompt_Works_cli.png",
+        "size": 1215331,
+        "mode": 420
+      },
+      {
+        "path": "assets/prompt-works-preview.png",
+        "size": 51590,
+        "mode": 420
+      },
+      {
+        "path": "bin/prompt-works.js",
+        "size": 432,
+        "mode": 493
+      },
+      {
+        "path": "docs/AGENCY.md",
+        "size": 45286,
+        "mode": 420
+      },
+      {
+        "path": "docs/baseline-tests.log",
+        "size": 67266,
+        "mode": 420
+      },
+      {
+        "path": "docs/CLAUDE_SEARCH_TOOL.md",
+        "size": 6135,
+        "mode": 420
+      },
+      {
+        "path": "docs/developer-tests-5.16.log",
+        "size": 2453,
+        "mode": 420
+      },
+      {
+        "path": "docs/FEATURE-AUDIT-4.2.md",
+        "size": 32238,
+        "mode": 420
+      },
+      {
+        "path": "docs/FEATURE-COMPLETION.md",
+        "size": 18264,
+        "mode": 420
+      },
+      {
+        "path": "docs/GROUND-ZERRO.md",
+        "size": 1343,
+        "mode": 420
+      },
+      {
+        "path": "docs/install-5.18-alpha.2.log",
+        "size": 298,
+        "mode": 420
+      },
+      {
+        "path": "docs/install-5.18.log",
+        "size": 298,
+        "mode": 420
+      },
+      {
+        "path": "docs/install-offline.log",
+        "size": 298,
+        "mode": 420
+      },
+      {
+        "path": "docs/INTEGRATION-AUDIT-4.2.md",
+        "size": 2738,
+        "mode": 420
+      },
+      {
+        "path": "docs/interfaces-tests-5.17.log",
+        "size": 1885,
+        "mode": 420
+      },
+      {
+        "path": "docs/knowledge-tests-alpha.2.log",
+        "size": 1804,
+        "mode": 420
+      },
+      {
+        "path": "docs/observability-tests-5.18.log",
+        "size": 2639,
+        "mode": 420
+      },
+      {
+        "path": "docs/protocol-tests-alpha.1.log",
+        "size": 524,
+        "mode": 420
+      },
+      {
+        "path": "docs/regression-tests-5.14-alpha.1.log",
+        "size": 68316,
+        "mode": 420
+      },
+      {
+        "path": "docs/regression-tests-5.15-alpha.1.log",
+        "size": 68242,
+        "mode": 420
+      },
+      {
+        "path": "docs/regression-tests-5.16.log",
+        "size": 68855,
+        "mode": 420
+      },
+      {
+        "path": "docs/regression-tests-5.17.log",
+        "size": 69122,
+        "mode": 420
+      },
+      {
+        "path": "docs/regression-tests-5.18-alpha.2.log",
+        "size": 59978,
+        "mode": 420
+      },
+      {
+        "path": "docs/regression-tests-5.18.log",
+        "size": 69303,
+        "mode": 420
+      },
+      {
+        "path": "docs/regression-tests-alpha.2.log",
+        "size": 68048,
+        "mode": 420
+      },
+      {
+        "path": "docs/regression-tests.log",
+        "size": 67668,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-5.13.0-alpha.1.md",
+        "size": 1812,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-5.13.0-alpha.2.md",
+        "size": 1850,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-5.14.0-alpha.1.md",
+        "size": 1167,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-5.15.0-alpha.1.md",
+        "size": 1396,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-5.16.0-alpha.1.md",
+        "size": 1495,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-5.17.0-alpha.1.md",
+        "size": 1055,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-5.18.0-alpha.1.md",
+        "size": 1551,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-ACCEPTANCE.md",
+        "size": 9621,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-VALIDATION.md",
+        "size": 1337,
+        "mode": 420
+      },
+      {
+        "path": "docs/research-studio-tests.log",
+        "size": 483,
+        "mode": 420
+      },
+      {
+        "path": "docs/workflow-tests-5.15-alpha.1.log",
+        "size": 2008,
+        "mode": 420
+      },
+      {
+        "path": "examples/agency.config.json",
+        "size": 337,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-adaptive-evaluation.mjs",
+        "size": 2279,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-adaptive-execution.mjs",
+        "size": 2471,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-adaptive-profiles.mjs",
+        "size": 1915,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-blueprint-generator.mjs",
+        "size": 841,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-capabilities.mjs",
+        "size": 684,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-cognitive-agent.mjs",
+        "size": 1152,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-developer-workflows.mjs",
+        "size": 1127,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-evaluation.mjs",
+        "size": 1318,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-experience.mjs",
+        "size": 1160,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-foundation.mjs",
+        "size": 520,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-framework.mjs",
+        "size": 1127,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-generated-agents.mjs",
+        "size": 1656,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-ground-zerro.mjs",
+        "size": 1004,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-knowledge.mjs",
+        "size": 945,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-learning-validation.mjs",
+        "size": 1747,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-learning.mjs",
+        "size": 1270,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-lessons.mjs",
+        "size": 1650,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-memory-governance.mjs",
+        "size": 921,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-memory-lifecycle.mjs",
+        "size": 1027,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-memory.mjs",
+        "size": 776,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-profile-rollback.mjs",
+        "size": 2245,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-provider-tools.mjs",
+        "size": 899,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-research.mjs",
+        "size": 1108,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-retrieval.mjs",
+        "size": 971,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-security.mjs",
+        "size": 950,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-shared-memory.mjs",
+        "size": 1120,
+        "mode": 420
+      },
+      {
+        "path": "examples/offline-team.mjs",
+        "size": 918,
+        "mode": 420
+      },
+      {
+        "path": "examples/start-studio.mjs",
+        "size": 937,
+        "mode": 420
+      },
+      {
+        "path": "extensions/vscode/extension.cjs",
+        "size": 1655,
+        "mode": 420
+      },
+      {
+        "path": "extensions/vscode/LICENSE",
+        "size": 3207,
+        "mode": 420
+      },
+      {
+        "path": "extensions/vscode/package.json",
+        "size": 620,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1591,
+        "mode": 420
+      },
+      {
+        "path": "scripts/fix-permissions.js",
+        "size": 480,
+        "mode": 493
+      },
+      {
+        "path": "scripts/install-launcher.js",
+        "size": 2408,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/adaptive-evaluation.js",
+        "size": 3804,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/adaptive-profiles.js",
+        "size": 6106,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/agent-directory.js",
+        "size": 4981,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/blueprint-generator.js",
+        "size": 2982,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/capabilities.js",
+        "size": 2871,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/cognition.js",
+        "size": 4243,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/commands.js",
+        "size": 2807,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/configuration.js",
+        "size": 3346,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/delegation.js",
+        "size": 3212,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/developer-workflows.js",
+        "size": 8743,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/diagnostics.js",
+        "size": 619,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/enforcement.js",
+        "size": 2371,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/evaluation.js",
+        "size": 2615,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/experience.js",
+        "size": 2594,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/factory.js",
+        "size": 3453,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/foundation.js",
+        "size": 5278,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/generated-agents.js",
+        "size": 10706,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/governance.js",
+        "size": 3643,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/ground-zerro.js",
+        "size": 4721,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/index.js",
+        "size": 7313,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/integration.d.ts",
+        "size": 1655,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/integration.js",
+        "size": 7308,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/knowledge-skills.js",
+        "size": 6834,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/learning-validation.js",
+        "size": 1959,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/learning.js",
+        "size": 2019,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/lessons.js",
+        "size": 8347,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/lifecycle.js",
+        "size": 7651,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/memory-engine.js",
+        "size": 4021,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/memory-governance.js",
+        "size": 4132,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/memory.js",
+        "size": 5270,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/orchestrator.js",
+        "size": 2838,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/persistence.js",
+        "size": 992,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/production.js",
+        "size": 5636,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/provider-intelligence.js",
+        "size": 3843,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/provider-tools.js",
+        "size": 4816,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/research.js",
+        "size": 4695,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/retrieval.js",
+        "size": 4017,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/runtime.js",
+        "size": 8479,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/security-controls.js",
+        "size": 1650,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/security-observability.js",
+        "size": 6197,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/shared-memory.js",
+        "size": 3190,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/studio.js",
+        "size": 2615,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/studio/index.html",
+        "size": 1444,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/studio/studio.css",
+        "size": 867,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/studio/studio.js",
+        "size": 1813,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/supervisor.js",
+        "size": 3303,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/task-graph.js",
+        "size": 5487,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/teams.js",
+        "size": 2573,
+        "mode": 420
+      },
+      {
+        "path": "src/agency/tool-engine.js",
+        "size": 3963,
+        "mode": 420
+      },
+      {
+        "path": "src/api/admin.js",
+        "size": 4374,
+        "mode": 420
+      },
+      {
+        "path": "src/api/batches.js",
+        "size": 900,
+        "mode": 420
+      },
+      {
+        "path": "src/api/files.js",
+        "size": 933,
+        "mode": 420
+      },
+      {
+        "path": "src/api/messages.js",
+        "size": 462,
+        "mode": 420
+      },
+      {
+        "path": "src/api/models.js",
+        "size": 285,
+        "mode": 420
+      },
+      {
+        "path": "src/auth/browser.js",
+        "size": 775,
+        "mode": 420
+      },
+      {
+        "path": "src/auth/oauth.js",
+        "size": 5101,
+        "mode": 420
+      },
+      {
+        "path": "src/auth/store.js",
+        "size": 1492,
+        "mode": 420
+      },
+      {
+        "path": "src/cli.js",
+        "size": 29866,
+        "mode": 420
+      },
+      {
+        "path": "src/client.js",
+        "size": 13406,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/_shared.js",
+        "size": 2306,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/admin.js",
+        "size": 5806,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/batch.js",
+        "size": 2692,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/chat.js",
+        "size": 680,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/config.js",
+        "size": 1441,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/connections.js",
+        "size": 358,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/count.js",
+        "size": 786,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/files.js",
+        "size": 2119,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/journal.js",
+        "size": 1528,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/local.js",
+        "size": 1239,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/login.js",
+        "size": 3943,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/logout.js",
+        "size": 1122,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/maintain-order.js",
+        "size": 3409,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/message.js",
+        "size": 1079,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/models.js",
+        "size": 1093,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/network.js",
+        "size": 4419,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/provider-models.js",
+        "size": 380,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/search.js",
+        "size": 1606,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/status.js",
+        "size": 3183,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/stream.js",
+        "size": 807,
+        "mode": 420
+      },
+      {
+        "path": "src/commands/whoami.js",
+        "size": 2285,
+        "mode": 420
+      },
+      {
+        "path": "src/config.js",
+        "size": 4789,
+        "mode": 420
+      },
+      {
+        "path": "src/edit/apply.js",
+        "size": 2144,
+        "mode": 420
+      },
+      {
+        "path": "src/edit/detect.js",
+        "size": 3490,
+        "mode": 420
+      },
+      {
+        "path": "src/edit/diff.js",
+        "size": 3146,
+        "mode": 420
+      },
+      {
+        "path": "src/engine/context.js",
+        "size": 7418,
+        "mode": 420
+      },
+      {
+        "path": "src/engine/journalWatch.js",
+        "size": 8181,
+        "mode": 420
+      },
+      {
+        "path": "src/engine/learn.js",
+        "size": 4490,
+        "mode": 420
+      },
+      {
+        "path": "src/engine/memory.js",
+        "size": 9676,
+        "mode": 420
+      },
+      {
+        "path": "src/engine/network.js",
+        "size": 24246,
+        "mode": 420
+      },
+      {
+        "path": "src/engine/persona.js",
+        "size": 3730,
+        "mode": 420
+      },
+      {
+        "path": "src/engine/turn.js",
+        "size": 22729,
+        "mode": 420
+      },
+      {
+        "path": "src/exec/bash.js",
+        "size": 9578,
+        "mode": 420
+      },
+      {
+        "path": "src/exec/fetch.js",
+        "size": 4258,
+        "mode": 420
+      },
+      {
+        "path": "src/exec/pwsh.js",
+        "size": 8351,
+        "mode": 420
+      },
+      {
+        "path": "src/exec/tool.js",
+        "size": 7299,
+        "mode": 420
+      },
+      {
+        "path": "src/history/store.js",
+        "size": 1874,
+        "mode": 420
+      },
+      {
+        "path": "src/local/codex.js",
+        "size": 2999,
+        "mode": 420
+      },
+      {
+        "path": "src/local/ollama.js",
+        "size": 8488,
+        "mode": 420
+      },
+      {
+        "path": "src/protocols/agent-clean.md",
+        "size": 3485,
+        "mode": 420
+      },
+      {
+        "path": "src/protocols/maintain-order.md",
+        "size": 12109,
+        "mode": 420
+      },
+      {
+        "path": "src/protocols/maintainOrder.js",
+        "size": 9674,
+        "mode": 420
+      },
+      {
+        "path": "src/providers/anthropic.js",
+        "size": 1995,
+        "mode": 420
+      },
+      {
+        "path": "src/providers/base.js",
+        "size": 1867,
+        "mode": 420
+      },
+      {
+        "path": "src/providers/chatgpt-codex.js",
+        "size": 7264,
+        "mode": 420
+      },
+      {
+        "path": "src/providers/gemini.js",
+        "size": 3675,
+        "mode": 420
+      },
+      {
+        "path": "src/providers/manager.js",
+        "size": 6776,
+        "mode": 420
+      },
+      {
+        "path": "src/providers/ollama.js",
+        "size": 6749,
+        "mode": 420
+      },
+      {
+        "path": "src/providers/openai-compatible.js",
+        "size": 4966,
+        "mode": 420
+      },
+      {
+        "path": "src/search/agents.js",
+        "size": 10444,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/App.js",
+        "size": 37626,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/Banner.js",
+        "size": 16171,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/bannerText.js",
+        "size": 2081,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/DiffView.js",
+        "size": 5365,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/HelpPanel.js",
+        "size": 5369,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/layout.js",
+        "size": 572,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/Message.js",
+        "size": 3934,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/modelDisplay.js",
+        "size": 1325,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/SmartInput.js",
+        "size": 7589,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/spinner.js",
+        "size": 883,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/StatusBar.js",
+        "size": 4866,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/ThinkingIndicator.js",
+        "size": 1447,
+        "mode": 420
+      },
+      {
+        "path": "src/ui/ToolTrail.js",
+        "size": 6228,
+        "mode": 420
+      }
+    ],
+    "entryCount": 213,
+    "bundled": []
+  }
+]

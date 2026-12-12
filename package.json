@@ -1,0 +1,88 @@
+{
+  "name": "@prompt-works/agency",
+  "version": "5.29.0-alpha.1",
+  "description": "Prompt Works Agency — agentic framework and developer toolkit",
+  "keywords": [
+    "claude",
+    "anthropic",
+    "cli",
+    "oauth",
+    "ink",
+    "repl",
+    "ai",
+    "llm",
+    "openai",
+    "gemini",
+    "ollama",
+    "openrouter",
+    "multi-provider"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "bin": {
+    "prompt-works": "./bin/prompt-works.js",
+    "agency": "./bin/prompt-works.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "scripts/",
+    "assets/",
+    "LICENSE",
+    "README.md",
+    "PromptWorks.md",
+    "docs/",
+    "FOUNDATION.md",
+    "MANIFESTO.md",
+    "examples/",
+    "SECURITY.md",
+    "CHANGES.md",
+    "FEATURE-MATRIX.md",
+    "ROADMAP.md",
+    "ARCHITECTURE.md",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "AGENCY.md",
+    "extensions/"
+  ],
+  "scripts": {
+    "start": "node bin/prompt-works.js",
+    "smoke-test": "node bin/prompt-works.js --help",
+    "postinstall": "node scripts/fix-permissions.js",
+    "test": "node --test",
+    "install:launcher": "node scripts/install-launcher.js",
+    "studio": "node examples/start-studio.mjs",
+    "build": "node scripts/build.mjs",
+    "lint": "eslint src bin scripts test examples extensions",
+    "typecheck": "tsc --noEmit --strict --module nodenext --target es2022 scripts/sdk-check.mts",
+    "acceptance": "node scripts/acceptance.mjs",
+    "release:check": "node scripts/acceptance.mjs --stable"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "htm": "^3.1.1",
+    "ink": "^5.0.1",
+    "picocolors": "^1.1.1",
+    "react": "^18.3.1",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  },
+  "main": "./src/agency/index.js",
+  "exports": {
+    ".": "./src/agency/index.js",
+    "./integration": {
+      "types": "./src/agency/integration.d.ts",
+      "import": "./src/agency/integration.js"
+    }
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "eslint": "10.17.0",
+    "playwright-core": "1.66.0",
+    "typescript-language-server": "4.3.4",
+    "vscode-jsonrpc": "8.2.1"
+  }
+}

@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createFoundation} from '../src/agency/index.js';
+const config={schemaVersion:1};
+const mock=()=>({selectStartup:()=> 'mock',parseTarget:()=>({}),complete:async()=>({text:JSON.stringify({type:'finish',answer:'42'})})});
+test('foundation shares services and governed gateway',async()=>{const f=createFoundation(config,{manager:mock()});assert.equal((await f.gateway.run('assistant','calculate')).answer,'42');assert.equal(f.services.traces.metrics().completed,1);assert.ok(f.services.factory);assert.ok(f.services.skills);await f.close();assert.equal(f.state,'closed');await assert.rejects(f.gateway.run('assistant','again'));assert.throws(()=>f.queue.submit('assistant','again'));});
+test('foundation denies agents before inference',async()=>{const f=createFoundation(config,{manager:mock(),agents:['assistant']});await assert.rejects(f.gateway.run('developer','test'),/denied/);await f.close();});
+test('foundation shutdown waits for active inference and cancels',async()=>{let release,entered;const gate=new Promise(r=>release=r),start=new Promise(r=>entered=r);const m=mock();m.complete=async()=>{entered();await gate;return {text:JSON.stringify({type:'finish',answer:'42'})};};const f=createFoundation(config,{manager:m});const task=f.gateway.run('assistant','test');await start;const closing=f.close();assert.equal(f.state,'closing');release();assert.equal((await task).status,'cancelled');await closing;assert.equal(f.state,'closed');});
+test('foundation owns local server lifecycle',async()=>{const f=createFoundation(config,{manager:mock()});const s=f.createServer({token:'a'.repeat(32)});const address=await s.listen();assert.equal(address.address,'127.0.0.1');await f.close();assert.throws(()=>s.listen());assert.throws(()=>f.createServer({token:'a'.repeat(32)}));});

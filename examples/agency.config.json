@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "project": {"name": "Ground Zerro"},
+  "runtime": {"maxSteps": 8, "maxDurationMs": 30000},
+  "governance": {"allowedTools": []},
+  "persistence": {"enabled": true, "directory": "./agency-data/tasks"},
+  "audit": {"enabled": true, "path": "./agency-data/audit.jsonl"},
+  "recovery": {"automaticReplay": false}
+}

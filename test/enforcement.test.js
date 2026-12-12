@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createAgency, createFoundation, UsageBudget, InferenceBudget, IsolationGateway, workspaceReadTool } from '../src/agency/index.js';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const manager={selectStartup:()=> 'mock',parseTarget:()=>({}),complete:async()=>({text:'{"type":"finish","answer":"ok"}',usage:{input_tokens:2,output_tokens:1}})};
+const budget=()=>new InferenceBudget({budget:new UsageBudget({maxTokens:5,maxMicroUSD:10}),estimate:()=>({tokens:5,microUSD:10})});
+test('foundation inference reservations cover direct calls and gateway',async()=>{const f=createFoundation({schemaVersion:1},{manager,inferenceBudget:budget()});try{assert.equal((await f.gateway.run('assistant','test')).status,'completed');await assert.rejects(f.agency.run('assistant','again'),/budget denied/);}finally{await f.close();}});
+test('unknown usage locks inference budget',()=>{const b=budget();const r=b.reserve({});assert.throws(()=>b.settle(r,{}),/Unverified/);assert.equal(b.snapshot().locked,true);assert.throws(()=>b.reserve({}),/locked/);});
+test('isolation fails closed without backend',async()=>{const g=new IsolationGateway();await assert.rejects(g.execute({}),/unavailable/);assert.equal(g.diagnostics().isolationVerified,false);});
+test('workspace tool uses restricted reader',async()=>{const dir=await mkdtemp(join(tmpdir(),'pw-read-'));try{await writeFile(join(dir,'a'),'ok');const t=workspaceReadTool(dir);assert.equal(await t.execute({path:'a'}),'ok');await assert.rejects(t.execute({path:'../a'}),/denied/);}finally{await rm(dir,{recursive:true,force:true});}});
+test('lifecycle rechecked after asynchronous tool validation',async()=>{const a=createAgency({allowedTools:['read']});a.agents.register({id:'worker',instructions:'test',tools:['read']});let active=true,executed=false;a.setExecutionGuard(()=>{if(!active)throw Error('inactive');});a.tools.register({id:'read',validate:async()=>{active=false;return true;},execute:()=>{executed=true;}});await assert.rejects(a.invokeTool('read',{}, {agent:'worker'}),/inactive/);assert.equal(executed,false);});

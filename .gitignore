@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.prompt-works/
+*.log
+.DS_Store
+
+# Prompt Works durable SQLite state
+.prompt-works/*.db
+.prompt-works/*.db-wal
+.prompt-works/*.db-shm
+*.db.pre-migration-*.bak
