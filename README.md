@@ -1,151 +1,193 @@
 <p align="center">
-  <img src="assets/branding/hero-banner.webp" alt="Prompt Works Agency — multi-provider AI developer CLI" width="100%" />
+  <img src="assets/branding/hero-banner.webp" width="100%" alt="PromptWorks Agency — black, neon cyan and metallic gold cinematic brand banner" />
 </p>
 
-<h1 align="center">Prompt Works Agency</h1>
-<p align="center"><strong>One CLI. Multiple AI providers. Governed agent workflows.</strong></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.29.0--alpha.1-00CFE8?style=flat-square" alt="Version 5.29.0-alpha.1" />
-  <img src="https://img.shields.io/badge/status-development%20alpha-E5B83B?style=flat-square" alt="Development alpha" />
-  <img src="https://img.shields.io/badge/Node.js-24-339933?style=flat-square" alt="Recommended Node.js 24" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PromptWorks%20Dual%20v1.0-E5B83B?style=flat-square" alt="PromptWorks Dual License v1.0" /></a>
+  <img src="assets/branding/Neon_Logo.png" width="108" alt="Ground Zerro emblem" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/branding/mascot.webp" width="108" alt="PromptWorks mascot brand mark" />
+</p>
+
+<h1 align="center">PROMPTWORKS AGI-G0</h1>
+<h3 align="center">GROUND ZERRO · AGENT G0 · AGENCY STUDIO</h3>
+<p align="center"><strong>Intelligence. Architecture. Orchestration.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/Array-DB/prompt-works-agency"><img src="https://img.shields.io/badge/Project-PromptWorks-00D9F7?style=for-the-badge" alt="PromptWorks" /></a>
+  <img src="https://img.shields.io/badge/Version-v5.29.0--alpha.1-E4B75C?style=for-the-badge" alt="Version v5.29.0-alpha.1" />
+  <img src="https://img.shields.io/badge/Release-Research%20Alpha-222A35?style=for-the-badge" alt="Research Alpha" />
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D22.5-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 22.5 or later" />
 </p>
 <p align="center">
-  <a href="#quick-start">Quick start</a> · <a href="#capabilities">Capabilities</a> · <a href="#providers">Providers</a> · <a href="#documentation">Documentation</a> · <a href="#release-status">Release status</a>
+  <a href="#the-asset--agent-g0">Agent G0</a> ·
+  <a href="#agency-studio">Studio</a> ·
+  <a href="#official-original-theme-soundtrack">Soundtrack</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#release-integrity">Release Integrity</a>
 </p>
 
-## Overview
+---
 
-Prompt Works Agency is a source-available, multi-provider AI developer CLI and agentic framework. It combines terminal-based assistance, agent orchestration, persistent memory, governed tools and a local browser-based Studio. Powered by PromptWorks AGI-G0 and developed by Antonio.
+> [!IMPORTANT]
+> **Source-available research Alpha.** This project is not a production-ready AGI system. Formal acceptance, live Studio integration and independent security verification are incomplete. See [SECURITY.md](SECURITY.md), [FEATURE-MATRIX.md](FEATURE-MATRIX.md) and [the current release guide](docs/RELEASE-5.29.0-alpha.1.md).
 
-> **Development prerelease:** This is not a stable or production-ready release. Review the current acceptance register and security boundaries before using it with sensitive data or important repositories.
+## THE ASSET — Agent G0
 
-## Capabilities
+<table>
+  <tr>
+    <td width="43%" align="center"><img src="assets/branding/agent-g0.webp" width="320" alt="Agent G0, the official fictional mascot of PromptWorks" /></td>
+    <td valign="middle"><h3>AGENT G0</h3><h4>THE ASSET</h4><p>The signature fictional character at the heart of the PromptWorks visual identity: grounded engineering, ambitious creative research, and human-governed agent workflows.</p><p><strong>GROUND ZERRO</strong> is the research framework. <strong>Agency Studio</strong> is its local inspection and operations interface. <strong>Prompt Works Agency</strong> remains the multi-provider developer CLI.</p></td>
+  </tr>
+</table>
 
-| Area | What the project provides |
-| --- | --- |
-| Developer CLI | Interactive chat, persistent shell sessions, HTTP fetch and reviewed file edits |
-| Agent framework | Agent identities, teams, delegation, task graphs and workflow checkpoints |
-| Memory | SQLite-backed persistent memory, scoped retrieval and optional embeddings |
-| Research | Public search adapters and document retrieval |
-| Governance | Tool permissions, approval boundaries, cancellation and audit mechanisms |
-| Studio | Local browser interface for agent workflows, research, documents and schedules |
-| SDK | JavaScript integration entry points for building custom hosts |
+### The official Agent G0 visual series
 
-<p align="center"><img src="assets/branding/agency-team.webp" alt="Illustrated Prompt Works agent team" width="100%" /></p>
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="assets/branding/agent-g0.webp" width="100%" alt="Agent G0 — The Asset mascot" /><br /><strong>THE ASSET</strong></td>
+    <td align="center" width="33%"><img src="assets/branding/agent-g0-orchestrator.webp" width="100%" alt="Agent Master Orchestrator — cinematic illustration" /><br /><strong>MASTER ORCHESTRATOR</strong></td>
+    <td align="center" width="33%"><img src="assets/branding/agent-g0-poster.webp" width="100%" alt="Agent G0 — The Asset poster" /><br /><strong>AGENT G0 POSTER</strong></td>
+  </tr>
+</table>
 
-## Quick start
+<p align="center"><img src="assets/branding/agent-g0-poster.webp" width="53%" alt="Agent G0 — The Asset cinematic character artwork" /></p>
 
-Use Node.js 24, npm 11, Git and GNU sed as recommended by the current release guide. Run the following from the extracted or cloned repository root.
+## AGENCY STUDIO
+
+<p align="center"><img src="assets/branding/studio-banner.webp" width="100%" alt="Agency Studio brand artwork" /></p>
+
+Agency Studio provides a local browser workspace for inspecting project workflows, research, system evidence and governed operations. It includes a visualized CONSTRUCT_CUBE, Agent G0 identity, Neural Network, Neural Capability Matrix and PROMPT WORKS JOURNALS. Some modules are research prototypes or read-only views, not production execution systems.
+
+<p align="center"><img src="assets/branding/agency-team.webp" width="100%" alt="PromptWorks agency team concept art" /></p>
+
+### Original Home artwork
+
+<p align="center"><img src="assets/branding/agency-home-art.webp" width="48%" alt="Original Agent World Model and Agent G0 The Asset poster displayed in Studio Home" /></p>
+
+Artwork is concept illustration, not evidence of live agent autonomy or physical sensing.
+
+## OFFICIAL ORIGINAL THEME SOUNDTRACK
+
+<p align="center"><a href="assets/audio/ground-zerro-the-asset-theme.mp3"><img src="assets/branding/agent-g0-orchestrator.webp" width="65%" alt="Click to open the original Ground Zerro — The Asset soundtrack" /></a></p>
+
+<p align="center"><strong>GROUND ZERRO — THE ASSET</strong><br />Original cinematic electronic instrumental · 42 seconds · MP3</p>
+
+<p align="center">
+  <a href="assets/audio/ground-zerro-the-asset-theme.mp3"><img src="https://img.shields.io/badge/%E2%96%B6_LISTEN-THE_ASSET_THEME-00D9F7?style=for-the-badge&logo=musicbrainz&logoColor=black" alt="Listen to the Agent G0 theme soundtrack" /></a>
+  <a href="assets/audio/ground-zerro-the-asset-theme.mp3?raw=1"><img src="https://img.shields.io/badge/%E2%86%93_DOWNLOAD-MP3-E4B75C?style=for-the-badge" alt="Download original theme soundtrack MP3" /></a>
+</p>
+
+The theme was created specifically for this project using synthesized sounds, without external song samples. GitHub does not autoplay audio inside repository READMEs. [Audio notes](assets/audio/README.md).
+
+## ARCHITECTURE
+
+| System | Responsibility | Current boundary |
+| :-- | :-- | :-- |
+| **Prompt Works Agency** | Multi-provider developer CLI and SDK | Provider setup required for live calls |
+| **GROUND ZERRO** | Experimental agent capability framework | Research / Alpha |
+| **Agent G0** | Fictional character and Studio identity | No independent authority |
+| **Agency Studio** | Local browser workspace | Authentication and live testing required |
+| **CONSTRUCT_CUBE** | Structured orchestration views | Human-governed design |
+| **Effecto Motor / Rotors** | Controlled stateful coordination | Bounded recorded workflows |
+| **Neural Network** | Conceptual and recorded connectivity | Not autonomous intelligence |
+| **Neural Capability Matrix** | Capability relationships and lineage | No automatic talent promotion |
+| **PROMPT WORKS JOURNALS** | Project intake, revisions, planning, continuity | No implicit execution authorization |
+| **Governance** | Permission boundaries, records and review | Independent verification pending |
+
+<details>
+<summary><strong>Explore the system artwork</strong></summary>
+
+### Neural Network
+<img src="assets/branding/neural-network.webp" width="100%" alt="Neural Network original artwork" />
+
+### Neural Capability Matrix
+<img src="assets/branding/neural-capability-matrix.webp" width="100%" alt="Neural Capability Matrix original artwork" />
+
+### Spatial World Model
+<img src="assets/branding/world-model-ground-zerro.webp" width="100%" alt="Spatial World Model conceptual artwork" />
+
+The World Model is a virtual research concept. This artwork does not indicate deployed through-wall sensors, physiological tracking or audio capture.
+
+</details>
+
+## PROMPT WORKS JOURNALS
+
+Project notes can be interpreted into persistent, revision-aware project records. The framework proposes specialist teams, assembly-line tasks, continuity checkpoints and generated Obsidian snapshots. Original notes are preserved. A proposed plan **does not grant authorization** to execute tasks, edit the original journal or expand capabilities.
+
+Read [Journals reconciliation](BATCH58-JOURNALS-RECONCILIATION.md) and [current release guide](docs/RELEASE-5.29.0-alpha.1.md) for precise limitations.
+
+## QUICK START
+
+**Requirements:** Linux (Manjaro supported as a target), Node.js 22.5+ (Node.js 24 recommended), npm and Git. Chromium is optional for browser verification.
 
 ```bash
-npm ci
+# Clone the official existing repository
+git clone https://github.com/Array-DB/prompt-works-agency.git
+cd prompt-works-agency
+
+# Install exactly the locked dependency tree
+npm ci --no-audit --no-fund
+
+# Validate the CLI and run its current repository test suite
+npm run smoke-test
 npm test
-npm run acceptance
-```
 
-### Launch Studio offline
-
-```bash
+# Launch the existing Studio in offline research mode
+# The branding-only GitHub update does not modify Studio port handling.
 npm run studio -- --offline --research --documents --schedules
 ```
 
-Open <http://127.0.0.1:8765> and enter the session token printed in the terminal. No live provider credentials are needed in offline mode. Stop Studio with `Ctrl+C`.
+Open the **actual local URL printed by the server**, enter the generated session token if requested and stop it using `Ctrl+C`. The existing repository currently uses its original Studio port configuration; the brand deployment does not silently alter it.
 
-### Launch the CLI
+### Developer CLI
 
 ```bash
 npm start -- --help
 npm start -- chat
 ```
 
-To make the `prompt-works` and `agency` commands available locally through npm:
+The CLI supports integrations with Anthropic, OpenAI, Google Gemini, Ollama, OpenRouter and a separate ChatGPT/Codex CLI bridge, subject to provider setup and support. Never commit API keys, `.env` files or local registries.
+
+## RELEASE INTEGRITY
+
+| Batch 78 recorded evidence | Value |
+| :-- | --: |
+| G0 unit/regression tests | **156 passed** |
+| G0 test failures | **0** |
+| Formal requirements accepted historically | **90 / 131** |
+| Open requirements | **41** |
+| Full-framework checks | **Not established for Batch 78** |
+| Stable release gate | **Blocked** |
+
+These are **historical local Batch 78 results from a separate development package**, not verified results for the current GitHub `main` checkout or GitHub Actions. No production readiness or independent security certification is implied.
 
 ```bash
-npm link
-prompt-works --help
-```
-
-Live chat requires a configured provider. See [.env.example](.env.example) and the [release guide](docs/RELEASE-5.29.0-alpha.1.md). Keep credentials out of Git.
-
-## Providers
-
-| Provider | Integration |
-| --- | --- |
-| Anthropic / Claude | Anthropic adapter |
-| OpenAI | API-key / compatible endpoint adapter |
-| ChatGPT | Official Codex CLI bridge; separate from OpenAI API-key access |
-| Google Gemini | Gemini adapter |
-| Ollama | Local model adapter |
-| OpenRouter | OpenAI-compatible provider |
-
-Provider availability, account requirements and feature support vary. Hosted account and billing behavior are not established by the current local inference checks.
-
-```bash
-prompt-works login --provider chatgpt
-prompt-works connections
-prompt-works --provider chatgpt chat
-```
-
-The Codex bridge may install the official Codex CLI if missing on Linux/macOS. Review the [original CLI guide](README.legacy.md) for historical configuration details and the current release guide for supported behavior.
-
-## Interface preview
-
-<p align="center"><img src="assets/prompt-works-preview.png" alt="Existing Prompt Works interface preview" width="90%" /></p>
-
-## Repository structure
-
-```text
-bin/          CLI entry point
-src/          Runtime, providers, agents and interface
-docs/         Release guides, acceptance records and evidence
-examples/     SDK and Studio examples
-extensions/   Extension examples and integrations
-scripts/      Build, validation and installation utilities
-test/         Regression tests
-assets/       Interface graphics and branding
-```
-
-## Release status
-
-The supplied [5.29.0-alpha.1 release report](docs/RELEASE-5.29.0-alpha.1.md) records:
-
-| Metric | Reported result |
-| --- | ---: |
-| Accepted requirements | 90 / 131 |
-| Open requirements | 41 |
-| Regression tests passed | 409 |
-
-These are historical results from the supplied release evidence, not a new verification run. See the [acceptance register](docs/ACCEPTANCE-5.29.md) for scope and outstanding work.
-
-## Documentation
-
-| Guide | Purpose |
-| --- | --- |
-| [Current release](docs/RELEASE-5.29.0-alpha.1.md) | Installation, migration and limitations |
-| [Architecture](ARCHITECTURE.md) | System design |
-| [Agency SDK](docs/AGENCY.md) | Framework and integration |
-| [Security](SECURITY.md) | Security boundaries |
-| [Feature matrix](FEATURE-MATRIX.md) | Implementation status |
-| [Roadmap](ROADMAP.md) | Planned development |
-| [Changelog](CHANGES.md) | Release history |
-| [Contributing](CONTRIBUTING.md) | Contribution requirements |
-| [Original README](README.legacy.md) | Preserved historical documentation |
-| [Brand assets](assets/branding/README.md) | Logos, banners and illustrations |
-
-## Development
-
-```bash
-npm run lint
-npm run typecheck
-npm run build
 npm run smoke-test
 npm test
+npm run acceptance
+npm run release:check
 ```
 
-## License
+## DOCUMENTATION
 
-Source-available under the [PromptWorks Dual License v1.0](LICENSE). Community use and redistribution are subject to its terms; commercial use requires a separate license. This is not an OSI open-source license.
+- [Project architecture](ARCHITECTURE.md)
+- [Agency framework](AGENCY.md)
+- [Foundation](FOUNDATION.md)
+- [Feature matrix](FEATURE-MATRIX.md)
+- [Roadmap](ROADMAP.md)
+- [Security](SECURITY.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Changes](CHANGES.md)
+- [Current release guide](docs/RELEASE-5.29.0-alpha.1.md)
+- [Brand asset usage](assets/branding/README.md)
+- [Original music](assets/audio/README.md)
 
-<p align="center"><img src="assets/branding/mascot.webp" alt="Prompt Works Agency robot mascot" width="180" /></p>
-<p align="center"><strong>Prompt Works Agency</strong><br />Created by Antonio · Powered by AGI-G0</p>
+## LICENSE & CREDITS
+
+Source-available under the [PromptWorks Dual License v1.0](LICENSE); commercial use requires a separate license. **Not OSI open source.** Original visual assets are published as part of the project's identity; consult the applicable license before reuse.
+
+<p align="center">
+  <img src="assets/branding/hero-banner.webp" width="100%" alt="PromptWorks brand footer" />
+</p>
+<p align="center"><strong>THE ASSET HAS A HOME.</strong><br />PROMPTWORKS · GROUND ZERRO · AGENT G0 · AGENCY STUDIO<br /><sub>Created by Antonio · <a href="https://github.com/Array-DB/prompt-works-agency">Array-DB/prompt-works-agency</a></sub></p>

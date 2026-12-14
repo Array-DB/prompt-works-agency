@@ -1,0 +1,29 @@
+name: Bug report
+description: Report an actionable problem in Prompt Works Agency or Agency Studio
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Explain the observed result. Remove tokens, keys, private journals and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal safe example and the command you ran.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Manjaro Linux, Node.js 24, npm 11"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized output
+      description: Never attach live credentials, session tokens or private Vault contents.

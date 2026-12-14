@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement for the CLI, Agency Studio or research framework
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What user problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Acceptance criteria and safety boundaries
+      description: Describe local-first behavior, approval gates, and expected tests.
+    validations:
+      required: true
