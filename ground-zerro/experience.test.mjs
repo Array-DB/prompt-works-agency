@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm,readFile,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {openExperience} from './experience.mjs';
+const roots=[{id:'a',version:'1',predict:(a,b)=>a===b},{id:'b',version:'1',predict:(a,b)=>a.normalize('NFD').replace(/\p{M}/gu,'')===b.normalize('NFD').replace(/\p{M}/gu,'')}];
+const cases=(x,y)=>[{a:x+'é',b:x+'e',context:'strict',expected:false},{a:y+'é',b:y+'e',context:'loose',expected:true},{a:x,b:x,context:'strict',expected:true},{a:x,b:y,context:'loose',expected:false}];
+const args={parents:['a','b'],development:cases('a','b'),validation:cases('c','d')};
+test('experience restores ancestry, review, evidence and labeled execution',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-exp-'));let j;try{j=await openExperience({directory,roots});const n=await j.experiment(args);await j.review(n.id,{reviewer:'test',reason:'fixture'});const r=await j.execute({weights:{precision:.75,recall:.25},input:{a:'fé',b:'fe',context:'loose'}});await j.outcome(r.id,true,'test');await j.close();j=await openExperience({directory,roots});assert.equal(j.list().find(x=>x.id===n.id).status,'reviewed');assert.equal(j.summarize()[0].accuracy,1);await assert.rejects(j.experiment(args),/Previously used/);await assert.rejects(j.outcome(r.id,true,'test'),/already labeled/);}finally{await j?.close();await rm(directory,{recursive:true,force:true});}});
+test('experience excludes concurrent writer and rejects altered journal',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-exp-'));let j;try{j=await openExperience({directory,roots});await assert.rejects(openExperience({directory,roots}),/EEXIST/);await j.experiment(args);await j.close();const p=join(directory,'experience.json');const d=JSON.parse(await readFile(p,'utf8'));d.events=[];await writeFile(p,JSON.stringify(d));await assert.rejects(openExperience({directory,roots}),/integrity/);}finally{await j?.close();await rm(directory,{recursive:true,force:true});}});

@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm,writeFile,mkdir,symlink,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {openScheduler} from './scheduler.mjs';
+import {openExperience} from './experience.mjs';
+import {operationsReports} from './operations-reports.mjs';
+import {boundedRead} from './bounded-storage.mjs';
+const fixture=async fn=>{const d=await mkdtemp(join(tmpdir(),'g0-hardening-'));try{await fn(d);}finally{await rm(d,{recursive:true,force:true});}};
+test('queue rejects corrupt state and releases lock',()=>fixture(async directory=>{const governance={run:async()=>null};const p=join(directory,'queue.json');const s=await openScheduler({directory,governance});await s.enqueue({id:'a',input:{a:'a',b:'b',context:'strict'},weights:{precision:1,recall:0}});await s.close();const q=JSON.parse(await readFile(p,'utf8'));for(const patch of [{attempts:99},{dependsOn:['a']},{status:'completed'},{status:'unknown'}]){await writeFile(p,JSON.stringify({...q,jobs:[{...q.jobs[0],...patch}]}));await assert.rejects(openScheduler({directory,governance}),/Invalid queue/);}await writeFile(p,JSON.stringify(q));const r=await openScheduler({directory,governance});assert.equal((await r.step({})).status,'interrupted');await r.close();}));
+test('bounded storage rejects oversized files and symlink ancestors',()=>fixture(async d=>{const real=join(d,'real');await mkdir(real);await writeFile(join(real,'queue.json'),'12345');await assert.rejects(boundedRead(join(real,'queue.json'),4),/size limit/);await symlink(real,join(d,'scheduler'),'dir');const r=await operationsReports(d);assert.equal(r.queue,null);assert.ok(r.errors.includes('Queue unavailable'));}));
+test('experience rejects empty journal and contradictory rehashed evidence',()=>fixture(async directory=>{const roots=[{id:'a',version:'1',predict:()=>true},{id:'b',version:'1',predict:()=>false}];const p=join(directory,'experience.json');await writeFile(p,'');await assert.rejects(openExperience({directory,roots}));const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');const events=[{kind:'outcome',id:'missing',expected:true,correct:true,reviewer:'r'}];await writeFile(p,JSON.stringify({schema:1,config:{roots:roots.map(r=>[r.id,r.version,hash(String(r.predict))]),maxDepth:4,maxNodes:128},events,digest:hash(events)}));await assert.rejects(openExperience({directory,roots}),/Invalid outcome evidence/);}));

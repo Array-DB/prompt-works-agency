@@ -10,3 +10,5 @@ node_modules/
 .prompt-works/*.db-wal
 .prompt-works/*.db-shm
 *.db.pre-migration-*.bak
+
+/ground-zerro-data/

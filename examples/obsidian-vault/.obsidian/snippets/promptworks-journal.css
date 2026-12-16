@@ -1,0 +1,34 @@
+/* PromptWorks Ground Zerro — optional Obsidian snippet.
+   No plugins, network assets, or application configuration changes. */
+.theme-dark {
+  --pw-cyan: #67e8f9;
+  --pw-muted: #a4bac8;
+  --pw-border: #294c5b;
+  --pw-panel: #102530;
+  --pw-gold: #ffd17a;
+}
+.theme-light {
+  --pw-cyan: #075d75;
+  --pw-muted: #466476;
+  --pw-border: #b6d2dc;
+  --pw-panel: #eff8fb;
+  --pw-gold: #8d5b08;
+}
+.markdown-rendered h2 {
+  color: var(--pw-cyan);
+  border-bottom: 1px solid var(--pw-border);
+  padding-bottom: .35em;
+}
+.markdown-rendered h3 { letter-spacing: -.015em; }
+.markdown-rendered .callout {
+  border: 1px solid var(--pw-border);
+  border-radius: 12px;
+  background: var(--pw-panel);
+}
+.markdown-rendered table { width: 100%; }
+.markdown-rendered th { background: var(--pw-panel); color: var(--pw-cyan); }
+.markdown-rendered td, .markdown-rendered th { border-color: var(--pw-border); }
+.markdown-rendered .internal-link { text-underline-offset: .2em; }
+.promptworks-home h1 { letter-spacing: -.035em; color: var(--pw-cyan); font-size: 2em; }
+.promptworks-home h1 + p { color: var(--pw-muted); }
+.promptworks-home .callout[data-callout="warning"] { border-color: var(--pw-gold); }

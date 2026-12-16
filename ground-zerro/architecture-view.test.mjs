@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {architectureSelection} from './architecture-view.mjs';
+import {networkView} from './network-view.mjs';
+import {matrixView} from './matrix-view.mjs';
+import {validateDraft} from './matrix-draft.mjs';
+const report={nodes:[{id:'a'},{id:'b'}],edges:[{from:'a',to:'b',kind:'inheritance'}]};
+const n=networkView(report,validateDraft),m=matrixView(report,validateDraft);
+test('exact recorded identity resolves cluster and relationship count',()=>assert.deepEqual(architectureSelection(n,m,'b'),{id:'b',cluster:1,relationships:1}));
+test('preview and missing identity cannot resolve',()=>{assert.equal(architectureSelection(networkView(null,validateDraft),m,'a'),null);assert.equal(architectureSelection(n,m,'G0'),null);assert.equal(architectureSelection(n,matrixView(null,validateDraft),'a'),null);});
+test('browser projection matches tested source',async()=>{const s=await readFile(new URL('./architecture-view.mjs',import.meta.url),'utf8');const js=await readFile(new URL('../src/agency/studio/studio.js',import.meta.url),'utf8');assert.ok(js.includes(s.replace('export function','function')));});

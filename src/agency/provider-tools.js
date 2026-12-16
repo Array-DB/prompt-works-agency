@@ -4,7 +4,15 @@ import {compileToolSchema} from './tool-engine.js';
 const name = v => typeof v === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(v);
 const tokens = v => Number.isSafeInteger(v) && v >= 0 ? v : null;
 export function normalizeUsage(u = {}) {
+  if (!u || typeof u !== 'object' || Array.isArray(u)) u = {};
   return Object.freeze({input: tokens(u.input_tokens ?? u.prompt_tokens ?? u.promptTokenCount), output: tokens(u.output_tokens ?? u.completion_tokens ?? u.candidatesTokenCount)});
+}
+// Unknown or unrepresentable costs must never appear as zero or infinity.
+export function estimateUsageUSD({input, output}, inputRate, outputRate) {
+  if (tokens(input) === null || tokens(output) === null ||
+      ![inputRate, outputRate].every(rate => Number.isFinite(rate) && rate >= 0)) return null;
+  const usd = (input / 1e6) * inputRate + (output / 1e6) * outputRate;
+  return Number.isFinite(usd) ? usd : null;
 }
 export class ProviderRouter {
   #routes = new Map(); #health = new Map(); #usage = [];
@@ -34,7 +42,7 @@ export class ProviderRouter {
     const result = await this.agency.run(agent,prompt,{provider:route.provider,model:route.model});
     const usage = normalizeUsage(result.usage ?? {});
     const matched = result.provider === route.provider && result.model === route.model;
-    const estimatedUSD = matched && usage.input !== null && usage.output !== null && route.inputRate !== undefined && route.outputRate !== undefined ? (usage.input*route.inputRate+usage.output*route.outputRate)/1e6 : null;
+    const estimatedUSD = matched ? estimateUsageUSD(usage, route.inputRate, route.outputRate) : null;
     const record = Object.freeze({route:route.id,provider:result.provider,model:result.model, ...usage, estimatedUSD, latencyMs:performance.now()-start, matched});
     this.#usage.push(record); if(this.#usage.length>1000)this.#usage.shift(); return {result, accounting:record};
   }
@@ -51,7 +59,7 @@ export class ToolPlugins {
       const full = `${id}-${t.id}`; if(existing.has(full))throw new Error('Duplicate tool'); existing.add(full);
       const check=t.schema===undefined?null:compileToolSchema(t.schema);
       const custom=t.validate;
-      const validate=check?async value=>check(value)&&(!custom||await custom(value)===true):custom;
+      const validate=async value=>(!check||check(value))&&(!custom||await custom(value)===true);
       return {id:full,validate,execute:t.execute};
     });
     for(const entry of entries)this.agency.tools.register(entry);

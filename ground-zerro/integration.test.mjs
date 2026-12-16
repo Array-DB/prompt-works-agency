@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm,readFile,access} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {openExperience} from './experience.mjs';
+import {integrate} from './integration.mjs';
+const roots=[{id:'a',version:'1',predict:(a,b)=>a===b},{id:'b',version:'1',predict:(a,b)=>a.normalize('NFD').replace(/\p{M}/gu,'')===b.normalize('NFD').replace(/\p{M}/gu,'')}];
+const cases=(x,y)=>[{a:x+'é',b:x+'e',context:'strict',expected:false},{a:y+'é',b:y+'e',context:'loose',expected:true},{a:x,b:x,context:'strict',expected:true},{a:x,b:y,context:'loose',expected:false}];
+const agents=[{id:'agent1',roots,metrics:{precision:1,recall:1},contexts:['loose'],capacity:2}];
+const tasks=[{id:'t1',input:{a:'fé',b:'fe',context:'loose'},weights:{precision:.5,recall:.5}}];
+test('real motor, workforce, adaptive matrix and persistent experience integrate',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-int-'));try{const path=join(directory,'agents','agent1');let j=await openExperience({directory:path,roots});try{const n=await j.experiment({parents:['a','b'],development:cases('a','b'),validation:cases('c','d')});await j.review(n.id,{reviewer:'test',reason:'fixture'});}finally{await j.close();}const r=await integrate({directory,agents,tasks,rotors:1});assert.equal(r.status,'completed');assert.equal(r.motor.completed,1);assert.equal(r.workforce.tasks[0].execution.prediction,true);assert.equal(r.automaticPromotion,false);assert.deepEqual(JSON.parse(await readFile(join(directory,'integration',r.id+'.json'),'utf8')),r);j=await openExperience({directory:path,roots});try{assert.equal(j.history().filter(e=>e.kind==='execution').length,1);}finally{await j.close();}}finally{await rm(directory,{recursive:true,force:true});}});
+test('unreviewed agent blocks motor; cancellation and invalid tasks fail closed',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-int-'));try{const r=await integrate({directory,agents,tasks});assert.equal(r.status,'failed');assert.equal(r.motor,null);await assert.rejects(access(join(directory,'agents','agent1','experience.json.lock')));const c=new AbortController();c.abort();assert.equal((await integrate({directory,agents,tasks,signal:c.signal})).status,'stopped');await assert.rejects(integrate({directory,agents,tasks:[...tasks,...tasks]}),/Invalid task/);}finally{await rm(directory,{recursive:true,force:true});}});
+test('invalid root graph does not leak experience lock',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-int-'));try{await assert.rejects(openExperience({directory,roots:[roots[0]]}));await assert.rejects(access(join(directory,'experience.json.lock')));const j=await openExperience({directory,roots});await j.close();}finally{await rm(directory,{recursive:true,force:true});}});

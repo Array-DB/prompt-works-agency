@@ -1,0 +1,5 @@
+# Batch 29 — Reproducible installation
+
+Node 22.16.0 / npm 10.9.2 used for this checkpoint. The original manifest and lockfile are unchanged. Offline npm ci failed ENOTCACHED for zod-to-json-schema 3.25.2. Online attempt was interrupted by the execution timeout; no successful install established.
+
+From the project root, run `npm ci --no-audit --no-fund`, then `node ground-zerro/verify-install.mjs`. The verifier runs the Ground Zerro suite and stable release gate even when dependencies are absent, and otherwise runs full tests, lint, typecheck and build. Each command has a 120-second timeout. Nonzero status indicates a failed or blocked gate. Logs are written to stdout/stderr; redirect to a file if desired. Direct manifest preflight is not a transitive integrity check. npm ci validates fetched packages against lockfile integrity where provided. The verifier records the lockfile hash before and after; it does not certify the host or prevent changes. Windows execution is untested. No formal acceptance changes.

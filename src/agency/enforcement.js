@@ -18,7 +18,7 @@ export class InferenceBudget {
   settle(reservation,usage) {
     if(!this.#pending.delete(reservation)){this.#locked=true;throw new Error("Unknown inference reservation");}
     const {input,output}=normalizeUsage(usage??{});
-    if(input===null||output===null||input+output>reservation.tokens){this.#locked=true;throw new Error('Unverified or exceeded inference reservation');}
+    if(input===null||output===null||input>reservation.tokens||output>reservation.tokens-input){this.#locked=true;throw new Error('Unverified or exceeded inference reservation');}
   }
   invalidate(reservation){this.#pending.delete(reservation);this.#locked=true;}
   snapshot(){return {...this.#budget.snapshot(),locked:this.#locked};}
@@ -28,7 +28,7 @@ export class InferenceBudget {
 export class IsolationGateway {
   #backend;
   constructor({backend}={}){if(backend!==undefined&&typeof backend?.execute!=='function')throw new TypeError('Invalid isolation backend');this.#backend=backend;}
-  async execute(request){if(!this.#backend)throw new Error('Isolation backend unavailable');return this.#backend.execute(request);}
+  async execute(request){if(!this.#backend)throw new Error('Isolation backend unavailable');if(!request||typeof request!=='object'||Array.isArray(request))throw new TypeError('Invalid isolation request');request.signal?.throwIfAborted();return this.#backend.execute(request);}
   diagnostics(){return {backendConfigured:!!this.#backend,isolationVerified:false};}
 }
 export function workspaceReadTool(root,options){

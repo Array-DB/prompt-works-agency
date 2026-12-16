@@ -87,7 +87,8 @@ async function searchBrave({ query, limit, fetchImpl }) {
   url.searchParams.set('q', query);
   url.searchParams.set('count', String(Math.min(limit, 20)));
   const json = await requestJson(fetchImpl, url, { headers: { 'x-subscription-token': key, accept: 'application/json' } });
-  return (json.web?.results || []).slice(0, limit).map((r) => ({ title: r.title, url: r.url, snippet: r.description }));
+  if (!json || typeof json !== 'object' || Array.isArray(json) || json.error || !Array.isArray(json.web?.results)) throw Error('Invalid Brave response');
+  return json.web.results.slice(0, limit).map((r) => ({ title: r.title, url: r.url, snippet: r.description }));
 }
 
 async function searchGoogle({ query, limit, fetchImpl }) {
@@ -100,6 +101,7 @@ async function searchGoogle({ query, limit, fetchImpl }) {
   url.searchParams.set('q', query);
   url.searchParams.set('num', String(Math.min(limit, 10)));
   const json = await requestJson(fetchImpl, url);
+  if (!json || typeof json !== 'object' || Array.isArray(json) || json.error || (!Array.isArray(json.items) && !(json.items === undefined && json.searchInformation?.totalResults === '0'))) throw Error('Invalid Google response');
   return (json.items || []).slice(0, limit).map((r) => ({ title: r.title, url: r.link, snippet: r.snippet }));
 }
 
@@ -109,7 +111,8 @@ async function searchReddit({ query, limit, fetchImpl }) {
   url.searchParams.set('sort', 'relevance');
   url.searchParams.set('limit', String(Math.min(limit, 25)));
   const json = await requestJson(fetchImpl, url, { headers: { accept: 'application/json' } });
-  return (json.data?.children || []).slice(0, limit).map(({ data }) => ({
+  if (!Array.isArray(json?.data?.children) || json.data.children.some(r => !r?.data || typeof r.data.title !== 'string')) throw Error('Invalid Reddit response');
+  return json.data.children.slice(0, limit).map(({ data }) => ({
     title: data.title,
     url: data.permalink ? `https://www.reddit.com${data.permalink}` : data.url,
     snippet: [data.subreddit_name_prefixed, data.selftext?.slice(0, 240)].filter(Boolean).join(' — '),
@@ -161,11 +164,12 @@ function validModel(id){
 
 function normalizeResult(agent, r, rank) {
   const url = safeUrl(r.url);
+  if (!url || !['http:', 'https:'].includes(url.protocol) || url.username || url.password || typeof r.title !== 'string' || !r.title.trim()) throw Error('Invalid search result');
   return {
     agent,
     rank,
     title: cleanText(r.title || ''),
-    url: url?.href || String(r.url || ''),
+    url: url.href,
     domain: url?.hostname?.replace(/^www\./, '') || '',
     snippet: cleanText(r.snippet || ''),
     metrics: Object.fromEntries(Object.entries(r).filter(([k]) => !['title', 'url', 'snippet'].includes(k))),

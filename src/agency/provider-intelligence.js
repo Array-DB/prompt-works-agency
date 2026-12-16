@@ -2,7 +2,7 @@
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync,openSync,closeSync} from 'node:fs';
 import {dirname} from 'node:path';
-import {normalizeUsage} from './provider-tools.js';
+import {normalizeUsage,estimateUsageUSD} from './provider-tools.js';
 const valid=x=>typeof x==='string'&&/^[a-z][a-z0-9-]{0,63}$/.test(x);
 export class ProviderIntelligence {
   #pins=new Map();
@@ -70,7 +70,7 @@ export class ProviderIntelligence {
     };
     return Object.freeze({ready:cycle(),stop});
   }
-  #record(r,status,usage,start){const {input,output}=normalizeUsage(usage??{});const usd=status==='completed'&&input!==null&&output!==null&&r.inputRate!==undefined&&r.outputRate!==undefined?(input*r.inputRate+output*r.outputRate)/1e6:null;this.#db.prepare('INSERT INTO provider_attempts VALUES(?,?,?,?,?,?,?)').run(r.id,status,input,output,usd,performance.now()-start,new Date().toISOString());}
+  #record(r,status,usage,start){const {input,output}=normalizeUsage(usage??{});const usd=status==='completed'?estimateUsageUSD({input,output},r.inputRate,r.outputRate):null;this.#db.prepare('INSERT INTO provider_attempts VALUES(?,?,?,?,?,?,?)').run(r.id,status,input,output,usd,performance.now()-start,new Date().toISOString());}
   pin(agent,route){
     this.agency.agents.get(agent);
     if(this.#pins.has(agent)||!this.#routes.has(route))throw Error('Invalid or already pinned route');

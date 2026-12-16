@@ -1,5 +1,5 @@
 export interface Job { id:string; agent:string; status:string; parent?:string|null; result?:null|{id:string;status:string;answer?:string} }
-export interface Runtime { agency:{agents:{get(id:string):unknown}}; run(agent:string,objective:string,options:{tools:string[];signal:AbortSignal}):Promise<{id:string;status:string;answer?:string}> }
+export interface Runtime { agency:{agents:{get(id:string):unknown}}; run(agent:string,objective:string,options:{tools:string[];correlationId:string;signal:AbortSignal}):Promise<{id:string;status:string;answer?:string}> }
 export class TaskQueue { constructor(runtime:Runtime, options?:{concurrency?:number;capacity?:number}); submit(agent:string,objective:string):Job; get(id:string):Job|null; list():Job[]; cancel(id:string):Job|null; remove(id:string):boolean; close():void }
 export interface LocalServer {listen(port?:number):Promise<{address:string;family:string;port:number}>;close():Promise<void>}
 export function createAgencyServer(queue:TaskQueue,options:{token:string}):LocalServer;

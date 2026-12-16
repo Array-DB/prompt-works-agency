@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluateHistory} from './evaluation.mjs';
+import {openExperience} from './experience.mjs';
+import {integrate} from './integration.mjs';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const pair=(id,prediction,expected)=>[{kind:'execution',id,capability:'a',prediction},{kind:'outcome',id,capability:'a',expected,correct:prediction===expected,reviewer:'test'}];
+test('confusion matrix, undefined metrics and duplicate evidence',()=>{const events=[...pair('1',true,true),...pair('2',false,false),...pair('3',true,false),...pair('4',false,true)];const r=evaluateHistory(events);assert.equal(r.overall.precision,.5);assert.equal(r.overall.recall,.5);assert.equal(r.overall.eligible,true);assert.equal(r.approved,false);assert.equal(evaluateHistory([]).overall.precision,null);assert.throws(()=>evaluateHistory([...events,events[1]]),/Invalid outcome/);assert.throws(()=>evaluateHistory([events[0],{...events[1],correct:false}]),/Invalid outcome/);});
+const roots=[{id:'a',version:'1',predict:(a,b)=>a===b},{id:'b',version:'1',predict:(a,b)=>a.normalize('NFD').replace(/\p{M}/gu,'')===b.normalize('NFD').replace(/\p{M}/gu,'')}];
+const cases=(x,y)=>[{a:x+'é',b:x+'e',context:'strict',expected:false},{a:y+'é',b:y+'e',context:'loose',expected:true},{a:x,b:x,context:'strict',expected:true},{a:x,b:y,context:'loose',expected:false}];
+test('real journal evidence gates and supplies integration metrics',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-eval-'));let j;try{const path=join(directory,'agents','agent1');j=await openExperience({directory:path,roots});const n=await j.experiment({parents:['a','b'],development:cases('a','b'),validation:cases('c','d')});await j.review(n.id,{reviewer:'test',reason:'fixture'});await j.close();const weights={precision:.5,recall:.5}, agents=[{id:'agent1',roots,contexts:['loose'],capacity:2,metrics:{precision:0,recall:0}}],tasks=[{id:'t',input:{a:'x',b:'x',context:'loose'},weights}];const options={directory,agents,tasks,rotors:1,metricSource:'history'};const blocked=await integrate(options);assert.equal(blocked.status,'failed');assert.equal(blocked.motor,null);j=await openExperience({directory:path,roots});for(const {expected,...input} of cases('e','f')){const r=await j.execute({input,weights});await j.outcome(r.id,expected,'test');}await j.close();const report=await integrate(options);assert.equal(report.status,'completed');assert.equal(report.workforce.tasks[0].score,1);assert.equal(report.evaluation[0].overall.total,4);assert.equal(report.automaticPromotion,false);}finally{await j?.close();await rm(directory,{recursive:true,force:true});}});

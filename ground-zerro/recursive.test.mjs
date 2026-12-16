@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createCompositionGraph} from './recursive-composition.mjs';
+const exact=(a,b)=>a===b,folded=(a,b)=>a.normalize('NFD').replace(/\p{M}/gu,'')===b.normalize('NFD').replace(/\p{M}/gu,'');
+const cases=(x,y)=>[{a:x+'é',b:x+'e',context:'strict',expected:false},{a:y+'é',b:y+'e',context:'loose',expected:true},{a:x,b:x,context:'strict',expected:true},{a:x,b:y,context:'loose',expected:false}];
+const graph=(maxDepth=4)=>createCompositionGraph({roots:[{id:'a',predict:exact},{id:'b',predict:folded}],maxDepth});
+const input={parents:['a','b'],development:cases('a','b'),validation:cases('c','d')};
+test('recursive graph requires explicit review and preserves ancestry',()=>{const g=graph(),n=g.experiment(input);assert.equal(n.depth,1);assert.equal(n.status,'candidate');assert.throws(()=>g.experiment({...input,parents:[n.id,'a']}),/review/);g.review(n.id,{reviewer:'local tester',reason:'synthetic test'});const r=g.experiment({parents:[n.id,'a'],development:cases('e','f'),validation:cases('g','h')});assert.equal(r.status,'rejected');assert.equal(g.list().length,3);});
+test('recursive graph rejects reused evidence and depth overflow',()=>{const g=graph(1),n=g.experiment(input);assert.throws(()=>g.experiment(input),/Previously used/);g.review(n.id,{reviewer:'tester',reason:'test'});assert.throws(()=>g.experiment({...input,parents:[n.id,'a']}),/limit/);});
+test('recursive graph snapshots cannot mutate internal review state',()=>{const g=graph(),n=g.experiment(input);n.status='reviewed';assert.equal(g.list().at(-1).status,'candidate');assert.throws(()=>g.review(n.id,{}),/review/);});

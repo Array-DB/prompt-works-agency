@@ -95,3 +95,15 @@ test('conflicting user timer is rejected before service installation',t=>{
     {env:{...process.env,HOME:home,XDG_CONFIG_HOME:path('config')},stdio:'pipe'}),/Existing unit differs/);
   assert.equal(fs.existsSync(join(units,'prompt-works-maintain-order.service')),false);
 });
+test('intake areas each receive up to three moves and six-entry rollback works',t=>{
+  const {path,batch,review}=fixture(t);
+  for(let i=0;i<4;i++){
+    fs.writeFileSync(path(`home-${i}.txt`),`home ${i}`);
+    fs.writeFileSync(path(`Downloads/download-${i}.txt`),`download ${i}`);
+  }
+  const plan=review();
+  assert.equal(plan.entries.filter(e=>e.area==='Home').length,3);
+  assert.equal(plan.entries.filter(e=>e.area==='Downloads').length,3);
+  assert.equal(batch.apply(plan,approve).moved,6);
+  assert.equal(batch.rollback(plan.id,approve).length,6);
+});

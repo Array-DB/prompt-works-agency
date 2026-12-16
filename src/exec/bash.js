@@ -21,13 +21,11 @@ import { spawn } from 'node:child_process';
 import fs   from 'node:fs';
 import os   from 'node:os';
 import path from 'node:path';
-import { randomBytes } from 'node:crypto';
 
 import { runInSession }       from './pwsh.js';
 import { observeCommand }     from '../engine/network.js';
 
 const LOG_FILE = path.join(os.homedir(), '.prompt-works', 'exec.log');
-const TMP_DIR  = path.join(os.tmpdir(), 'pw-bash');
 
 // ── safety classification (unchanged) ────────────────────────────────────
 const DENY = [
@@ -131,16 +129,16 @@ export async function runBash(command, opts = {}) {
 
   if (outputMode === 'tmpfile' && (raw.stdout_bytes > 0 || raw.stderr_bytes > 0)) {
     try {
-      fs.mkdirSync(TMP_DIR, { recursive: true });
-      const id = randomBytes(4).toString('hex');
+      const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pw-bash-'));
+      fs.chmodSync(outputDir, 0o700);
       if (raw.stdout_bytes > 0) {
-        stdoutPath = path.join(TMP_DIR, `pw-bash-${id}.out`);
-        fs.writeFileSync(stdoutPath, stdout);
+        stdoutPath = path.join(outputDir, 'stdout');
+        fs.writeFileSync(stdoutPath, stdout, { flag: 'wx', mode: 0o600 });
         stdout = stdout.slice(0, 8 * 1024);
       }
       if (raw.stderr_bytes > 0) {
-        stderrPath = path.join(TMP_DIR, `pw-bash-${id}.err`);
-        fs.writeFileSync(stderrPath, stderr);
+        stderrPath = path.join(outputDir, 'stderr');
+        fs.writeFileSync(stderrPath, stderr, { flag: 'wx', mode: 0o600 });
         stderr = stderr.slice(0, 8 * 1024);
       }
     } catch {

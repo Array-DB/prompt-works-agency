@@ -1,3 +1,4 @@
+import {requestCommandConfirmation} from './command-confirmation.js';
 import {dispatchTool} from '../agency/tool-dispatch.js';
 // v1.2 turn engine — bash-only on the wire, but intercepts file-edit patterns
 // client-side to show diff approval UI before running.
@@ -339,7 +340,8 @@ async function runOneBash(block, {
   shellScope, signal, exec, sessionAllow, confirm, confirmEditHunks,
   onToolCall, onToolResult, onStatus, onEditApplied,
 }) {
-  const cmd = (block.input?.command || '').trim();
+  if (!['ask', 'allow', 'yolo'].includes(exec)) return tr(block.id, 'Command execution disabled or invalid mode', true);
+  const cmd = typeof block.input?.command === 'string' ? block.input.command.trim() : '';
   if (!cmd) return tr(block.id, 'empty command', true);
 
   if (exec !== 'yolo' && classify(cmd) === 'deny') return tr(block.id, 'Command denied', true);
@@ -366,7 +368,7 @@ async function runOneBash(block, {
     if (c === 'deny') verdict = 'deny';
     else if (exec === 'allow' && c === 'allow') verdict = 'allow';
     else if (sessionAllow?.has(cmd))            verdict = 'allow';
-    else verdict = await confirm(cmd);
+    else verdict = await requestCommandConfirmation(confirm, cmd, signal);
   }
   if (verdict !== 'allow') {
     onToolResult?.({ action: 'result', ok: false, exit: null, preview: 'denied' });

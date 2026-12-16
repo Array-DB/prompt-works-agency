@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {runWorkforce} from './workforce.mjs';
+import {openExperience} from './experience.mjs';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const task=id=>({id,input:{a:'x',b:'x',context:'strict'},weights:{precision:1,recall:0}});
+const agent=(id,session,precision=1)=>({id,session,metrics:{precision,recall:1},contexts:['strict'],capacity:1});
+const session=()=>({execute:async()=>({id:'run',capability:'root',prediction:true})});
+test('workforce ranks agents and enforces capacity and global budget',async()=>{const r=await runWorkforce({agents:[agent('b',session(),.5),agent('a',session())],tasks:['1','2','3'].map(task),maxExecutions:2});assert.deepEqual(r.tasks.map(t=>t.agent),['a','b',undefined]);assert.equal(r.tasks[2].status,'budget-exhausted');assert.equal(r.completed,2);assert.equal(r.automaticPromotion,false);});
+test('workforce isolates failures, validates queue before execution and honors cancellation',async()=>{let calls=0;const a=agent('a',{execute:async()=>{calls++;throw Error('failure');}});await assert.rejects(runWorkforce({agents:[a],tasks:[task('1'),task('1')]}),/Invalid task/);assert.equal(calls,0);const r=await runWorkforce({agents:[a],tasks:[task('1'),task('2')]});assert.deepEqual(r.tasks.map(t=>t.status),['failed','no-eligible-agent']);const c=new AbortController();c.abort();assert.equal((await runWorkforce({agents:[a],tasks:[task('3')],signal:c.signal})).attempted,0);});
+test('workforce delegates to real persistent experience session',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-workforce-'));let j;try{const roots=[{id:'a',version:'1',predict:(a,b)=>a===b},{id:'b',version:'1',predict:(a,b)=>a.normalize('NFD').replace(/\p{M}/gu,'')===b.normalize('NFD').replace(/\p{M}/gu,'')}];const cases=(x,y)=>[{a:x+'é',b:x+'e',context:'strict',expected:false},{a:y+'é',b:y+'e',context:'loose',expected:true},{a:x,b:x,context:'strict',expected:true},{a:x,b:y,context:'loose',expected:false}];j=await openExperience({directory,roots});const n=await j.experiment({parents:['a','b'],development:cases('a','b'),validation:cases('c','d')});await j.review(n.id,{reviewer:'test',reason:'fixture'});const r=await runWorkforce({agents:[agent('a',j)],tasks:[task('1')]});assert.equal(r.completed,1);assert.equal(r.tasks[0].execution.prediction,true);assert.equal(j.history().at(-1).id,r.tasks[0].execution.id);}finally{await j?.close();await rm(directory,{recursive:true,force:true});}});

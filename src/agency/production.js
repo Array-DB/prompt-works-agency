@@ -7,9 +7,10 @@ const str = (v,n=16000) => typeof v==='string' && v.trim() && v.length<=n;
 export class DatabaseTools {
   #db; #collections;
   constructor(file,{collections=[]}={}) {
-    if(!str(file,4096)||!Array.isArray(collections)||!collections.every(id)) throw Error('Invalid database configuration');
+    if(!str(file,4096)||!Array.isArray(collections)||![...collections].every(id)) throw Error('Invalid database configuration');
     this.#collections=new Set(collections);this.#db=new DatabaseSync(file);
-    this.#db.exec('CREATE TABLE IF NOT EXISTS agency_records_v1 (collection TEXT, key TEXT, value TEXT NOT NULL, PRIMARY KEY(collection,key))');
+    try { this.#db.exec('CREATE TABLE IF NOT EXISTS agency_records_v1 (collection TEXT, key TEXT, value TEXT NOT NULL, PRIMARY KEY(collection,key))'); }
+    catch (error) { this.#db.close(); throw error; }
   }
   #check(c,k){if(!this.#collections.has(c)||!str(k,256))throw Error('Database scope denied');}
   get(c,k){this.#check(c,k);const row=this.#db.prepare('SELECT value FROM agency_records_v1 WHERE collection=? AND key=?').get(c,k);return row?JSON.parse(row.value):null;}

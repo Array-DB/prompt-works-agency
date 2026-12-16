@@ -12,10 +12,12 @@ export function executionBudget(limit) {
     try {
       while (used < limit) {
         signal?.throwIfAborted();
-        validate();
+        await validate();
+        signal?.throwIfAborted();
         const response = await infer(used++);
         signal?.throwIfAborted();
-        validate();
+        await validate();
+        signal?.throwIfAborted();
         const again = await dispatch(response);
         signal?.throwIfAborted();
         if (again !== true) return;

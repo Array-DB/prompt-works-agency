@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {matrixView} from './matrix-view.mjs';
+import {validateDraft} from './matrix-draft.mjs';
+test('nine preview clusters contain no recorded nodes',()=>{const v=matrixView(null,validateDraft);assert.equal(v.recorded,false);assert.equal(v.clusters.length,9);assert.equal(v.edges.length,8);assert.ok(v.clusters.every(c=>!c.nodes.length));});
+test('recorded relationships retain endpoints and omit extra fields',()=>{const r={nodes:[{id:'a',secret:'hidden'},{id:'b'}],edges:[{from:'a',to:'b',kind:'inheritance',secret:'hidden'}]};const v=matrixView(r,validateDraft);assert.equal(v.recorded,true);assert.deepEqual(v.edges,[{from:'a',to:'b',kind:'inheritance',source:0,target:1}]);assert.ok(!JSON.stringify(v).includes('hidden'));assert.equal(r.nodes[0].secret,'hidden');});
+test('invalid evidence falls back to preview',()=>assert.equal(matrixView({nodes:[{id:'a'}],edges:[{from:'a',to:'b',kind:'execution'}]},validateDraft).recorded,false));
+test('all 64 nodes assigned once',()=>{const v=matrixView({nodes:Array.from({length:64},(_,i)=>({id:String(i)})),edges:[]},validateDraft);assert.equal(new Set(v.clusters.flatMap(c=>c.nodes.map(n=>n.id))).size,64);});
+test('browser projection matches tested source',async()=>{const source=await readFile(new URL('./matrix-view.mjs',import.meta.url),'utf8');const js=await readFile(new URL('../src/agency/studio/studio.js',import.meta.url),'utf8');assert.ok(js.includes(source.replace('export function','function')));});

@@ -61,11 +61,11 @@ export async function createGroundZerro(config,{directory,embeddingProvider,rete
       retrieveKnowledge:track((query,opts)=>augmentKnowledge(knowledge,query,opts)),
       runWithKnowledge:track(async(agent,objective,{retrieval={},requireCitations=false,...opts}={})=>{
         foundation.gateway.assertActive(agent);
-        if(typeof requireCitations!=='boolean'||(requireCitations&&opts.tools?.length))throw Error('Strict citation requests are tool-free');
+        if(typeof requireCitations!=='boolean'||(opts.tools!==undefined&&(!Array.isArray(opts.tools)||opts.tools.length)))throw Error('Knowledge requests are tool-free');
         const evidence=await augmentKnowledge(knowledge,objective,{...retrieval,signal:opts.signal});
         foundation.gateway.assertActive(agent);
         if(requireCitations&&!evidence.sources.length)throw Error('Missing citation evidence');
-        const report=await foundation.gateway.run(agent,evidence.prompt,requireCitations?{...opts,tools:[],outputMode:"citation"}:opts);
+        const report=await foundation.gateway.run(agent,evidence.prompt,requireCitations?{...opts,tools:[],outputMode:"citation"}:{...opts,tools:[]});
         foundation.gateway.assertActive(agent);
         if(requireCitations===true && report.status==='completed'){
           const citations=knowledge.citations(report.answer,evidence.sources);

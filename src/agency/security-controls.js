@@ -8,6 +8,7 @@ export class SecretBroker {
   grant(service,name){if(!identifier(service)||!this.#secrets.has(name))throw new Error('Invalid grant');if(!this.#grants.has(service))this.#grants.set(service,new Set());this.#grants.get(service).add(name);}
   revoke(service,name){this.#grants.get(service)?.delete(name);}
   async use(service,name,consumer){if(typeof consumer!=='function'||!this.#grants.get(service)?.has(name)||!this.#secrets.has(name))throw new Error('Secret access denied');return consumer(this.#secrets.get(name));}
+  delete(name){if(!identifier(name))throw new TypeError('Invalid secret name');for(const grants of this.#grants.values())grants.delete(name);return this.#secrets.delete(name);}
   clear(){this.#grants.clear();this.#secrets.clear();}
 }
 // Exact relative path grants; underlying reader requires a trusted static tree.

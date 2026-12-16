@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createAgentCatalog,defaultAgentProfiles} from './agent-registry.mjs';
+import {proposeWorkforce} from './workforce-proposal.mjs';
+const project=(original='Develop a Manjaro desktop application.')=>({id:'demo',authorized:false,revisions:[{number:1,title:'Project',original,digest:createHash('sha256').update(original).digest('hex'),authorized:false}]});
+const catalog=()=>createAgentCatalog(defaultAgentProfiles());
+test('desktop proposal includes four distinct planning roles and no authority',()=>{const p=proposeWorkforce(project(),catalog());assert.equal(p.team.length,4);assert.equal(p.declaredCoverageComplete,true);assert.equal(p.executionReady,false);assert.equal(p.unverifiedCapabilities.length,4);});
+test('minimum cover combines compatible declared responsibilities',()=>{const profiles=defaultAgentProfiles();profiles[1].capabilities.push('desktop-design');assert.equal(proposeWorkforce(project(),createAgentCatalog(profiles)).team.length,3);});
+test('team limit and missing profiles report gaps',()=>{assert.equal(proposeWorkforce(project(),catalog(),{maxAgents:1}).missingCapabilities.length,3);assert.equal(proposeWorkforce(project(),createAgentCatalog([])).missingCapabilities.length,4);});
+test('unclassified project requires review',()=>{const p=proposeWorkforce(project('Something new'),catalog());assert.equal(p.categoryUnclassified,true);assert.equal(p.scopeNeedsReview,true);});
+test('dependencies excluded and tampered revision rejected',()=>{const profiles=defaultAgentProfiles();profiles[3].dependencies=['unavailable'];assert.deepEqual(proposeWorkforce(project(),createAgentCatalog(profiles)).missingCapabilities,['desktop-design']);const p=project();p.revisions[0].original+=' changed';assert.throws(()=>proposeWorkforce(p,catalog()));});

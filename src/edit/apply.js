@@ -18,7 +18,12 @@ function readCurrent(file) {
   const stat=fs.lstatSync(file,{throwIfNoEntry:false});
   if(!stat)return null;
   if(!stat.isFile())throw Error('Expected regular file');
-  return fs.readFileSync(file,'utf8');
+  const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK);
+  try {
+    const opened=fs.fstatSync(fd);
+    if(!opened.isFile()||opened.dev!==stat.dev||opened.ino!==stat.ino)throw Error('Edit target changed');
+    return fs.readFileSync(fd,'utf8');
+  } finally {fs.closeSync(fd);}
 }
 
 // Stage in the destination directory. Only a complete, flushed file is published.
@@ -74,6 +79,7 @@ function locked(fn) {
 }
 
 export function writeAtomic(absPath,newContent,{capture=true,expected}={}) {
+  if(typeof newContent!=='string')throw new TypeError('Expected text content');
   absPath=path.resolve(absPath);
   const commit=latest=>{
     const before=readCurrent(absPath);
@@ -102,7 +108,7 @@ export function sedDryRun(expr, originalContent) {
   const r = spawnSync('sed', ['--sandbox', '-e', cleanExpr], {
     input: originalContent, encoding: 'utf8', timeout: 5000,
   });
-  if (r.status !== 0) return null;
+  if (r.error || r.status !== 0) return null;
   return r.stdout;
 }
 

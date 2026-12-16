@@ -366,7 +366,7 @@ export function App({ cfg, client, auth, exec = 'ask', initialSystem = '', resum
         const command=kind==='agent-clean'?'/agent-clean apply':'/maintain Order apply';
         say(['Local batch '+plan.id+' • no changes yet',...plan.areas,
           ...plan.entries.map(e=>e.id+'. Move '+e.origin+' → '+e.target+' (SHA-256 '+e.stamp.split(':').at(-1)+')'),
-          'Only loose, unlinked document, picture and video candidates are eligible. Check references and file purpose yourself before approval.',
+          'Only loose, unlinked document, picture and video candidates are eligible (up to three per intake area). Check references and file purpose yourself before approval.',
           'Music, projects, paired assets, archives and duplicate disposal require manual review.',
           'Review within ten minutes. '+command+' asks for final confirmation.',
           'Rollback after a move: agency maintain-order rollback '+plan.id+' --confirm'].join('\n'));
@@ -684,7 +684,8 @@ status → ${health.label || (health.connected ? 'connected' : 'not connected')}
           `turns:      ${state.turns}`,
           `commands:   ${state.cmdsRun}`,
           `edits:      ${state.filesEdited}`,
-          `tokens:     ~${tokens.toLocaleString()} (auto-compacts at ~50,000)`,
+          `context tokens (estimate): ~${tokens.toLocaleString()} (auto-compacts at ~50,000)`,
+          `billing:    not measured by this command`,
           `Context:    ${promptWorksMdFiles.current.length > 0 ? 'PromptWorks.md' : 'none'}`,
           `cwd:        ${process.cwd()}`,
         ];

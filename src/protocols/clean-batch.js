@@ -58,6 +58,20 @@ function inspect(home,source,category,reverse=false){
   if(stat(target))fail('Destination occupied');
   return {source,category,origin,target,parents,stamp:fingerprint(origin,dev)};
 }
+// Read only private, bounded state files through a verified descriptor.
+function readState(path,limit){
+  const fd=fs.openSync(path,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK);
+  try{
+    const info=fs.fstatSync(fd);
+    if(!info.isFile()||info.nlink!==1||info.size>limit||(info.mode&0o077)||
+      (process.getuid&&info.uid!==process.getuid()))fail('Unsafe state file');
+    const buffer=Buffer.alloc(info.size+1);
+    let offset=0,count;
+    while(offset<buffer.length&&(count=fs.readSync(fd,buffer,offset,buffer.length-offset,null))>0)offset+=count;
+    if(offset!==info.size||fs.fstatSync(fd).mtimeMs!==info.mtimeMs)fail('Changed state file');
+    return buffer.subarray(0,offset);
+  }finally{fs.closeSync(fd);}
+}
 function log(path,event){
   const fd=fs.openSync(path,fs.constants.O_WRONLY|fs.constants.O_APPEND|fs.constants.O_NOFOLLOW);
   try{fs.writeFileSync(fd,JSON.stringify(event)+'\n');fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
@@ -96,26 +110,29 @@ export class CleanBatch {
     const file=join(root,'latest.json');
     const info=stat(file);
     if(!info?.isFile()||info.nlink!==1||info.size>16*1024*1024)fail('Run a local inventory first');
-    const raw=fs.readFileSync(file);
+    const raw=readState(file,16*1024*1024);
     const report=JSON.parse(raw);
-    if(report.home!==this.#home||report.protocol!=='Maintain Order'||!Array.isArray(report.intake))fail('Invalid inventory');
+    if(report.home!==this.#home||report.protocol!=='Maintain Order'||!Array.isArray(report.intake)||!Array.isArray(report.duplicates)||report.duplicates.some(g=>!Array.isArray(g?.paths)))fail('Invalid inventory');
     const duplicate=new Set(report.duplicates.flatMap(g=>g.paths));
-    const entries=[],targets=new Set();
+    const entries=[],targets=new Set(),blocked={Home:0,Downloads:0};
     for(const candidate of report.intake.slice(0,200)){
-      if(entries.length>=3)break;
-      if(duplicate.has(candidate.path))continue;
+      if(entries.length>=6)break;
+      if(!candidate||typeof candidate!=='object'||typeof candidate.path!=='string')continue;
+      const area=candidate.path.startsWith('Downloads/')?'Downloads':'Home';
+      if(entries.filter(e=>e.area===area).length>=3)continue;
+      if(duplicate.has(candidate.path)){blocked[area]++;continue;}
       try{
         const entry=inspect(this.#home,candidate.path,candidate.category);
-        if(targets.has(entry.target))continue;
+        if(targets.has(entry.target)){blocked[area]++;continue;}
         targets.add(entry.target);
-        entries.push(Object.freeze({...entry,parents:Object.freeze(entry.parents),id:entries.length+1}));
-      }catch{ /* Unverified, protected or occupied candidates are never offered. */ }
+        entries.push(Object.freeze({...entry,area,parents:Object.freeze(entry.parents),id:entries.length+1}));
+      }catch{ blocked[area]++; /* Unverified candidates are never offered. */ }
     }
     const areas=['Home','Documents','Music','Pictures','Videos','Downloads','Projects'].map(area=>{
       const count=report.areaCounts?.[area];
       const offered=entries.filter(e=>(e.source.startsWith('Downloads/')?'Downloads':'Home')===area).length;
       const reason=area==='Projects'?'manual Git and backup review':area==='Music'?'metadata and playlists require review':
-        ['Home','Downloads'].includes(area)?offered+' eligible moves':'existing collections require purpose and reference review';
+        ['Home','Downloads'].includes(area)?offered+' eligible moves; '+blocked[area]+' inspected candidates blocked':'existing collections require purpose and reference review';
       return area+' • '+(Number.isSafeInteger(count)?count+' files':'rescan for counts')+' • '+reason;
     });
     const plan=Object.freeze({areas:Object.freeze(areas),id:randomUUID(),entries:Object.freeze(entries),generatedAt:report.generatedAt});
@@ -130,7 +147,7 @@ export class CleanBatch {
     const root=this.#root();
     const latest=join(root,'latest.json');
     const info=stat(latest);
-    if(performance.now()>pending.expires||!info?.isFile()||info.size>16*1024*1024||digest(fs.readFileSync(latest))!==pending.digest)
+    if(performance.now()>pending.expires||!info?.isFile()||info.size>16*1024*1024||digest(readState(latest,16*1024*1024))!==pending.digest)
       fail('Inventory changed or review expired');
     const receipt=join(root,plan.id+'.jsonl');
     fs.writeFileSync(receipt,JSON.stringify({id:plan.id,entries:plan.entries})+'\n',{flag:'wx',mode:0o600,flush:true});
@@ -151,8 +168,8 @@ export class CleanBatch {
     const receipt=join(this.#root(),id+'.jsonl');
     const info=stat(receipt);
     if(!info?.isFile()||info.nlink!==1||info.size>65536)fail('Invalid receipt');
-    const [batch,...events]=fs.readFileSync(receipt,'utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
-    if(batch.id!==id||!Array.isArray(batch.entries)||batch.entries.length>3)fail('Invalid receipt');
+    const [batch,...events]=readState(receipt,65536).toString('utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
+    if(batch.id!==id||!Array.isArray(batch.entries)||batch.entries.length>6)fail('Invalid receipt');
     const restored=[];
     for(const entry of batch.entries.toReversed()){
       if(events.findLast(event=>event.id===entry.id)?.status!=='moved')continue;

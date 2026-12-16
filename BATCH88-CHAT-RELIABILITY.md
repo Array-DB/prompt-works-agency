@@ -1,0 +1,2 @@
+# Batch 88
+Original site palette restored. Local message action SVGs, upward model picker, waiting animation, explicit voice status and installer synthesis smoke test. Edit copies the message into the composer as a new turn; Share uses native sharing or clipboard. Manual startup prints a one-use auto-connect URL valid for 60 seconds; GNOME retains existing one-use authentication. No public token endpoint or saved chats. Voice still requires installation and browser permission; live audio and browser tests not performed here. Prior archive unchanged.

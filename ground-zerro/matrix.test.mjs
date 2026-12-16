@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {executeMatrix} from './neural-capability-matrix.mjs';
+const node=(id,run)=>({id,run,validate:()=>true});
+test('feedback uses previous turn only',async()=>{const r=await executeMatrix({input:0,turns:3,nodes:[node('a',({incoming})=>(incoming[0]?.value??0)+1),node('b',({incoming})=>incoming[0].value)],edges:[{from:'a',to:'b',kind:'execution'},{from:'b',to:'a',kind:'feedback'}]});assert.equal(r.status,'completed');assert.deepEqual(r.turns.map(t=>t.nodes[1].value),[1,2,3]);});
+test('immediate cycles rejected',async()=>{await assert.rejects(executeMatrix({input:0,nodes:[node('a',()=>1)],edges:[{from:'a',to:'a',kind:'execution'}]}),/cycle/);});
+test('literal validation and cancellation',async()=>{const n={...node('a',()=>1),validate:()=>1};assert.equal((await executeMatrix({input:0,nodes:[n],edges:[]})).status,'rejected');assert.equal((await executeMatrix({input:0,nodes:[n],edges:[],signal:AbortSignal.abort()})).status,'stopped');});

@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {executeCube,cells,lanes,readCube} from './cube.mjs';
+import {runRuntime} from './runtime.mjs';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const config=()=>({objective:'test',inputs:Object.fromEntries(lanes.map(l=>[l,1])),handlers:Object.fromEntries(lanes.map(l=>[l,{process:v=>v+1,validate:v=>v===2}]))});
+test('nine cells execute in stage order',async()=>{const r=await executeCube(config());assert.equal(r.status,'completed');assert.deepEqual(Object.keys(r.cells),cells);assert.equal(r.automaticPromotion,false);});
+test('invalid contract rejected before execution',async()=>{const c=config();delete c.handlers.agents;await assert.rejects(executeCube(c),TypeError);});
+test('validation must return literal true',async()=>{const c=config();c.handlers.tools.validate=()=>1;assert.equal((await executeCube(c)).status,'rejected');});
+test('handler failure and cancellation',async()=>{const c=config();c.handlers.tools.process=()=>{throw Error('failure');};assert.equal((await executeCube(c)).status,'failed');assert.equal((await executeCube({...config(),signal:AbortSignal.abort()})).status,'stopped');});
+test('Rotor persists actual cube checkpoint',async()=>{const directory=await mkdtemp(join(tmpdir(),'cube-'));try{const r=await runRuntime({directory});const c=await readCube(directory);assert.equal(c.id,r.lastCube);assert.equal(c.status,'completed');assert.equal(Object.keys(c.cells).length,9);}finally{await rm(directory,{recursive:true,force:true});}});

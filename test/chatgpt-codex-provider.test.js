@@ -97,6 +97,7 @@ test('Codex retries malformed output and hands a structured call back to PromptW
   assert.equal(events[0].name, 'bash');
   assert.deepEqual(events[0].arguments, { command: 'pwd' });
   assert.equal(events[1].type, 'done');
+  assert.equal(events[1].reason, 'tool_use');
 });
 
 test('bridge accepts fenced JSON and object arguments, rejecting mixed invalid calls', () => {

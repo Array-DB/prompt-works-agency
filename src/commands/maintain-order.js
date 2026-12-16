@@ -19,7 +19,7 @@ function systemdArgument(path) {
   return `"${escaped}"`;
 }
 
-function installSchedule() {
+export function installSchedule() {
   const configHome = process.env.XDG_CONFIG_HOME;
   const directory = join(configHome && isAbsolute(configHome) ? configHome : join(homedir(), '.config'), 'systemd', 'user');
   const executable = systemdArgument(process.execPath);
@@ -44,6 +44,11 @@ Unit=${unitName}.service
 WantedBy=timers.target
 `;
   mkdirSync(directory, { recursive: true });
+  for (const path of [join(directory, '..'), directory]) {
+    const stat = lstatSync(path);
+    if (!stat.isDirectory() || (process.getuid && stat.uid !== process.getuid()) || (stat.mode & 0o022))
+      throw new Error(`Unsafe unit directory: ${path}`);
+  }
   const units=[['service',service],['timer',timer]];
   // Validate both files before installing either. Never follow a unit symlink.
   for(const [extension,content] of units){
@@ -58,7 +63,8 @@ WantedBy=timers.target
       writeFileSync(path, content, { flag: 'wx', mode: 0o644 });
     } catch (error) {
       if (error.code !== 'EEXIST') throw error;
-      if (!lstatSync(path).isFile() || readFileSync(path, 'utf8') !== content) throw new Error(`Existing unit differs: ${path}`);
+      const stat = lstatSync(path);
+      if (!stat.isFile() || stat.nlink !== 1 || readFileSync(path, 'utf8') !== content) throw new Error(`Existing unit differs: ${path}`);
     }
   }
 

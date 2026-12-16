@@ -1,198 +1,355 @@
 <p align="center">
-  <img src="assets/branding/hero-banner.webp" width="100%" alt="PromptWorks Agency — black, neon cyan and metallic gold cinematic brand banner" />
+  <img src="assets/branding/hero-banner.webp" alt="Prompt Works Agency — multi-provider AI developer CLI" width="100%" />
 </p>
 
-<h1 align="center">PROMPTWORKS AGI-G0</h1>
-<h3 align="center">GROUND ZERRO · AGENT G0 · AGENCY STUDIO</h3>
-<p align="center"><strong>A multi-provider developer toolkit and research workspace for human-governed AI workflows.</strong></p>
-
+<h1 align="center">Prompt Works Agency</h1>
+<p align="center"><strong>One CLI. Multiple AI providers. Governed agent workflows.</strong></p>
 <p align="center">
-  <a href="https://github.com/Array-DB/prompt-works-agency"><img src="https://img.shields.io/badge/Project-PromptWorks-00D9F7?style=for-the-badge" alt="PromptWorks" /></a>
-  <img src="https://img.shields.io/badge/Version-v5.29.0--alpha.1-E4B75C?style=for-the-badge" alt="Version v5.29.0-alpha.1" />
-  <img src="https://img.shields.io/badge/Release-Research%20Alpha-222A35?style=for-the-badge" alt="Research Alpha" />
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D22.5-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 22.5 or later" />
-  <a href="https://github.com/Array-DB/prompt-works-agency/actions/workflows/alpha-smoke.yml"><img src="https://github.com/Array-DB/prompt-works-agency/actions/workflows/alpha-smoke.yml/badge.svg" alt="Alpha smoke checks" /></a>
+  <img src="https://img.shields.io/badge/version-5.29.0--alpha.1-00CFE8?style=flat-square" alt="Version 5.29.0-alpha.1" />
+  <img src="https://img.shields.io/badge/status-development%20alpha-E5B83B?style=flat-square" alt="Development alpha" />
+  <img src="https://img.shields.io/badge/Node.js-24-339933?style=flat-square" alt="Recommended Node.js 24" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PromptWorks%20Dual%20v1.0-E5B83B?style=flat-square" alt="PromptWorks Dual License v1.0" /></a>
 </p>
 <p align="center">
-  <a href="#the-asset--agent-g0">Agent G0</a> ·
-  <a href="#agency-studio">Studio</a> ·
-  <a href="#official-original-theme-soundtrack">Soundtrack</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="#release-integrity">Release Integrity</a>
+  <a href="#quick-start">Quick start</a> · <a href="#capabilities">Capabilities</a> · <a href="#providers">Providers</a> · <a href="#documentation">Documentation</a> · <a href="#release-status">Release status</a>
 </p>
 
----
+## Overview
 
-> [!IMPORTANT]
-> **Source-available research Alpha.** This project is not a production-ready AGI system. Formal acceptance, live Studio integration and independent security verification are incomplete. See [SECURITY.md](SECURITY.md), [FEATURE-MATRIX.md](FEATURE-MATRIX.md) and [the current release guide](docs/RELEASE-5.29.0-alpha.1.md).
+Prompt Works Agency is a source-available, multi-provider AI developer CLI and agentic framework. It combines terminal-based assistance, agent orchestration, persistent memory, governed tools and a local browser-based Studio. Powered by PromptWorks AGI-G0 and developed by Antonio.
 
-## OVERVIEW
+> **Development prerelease:** This is not a stable or production-ready release. Review the current acceptance register and security boundaries before using it with sensitive data or important repositories.
 
-Prompt Works Agency combines a terminal developer toolkit, JavaScript SDK and local browser workspace. GROUND ZERRO is the research framework; Agent G0 is the fictional brand identity.
+## Capabilities
 
-## QUICK START
-**Requirements:** Linux (Manjaro supported as a target), Node.js 22.5+ (Node.js 24 recommended), npm and Git. Chromium is optional for browser verification.
+| Area | What the project provides |
+| --- | --- |
+| Developer CLI | Interactive chat, persistent shell sessions, HTTP fetch and reviewed file edits |
+| Agent framework | Agent identities, teams, delegation, task graphs and workflow checkpoints |
+| Memory | SQLite-backed persistent memory, scoped retrieval and optional embeddings |
+| Research | Public search adapters and document retrieval |
+| Governance | Tool permissions, approval boundaries, cancellation and audit mechanisms |
+| Studio | Local browser interface for agent workflows, research, documents and schedules |
+| SDK | JavaScript integration entry points for building custom hosts |
+
+<p align="center"><img src="assets/branding/agency-team.webp" alt="Illustrated Prompt Works agent team" width="100%" /></p>
+
+<!-- AGENT-CATALOGUE:START -->
+## Available Agents
+
+PromptWorks AGI-G0 provides a central agent identity
+and a catalogue of specialist planning agents.
+
+| Agent | Division | Capability |
+| --- | --- | --- |
+| Agent G0 — The Asset | Central orchestration | Framework assistance |
+| Executive & Operations | executive | project-planning |
+| Software Engineering | software | software-design |
+| Web Development | web | web-design |
+| Native Linux Development | linux | desktop-design |
+| AI Engineering | ai | model-evaluation |
+| Agent Development | agents | workflow-design |
+| Game Development | game | game-design |
+| Film Production | film | storyboarding |
+| Music Production | music | composition |
+| Image Production | image | visual-design |
+| Research & Analytics | research | literature-review |
+| Independent Verification | verification | test-planning |
+
+**Registered specialist profiles:** 12
+
+Specialist profiles are planning identities, not independently
+certified autonomous production services.
+
+### List registered agents
 
 ```bash
-# Clone the official existing repository
-git clone https://github.com/Array-DB/prompt-works-agency.git
-cd prompt-works-agency
-
-# Install exactly the locked dependency tree
-npm ci --no-audit --no-fund
-
-# Validate the CLI and run its current repository test suite
-npm run smoke-test
-npm test
-
-# Launch the existing Studio in offline research mode
-# The branding-only GitHub update does not modify Studio port handling.
-npm run studio -- --offline --research
+node examples/list-agents.mjs
 ```
 
-Open the **actual local URL printed by the server**, enter the generated session token if requested and stop it using `Ctrl+C`. The existing repository currently uses its original Studio port configuration; the brand deployment does not silently alter it.
+Agent definitions are maintained in
+[agent-profiles.json](ground-zerro/agent-profiles.json).
 
-### Developer CLI
+<!-- AGENT-CATALOGUE:END -->
+
+## Quick start
+
+Use Node.js 24, npm 11, Git and GNU sed as recommended by the current release guide. Run the following from the extracted or cloned repository root.
+
+```bash
+npm ci
+npm test
+npm run acceptance
+```
+
+### Launch Studio offline
+
+```bash
+npm run studio -- --offline --research --documents --schedules
+```
+
+Open <http://127.0.0.1:8765> and enter the session token printed in the terminal. No live provider credentials are needed in offline mode. Stop Studio with `Ctrl+C`.
+
+### Launch the CLI
 
 ```bash
 npm start -- --help
 npm start -- chat
 ```
 
-The CLI supports integrations with Anthropic, OpenAI, Google Gemini, Ollama, OpenRouter and a separate ChatGPT/Codex CLI bridge, subject to provider setup and support. Never commit API keys, `.env` files or local registries.
-
-## AGENCY STUDIO
-<p align="center"><img src="assets/branding/studio-banner.webp" width="100%" alt="Agency Studio brand artwork" /></p>
-
-Agency Studio provides a local browser workspace for inspecting project workflows, research, system evidence and governed operations. It includes a visualized CONSTRUCT_CUBE, Agent G0 identity, Neural Network, Neural Capability Matrix and PROMPT WORKS JOURNALS. Some modules are research prototypes or read-only views, not production execution systems.
-
-<p align="center"><img src="assets/branding/agency-team.webp" width="100%" alt="PromptWorks agency team concept art" /></p>
-
-<details>
-<summary>Original Home artwork</summary>
-
-### Original Home artwork
-
-<p align="center"><img src="assets/branding/agency-home-art.webp" width="48%" alt="Original Agent World Model and Agent G0 The Asset poster displayed in Studio Home" /></p>
-
-Artwork is concept illustration, not evidence of live agent autonomy or physical sensing.
-
-
-</details>
-
-## ARCHITECTURE
-```mermaid
-flowchart TD
-    H[Human developer] --> C[CLI / SDK]
-    H --> S[Agency Studio]
-    C --> F[Research framework]
-    S --> F
-    F --> E[Evidence and review]
-    F --> P[Project planning]
-    E --> R[Human approval]
-    P --> R
-```
-
-*Conceptual overview, not a runtime dependency diagram.*
-
-
-| System | Responsibility | Current boundary |
-| :-- | :-- | :-- |
-| **Prompt Works Agency** | Multi-provider developer CLI and SDK | Provider setup required for live calls |
-| **GROUND ZERRO** | Experimental agent capability framework | Research / Alpha |
-| **Agent G0** | Fictional character and Studio identity | No independent authority |
-| **Agency Studio** | Local browser workspace | Authentication and live testing required |
-| **CONSTRUCT_CUBE** | Structured orchestration views | Human-governed design |
-| **Effecto Motor / Rotors** | Controlled stateful coordination | Bounded recorded workflows |
-| **Neural Network** | Conceptual and recorded connectivity | Not autonomous intelligence |
-| **Neural Capability Matrix** | Capability relationships and lineage | No automatic talent promotion |
-| **PROMPT WORKS JOURNALS** | Project intake, revisions, planning, continuity | No implicit execution authorization |
-| **Governance** | Permission boundaries, records and review | Independent verification pending |
-
-<details>
-<summary><strong>Explore the system artwork</strong></summary>
-
-### Neural Network
-<img src="assets/branding/neural-network.webp" width="100%" alt="Neural Network original artwork" />
-
-### Neural Capability Matrix
-<img src="assets/branding/neural-capability-matrix.webp" width="100%" alt="Neural Capability Matrix original artwork" />
-
-### Spatial World Model
-<img src="assets/branding/world-model-ground-zerro.webp" width="100%" alt="Spatial World Model conceptual artwork" />
-
-The World Model is a virtual research concept. This artwork does not indicate deployed through-wall sensors, physiological tracking or audio capture.
-
-</details>
-
-## PROMPT WORKS JOURNALS
-Project notes can be interpreted into persistent, revision-aware project records. The framework proposes specialist teams, assembly-line tasks, continuity checkpoints and generated Obsidian snapshots. Original notes are preserved. A proposed plan **does not grant authorization** to execute tasks, edit the original journal or expand capabilities.
-
-This describes the separate development snapshot, not verified functionality of the current GitHub checkout. See the [release guide](docs/RELEASE-5.29.0-alpha.1.md).
-
-## THE ASSET — Agent G0
-<table>
-  <tr>
-    <td width="43%" align="center"><img src="assets/branding/agent-g0.webp" width="320" alt="Agent G0, the official fictional mascot of PromptWorks" /></td>
-    <td valign="middle"><h3>AGENT G0</h3><h4>THE ASSET</h4><p>The signature fictional character at the heart of the PromptWorks visual identity: grounded engineering, ambitious creative research, and human-governed agent workflows.</p><p><strong>GROUND ZERRO</strong> is the research framework. <strong>Agency Studio</strong> is its local inspection and operations interface. <strong>Prompt Works Agency</strong> remains the multi-provider developer CLI.</p></td>
-  </tr>
-</table>
-
-### The official Agent G0 visual series
-
-<table>
-  <tr>
-    <td align="center" width="33%"><img src="assets/branding/agent-g0.webp" width="100%" alt="Agent G0 — The Asset mascot" /><br /><strong>THE ASSET</strong></td>
-    <td align="center" width="33%"><img src="assets/branding/agent-g0-orchestrator.webp" width="100%" alt="Agent Master Orchestrator — cinematic illustration" /><br /><strong>MASTER ORCHESTRATOR</strong></td>
-    <td align="center" width="33%"><img src="assets/branding/agent-g0-poster.webp" width="100%" alt="Agent G0 — The Asset poster" /><br /><strong>AGENT G0 POSTER</strong></td>
-  </tr>
-</table>
-
-## OFFICIAL ORIGINAL THEME SOUNDTRACK
-<p align="center"><strong>GROUND ZERRO — THE ASSET</strong><br />Original cinematic electronic instrumental · 42 seconds · MP3</p>
-
-<p align="center">
-  <a href="assets/audio/ground-zerro-the-asset-theme.mp3"><img src="https://img.shields.io/badge/%E2%96%B6_LISTEN-THE_ASSET_THEME-00D9F7?style=for-the-badge&logo=musicbrainz&logoColor=black" alt="Listen to the Agent G0 theme soundtrack" /></a>
-  <a href="assets/audio/ground-zerro-the-asset-theme.mp3?raw=1"><img src="https://img.shields.io/badge/%E2%86%93_DOWNLOAD-MP3-E4B75C?style=for-the-badge" alt="Download original theme soundtrack MP3" /></a>
-</p>
-
-The theme was created specifically for this project using synthesized sounds, without external song samples. GitHub does not autoplay audio inside repository READMEs. [Audio notes](assets/audio/README.md).
-
-## RELEASE INTEGRITY
-| Batch 78 recorded evidence | Value |
-| :-- | --: |
-| G0 unit/regression tests | **156 passed** |
-| G0 test failures | **0** |
-| Formal requirements accepted historically | **90 / 131** |
-| Open requirements | **41** |
-| Full-framework checks | **Not established for Batch 78** |
-| Stable release gate | **Blocked** |
-
-These are **historical local Batch 78 results from a separate development package**, not verified results for the current GitHub `main` checkout or GitHub Actions. No production readiness or independent security certification is implied.
+To make the `prompt-works` and `agency` commands available locally through npm:
 
 ```bash
-npm run smoke-test
-npm test
-npm run acceptance
-npm run release:check
+npm link
+prompt-works --help
 ```
 
-## DOCUMENTATION
-- [Project architecture](ARCHITECTURE.md)
-- [Agency framework](AGENCY.md)
-- [Foundation](FOUNDATION.md)
-- [Feature matrix](FEATURE-MATRIX.md)
-- [Roadmap](ROADMAP.md)
-- [Security](SECURITY.md)
-- [Contribution guidelines](CONTRIBUTING.md)
-- [Changes](CHANGES.md)
-- [Current release guide](docs/RELEASE-5.29.0-alpha.1.md)
-- [Brand asset usage](assets/branding/README.md)
-- [Original music](assets/audio/README.md)
+Live chat requires a configured provider. See [.env.example](.env.example) and the [release guide](docs/RELEASE-5.29.0-alpha.1.md). Keep credentials out of Git.
 
-## LICENSE & CREDITS
-Source-available under the [PromptWorks Dual License v1.0](LICENSE); commercial use requires a separate license. **Not OSI open source.** Original visual assets are published as part of the project's identity; consult the applicable license before reuse.
+## Providers
 
-<p align="center"><img src="assets/branding/mascot.webp" width="96" alt="PromptWorks mascot" /></p>
-<p align="center"><strong>THE ASSET HAS A HOME.</strong><br />PROMPTWORKS · GROUND ZERRO · AGENT G0 · AGENCY STUDIO<br /><sub>Created by Antonio · <a href="https://github.com/Array-DB/prompt-works-agency">Array-DB/prompt-works-agency</a></sub></p>
+| Provider | Integration |
+| --- | --- |
+| Anthropic / Claude | Anthropic adapter |
+| OpenAI | API-key / compatible endpoint adapter |
+| ChatGPT | Official Codex CLI bridge; separate from OpenAI API-key access |
+| Google Gemini | Gemini adapter |
+| Ollama | Local model adapter |
+| OpenRouter | OpenAI-compatible provider |
+
+Provider availability, account requirements and feature support vary. Hosted account and billing behavior are not established by the current local inference checks.
+
+```bash
+prompt-works login --provider chatgpt
+prompt-works connections
+prompt-works --provider chatgpt chat
+```
+
+The Codex bridge may install the official Codex CLI if missing on Linux/macOS. Review the [original CLI guide](README.legacy.md) for historical configuration details and the current release guide for supported behavior.
+
+## Interface preview
+
+<p align="center"><img src="assets/prompt-works-preview.png" alt="Existing Prompt Works interface preview" width="90%" /></p>
+
+## Repository structure
+
+```text
+bin/          CLI entry point
+src/          Runtime, providers, agents and interface
+docs/         Release guides, acceptance records and evidence
+examples/     SDK and Studio examples
+extensions/   Extension examples and integrations
+scripts/      Build, validation and installation utilities
+test/         Regression tests
+assets/       Interface graphics and branding
+```
+
+## Release status
+
+The supplied [5.29.0-alpha.1 release report](docs/RELEASE-5.29.0-alpha.1.md) records:
+
+| Metric | Reported result |
+| --- | ---: |
+| Accepted requirements | 90 / 131 |
+| Open requirements | 41 |
+| Regression tests passed | 409 |
+
+These are historical results from the supplied release evidence, not a new verification run. See the [acceptance register](docs/ACCEPTANCE-5.29.md) for scope and outstanding work.
+
+## Documentation
+
+| Guide | Purpose |
+| --- | --- |
+| [Current release](docs/RELEASE-5.29.0-alpha.1.md) | Installation, migration and limitations |
+| [Architecture](ARCHITECTURE.md) | System design |
+| [Agency SDK](docs/AGENCY.md) | Framework and integration |
+| [Security](SECURITY.md) | Security boundaries |
+| [Feature matrix](FEATURE-MATRIX.md) | Implementation status |
+| [Roadmap](ROADMAP.md) | Planned development |
+| [Changelog](CHANGES.md) | Release history |
+| [Contributing](CONTRIBUTING.md) | Contribution requirements |
+| [Original README](README.legacy.md) | Preserved historical documentation |
+| [Brand assets](assets/branding/README.md) | Logos, banners and illustrations |
+
+## Development
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run smoke-test
+npm test
+```
+
+## License
+
+Source-available under the [PromptWorks Dual License v1.0](LICENSE). Community use and redistribution are subject to its terms; commercial use requires a separate license. This is not an OSI open-source license.
+
+<p align="center"><img src="assets/branding/mascot.webp" alt="Prompt Works Agency robot mascot" width="180" /></p>
+<p align="center"><strong>Prompt Works Agency</strong><br />Created by Antonio · Powered by AGI-G0</p>
+
+Batch 34.7: see [Neural Network inspector](BATCH34.7-NETWORK.md).
+
+Batch 34.8: see [interactive matrix](BATCH34.8-MATRIX.md).
+
+Batch 34.9: see [integrated architecture inspection](BATCH34.9-ARCHITECTURE.md).
+
+## Batch 35
+See [reliability checkpoint](BATCH35-RELIABILITY.md).
+
+## Batch 36 — Acceptance checkpoint
+
+See [BATCH36-ACCEPTANCE.md](BATCH36-ACCEPTANCE.md). Stable release remains blocked; historical register unchanged.
+
+## Batch 37
+See [read-only journal intake](BATCH37-JOURNALS.md).
+
+## Batch 38
+See [persistent project registry](BATCH38-REGISTRY.md).
+
+## Batch 39
+See [Specialized Agent Registry](BATCH39-AGENTS.md).
+
+## Batch 39.1
+Compact borderless home chat, shared Lucide icon loader with local fallbacks, and transparent Ground Zerro emblem. Draft-only controls remain disabled. G0 tests: 104 passed; browser visual verification pending.
+
+## Batch 40
+
+See [workforce proposals](BATCH40-WORKFORCE.md).
+
+## Batch 41 — Development Assembly Lines
+
+See [BATCH41-ASSEMBLY.md](BATCH41-ASSEMBLY.md).
+
+## Batch 42
+See [Scheduled Project Continuity](BATCH42-CONTINUITY.md).
+
+Batch 43 initial capability assessment: see [BATCH43-CAPABILITY-ASSESSMENT.md](BATCH43-CAPABILITY-ASSESSMENT.md).
+
+## Batch 44
+See [Obsidian synchronization](BATCH44-OBSIDIAN.md).
+
+Batch 45: see [Journals inspection](BATCH45-JOURNALS.md).
+
+## Batch 46
+See [Journals lifecycle verification](BATCH46-VERIFICATION.md).
+
+## Batch 47 — Integrated release acceptance
+
+See [BATCH47-ACCEPTANCE.md](BATCH47-ACCEPTANCE.md) for fresh verification and remaining release blockers. Stable release remains blocked.
+
+## Batch 48 — Full-framework verification
+
+See [BATCH48-FRAMEWORK.md](BATCH48-FRAMEWORK.md) for fresh regression evidence and dependency blockers.
+
+## Batch 49
+See [browser verification checkpoint](BATCH49-BROWSER.md).
+
+See [Batch 50 Journals acceptance](BATCH50-JOURNALS-ACCEPTANCE.md) for navigation and provisional evidence inventory.
+
+## Batch 50.1
+
+See [Journals interface expansion](BATCH50.1-JOURNALS-UI.md).
+
+Batch 51: see [Persistence & Recovery Verification](BATCH51-RECOVERY.md).
+
+## Batch 52 — Security & Governance Review
+
+See [BATCH52-SECURITY.md](BATCH52-SECURITY.md) for four new defensive regression tests and their limitations.
+
+## Batch 53 — Acceptance gap reconciliation
+
+See [BATCH53-RECONCILIATION.md](BATCH53-RECONCILIATION.md). Launch with `STUDIO_PORT=0 npm run g0:studio` and use the printed URL.
+
+## Batch 54 — Beta assessment
+
+See [BATCH54-BETA-ASSESSMENT.md](BATCH54-BETA-ASSESSMENT.md). Beta decision: no-go; Alpha retained. Start Studio with `STUDIO_PORT=0 npm run g0:studio`.
+
+Batch 55: see [dependency reproducibility](BATCH55-DEPENDENCIES.md).
+
+## Batch 56 — Full-framework verification
+
+See [BATCH56-FRAMEWORK.md](BATCH56-FRAMEWORK.md) for fresh command results and limitations. Use `STUDIO_PORT=0 npm run g0:studio` for automatic port allocation.
+
+Batch 57: see [Studio verification](BATCH57-STUDIO.md). Use STUDIO_PORT=0 and the actual printed URL.
+
+### Batch 58
+See [Journals specification reconciliation](BATCH58-JOURNALS-RECONCILIATION.md). Section-level review; no acceptance promotion.
+
+### Batch 59 — Security and recovery
+See [BATCH59-SECURITY-RECOVERY.md](BATCH59-SECURITY-RECOVERY.md). Three new defensive tests; 147 G0 tests passed. No production changes. Start with `STUDIO_PORT=0 npm run g0:studio`.
+
+### Batch 60 — Beta release reassessment
+See [BATCH60-BETA-REASSESSMENT.md](BATCH60-BETA-REASSESSMENT.md). 147 G0 tests passed; Beta remains blocked. Use `STUDIO_PORT=0 npm run g0:studio`.
+
+### Batch 60.1 — Agent G0 mascot
+See [BATCH60.1-MASCOT.md](BATCH60.1-MASCOT.md). Start with `STUDIO_PORT=0 npm run g0:studio`.
+
+## Batch 60.2
+Open `#worldModelPanel` from the Studio drawer or home. Original spatial concept artwork; read-only. See `BATCH60.2-WORLD-MODEL.md`. Start with `STUDIO_PORT=0 npm run g0:studio`.
+
+## Batch 61 — Manjaro environment verification
+
+See [BATCH61-MANJARO.md](BATCH61-MANJARO.md) for evidence collection and limitations.
+
+## Batch 62
+
+Diagnostic counter correction and regression evidence: [BATCH62-FRAMEWORK-DEFECT.md](BATCH62-FRAMEWORK-DEFECT.md).
+
+## Batch 63
+See [authenticated Studio verification](BATCH63-STUDIO-VERIFICATION.md). Live checks remain pending due to missing dependencies.
+
+### Batch 64 — Journals Data Integrity
+
+Two additional lifecycle tests passed (150/150 G0 tests). See [Batch 64](BATCH64-JOURNALS-INTEGRITY.md). Production source unchanged; live verification remains pending.
+
+## Batch 65 — Controlled recovery
+See [BATCH65-CONTROLLED-RECOVERY.md](BATCH65-CONTROLLED-RECOVERY.md). Two isolated process termination tests; 152 G0 tests passed.
+
+### Batch 66 — Release Candidate Assessment
+
+See [BATCH66-RELEASE-CANDIDATE.md](BATCH66-RELEASE-CANDIDATE.md). Fresh G0: 152 passed, zero failed. Stable gate and dependency inspection remain blocked. Retain Alpha; no production changes.
+
+
+Batch 67: [Acceptance gap inventory](BATCH67-ACCEPTANCE-GAPS.md). All 41 historical open requirements retained; no promotions.
+
+## Batch 68
+
+See [environment blocker evidence](BATCH68-ENVIRONMENT.md). Alpha retained; offline installation blocked, 152 G0 tests passed.
+
+## Batch 68.1
+Original Home artwork below operational controls; static display only. See BATCH68.1-HOME-ART.md.
+
+### Batch 69 — Framework verification
+See [BATCH69-FRAMEWORK.md](BATCH69-FRAMEWORK.md). Full framework checks remain dependency-blocked; no release promotion.
+
+## Batch 70
+Expanded Home poster visual verification; 152 G0 tests passed. Live browser verification blocked by missing yaml. See BATCH70-VISUAL-ACCEPTANCE.md.
+
+## Batch 71 — Journals protection verification
+
+153 G0 tests passed; see BATCH71-JOURNALS-PROTECTION.md.
+
+### Batch 72 — Formal acceptance reassessment
+
+153 G0 tests passed; 90 historical acceptances and 41 open requirements. Alpha retained. See [Batch 72](BATCH72-FORMAL-ACCEPTANCE.md).
+
+### Batch 73
+Local evidence collector: `bash examples/collect-manjaro-evidence.sh`. See `BATCH73-MANJARO-EVIDENCE.md`. Actual Manjaro results pending.
+
+### Batch 74
+Bounded evidence collector checks; see BATCH74-DEFECT-REMEDIATION.md. G0 regression: 154 passed.
+
+### Batch 75 — Studio integration
+Expanded local browser verification across eight routes at two viewport widths. 154 regression tests passed; live startup blocked by missing yaml. See BATCH75-STUDIO-INTEGRATION.md.
+
+## Batch 76 — Journals integration
+
+See [Batch 76 evidence](BATCH76-JOURNALS-INTEGRATION.md). Isolated lifecycle tests: 5/5; G0 suite: 155/155. Live integration remains pending.
+
+### Batch 77 — Security and privacy acceptance
+Fixture-only checkpoint metadata and registry byte-preservation regression: 156 G0 tests passed. See BATCH77-SECURITY-PRIVACY.md.
+
+## Batch 78 — Final Alpha handover
+
+See [BATCH78-FINAL-HANDOVER.md](BATCH78-FINAL-HANDOVER.md) for fresh evidence, limitations and local installation. Stable release remains blocked.

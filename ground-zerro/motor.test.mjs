@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {runEffectoMotor,measureLineage} from './effecto-motor.mjs';
+test('motor coordinates and persists two lineage records',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-'));try{const r=await runEffectoMotor({directory});assert.equal(r.completed,2);assert.equal(r.records[0].predecessors.length,2);assert.equal(r.records[0].approved,false);assert.equal(r.records[0].gain,2/6);assert.deepEqual(JSON.parse(await readFile(join(directory,'motor',r.id+'.json'),'utf8')),r);}finally{await rm(directory,{recursive:true,force:true});}});
+test('motor rejects invalid count',async()=>{await assert.rejects(runEffectoMotor({rotors:9}),RangeError);});
+test('motor cancellation',async()=>{const directory=await mkdtemp(join(tmpdir(),'g0-'));try{const c=new AbortController();c.abort();const r=await runEffectoMotor({directory,signal:c.signal});assert.equal(r.completed,0);assert.equal(r.status,'stopped');}finally{await rm(directory,{recursive:true,force:true});}});
+test('invalid evidence rejected',()=>assert.throws(()=>measureLineage({evidence:{exact:{passed:7,total:6},folded:{passed:4,total:6},combined:{passed:6,total:6}}}),/Invalid evidence/));

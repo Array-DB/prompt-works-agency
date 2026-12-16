@@ -1,0 +1,158 @@
+[
+  {
+    "id": "executive-specialist",
+    "name": "Executive & Operations",
+    "division": "executive",
+    "role": "Executive & Operations planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "project-planning"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "software-specialist",
+    "name": "Software Engineering",
+    "division": "software",
+    "role": "Software Engineering planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "software-design"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "web-specialist",
+    "name": "Web Development",
+    "division": "web",
+    "role": "Web Development planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "web-design"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "linux-specialist",
+    "name": "Native Linux Development",
+    "division": "linux",
+    "role": "Native Linux Development planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "desktop-design"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "ai-specialist",
+    "name": "AI Engineering",
+    "division": "ai",
+    "role": "AI Engineering planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "model-evaluation"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "agents-specialist",
+    "name": "Agent Development",
+    "division": "agents",
+    "role": "Agent Development planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "workflow-design"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-specialist",
+    "name": "Game Development",
+    "division": "game",
+    "role": "Game Development planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "game-design"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "film-specialist",
+    "name": "Film Production",
+    "division": "film",
+    "role": "Film Production planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "storyboarding"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "music-specialist",
+    "name": "Music Production",
+    "division": "music",
+    "role": "Music Production planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "composition"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "image-specialist",
+    "name": "Image Production",
+    "division": "image",
+    "role": "Image Production planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "visual-design"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "research-specialist",
+    "name": "Research & Analytics",
+    "division": "research",
+    "role": "Research & Analytics planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "literature-review"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "verification-specialist",
+    "name": "Independent Verification",
+    "division": "verification",
+    "role": "Independent Verification planning specialist",
+    "version": "0.1.0",
+    "talents": [],
+    "skills": [],
+    "capabilities": [
+      "test-planning"
+    ],
+    "dependencies": []
+  }
+]

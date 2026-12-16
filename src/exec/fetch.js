@@ -23,6 +23,11 @@ export async function runFetch(input = {}, {signal} = {}) {
   const url = (input.url || '').toString();
   if (!url) return { ok: false, error: 'missing url', status: 0 };
 
+  try {
+    const parsed = new URL(url);
+    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) throw new Error('URL denied');
+  } catch { return {ok:false, status:0, error:'invalid or disallowed HTTP URL'}; }
+
   const method    = (input.method || 'GET').toUpperCase();
   const headers   = input.headers && typeof input.headers === 'object' ? { ...input.headers } : {};
   const redirect  = input.redirect || 'follow';
@@ -69,37 +74,43 @@ export async function runFetch(input = {}, {signal} = {}) {
   const contentType = resp.headers.get('content-type') || '';
   let bodyOut, finalMode = bodyMode, bytes = 0;
   try {
-    if (method === 'HEAD' || bodyMode === 'text' || bodyMode === 'head') {
-      const text = await resp.text();
-      bytes = text.length;
-      if (bodyMode === 'head') {
-        bodyOut = text.slice(0, headBytes);
-        finalMode = 'head';
-      } else {
-        bodyOut = text.length > MAX_BODY_INLINE
-          ? text.slice(0, MAX_BODY_INLINE) + `\n[… ${text.length - MAX_BODY_INLINE} bytes truncated …]`
-          : text;
-        finalMode = 'text';
-      }
-    } else if (bodyMode === 'json' || (bodyMode === 'auto' && contentType.includes('json'))) {
-      const text = await resp.text();
-      bytes = text.length;
-      try { bodyOut = JSON.parse(text); finalMode = 'json'; }
-      catch { bodyOut = text; finalMode = 'text'; }
-    } else if (bodyMode === 'binary') {
-      const buf = await resp.arrayBuffer();
-      bytes = buf.byteLength;
-      bodyOut = Buffer.from(buf).toString('base64');
-      finalMode = 'binary';
-    } else {
-      // auto on a non-json content type → text
-      const text = await resp.text();
-      bytes = text.length;
-      bodyOut = text.length > MAX_BODY_INLINE
-        ? text.slice(0, MAX_BODY_INLINE) + `\n[… ${text.length - MAX_BODY_INLINE} bytes truncated …]`
-        : text;
-      finalMode = 'text';
+    // Bound decoded response bytes before allocating or parsing the full body.
+    const limit = bodyMode === 'head' ? clamp(headBytes, 1, MAX_BODY_INLINE) : MAX_BODY_INLINE;
+    const reader = resp.body?.getReader();
+    const chunks = [];
+    let truncated = false;
+    if (reader) {
+      try {
+        while (true) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          const remaining = limit - bytes;
+          if (value.byteLength > remaining) {
+            if (remaining > 0) chunks.push(Buffer.from(value.subarray(0, remaining)));
+            bytes += remaining;
+            truncated = true;
+            await reader.cancel();
+            break;
+          }
+          chunks.push(Buffer.from(value));
+          bytes += value.byteLength;
+        }
+      } finally { reader.releaseLock(); }
     }
+    const buffer = Buffer.concat(chunks, bytes);
+    if (truncated && (bodyMode === 'binary' || bodyMode === 'json' || (bodyMode === 'auto' && contentType.includes('json')))) {
+      return {ok:false, status:resp.status, error:'response exceeds byte limit', bytes, truncated:true, duration_ms:Date.now()-t0};
+    }
+    if (bodyMode === 'binary') bodyOut = buffer.toString('base64');
+    else {
+      bodyOut = buffer.toString('utf8');
+      finalMode = bodyMode === 'head' ? 'head' : 'text';
+      if (bodyMode === 'json' || (bodyMode === 'auto' && contentType.includes('json'))) {
+        try { bodyOut = JSON.parse(bodyOut); finalMode = 'json'; } catch { /* preserve text fallback */ }
+      }
+    }
+    if (truncated) bodyOut += '\n[… response truncated …]';
+
   } catch (err) {
     signal?.throwIfAborted();
     return {

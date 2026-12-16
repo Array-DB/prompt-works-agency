@@ -159,14 +159,16 @@ export class OllamaProvider {
     if (!res.ok) await throwHttp(this.id, res);
 
     let callSeq = 0;
+    let sawTool = false;
     for await (const line of readLines(res.body)) {
       if (!line.trim()) continue;
       let json;
-      try { json = JSON.parse(line); } catch { continue; }
+      try { json = JSON.parse(line); } catch (cause) { throw new ProviderError(this.id, 'Malformed stream response', cause); }
       if (json.error) throw new ProviderError(this.id, json.error);
       const text = json.message?.content;
       if (text) yield { type: 'text', text };
       for (const call of json.message?.tool_calls || []) {
+        sawTool = true;
         const fn = call.function || {};
         yield {
           type: 'tool_call',
@@ -177,14 +179,16 @@ export class OllamaProvider {
       }
       if (json.done) {
         yield {
-          type: 'done', reason: (json.message?.tool_calls?.length ? 'tool_use' : (json.done_reason || 'stop')),
+          type: 'done', reason: (sawTool ? 'tool_use' : (json.done_reason || 'stop')),
           usage: {
             prompt_tokens: json.prompt_eval_count,
             completion_tokens: json.eval_count,
             total_tokens: (json.prompt_eval_count || 0) + (json.eval_count || 0),
           },
         };
+        return;
       }
     }
+    throw new ProviderError(this.id, 'Stream ended before completion');
   }
 }

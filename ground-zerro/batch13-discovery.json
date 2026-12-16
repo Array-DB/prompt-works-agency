@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "parents": [
+    "demo-exact@1",
+    "demo-folded@1"
+  ],
+  "rule": "strict-first",
+  "development": {
+    "tp": 2,
+    "tn": 2,
+    "fp": 0,
+    "fn": 0,
+    "total": 4,
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1
+  },
+  "validation": {
+    "tp": 2,
+    "tn": 2,
+    "fp": 0,
+    "fn": 0,
+    "total": 4,
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1
+  },
+  "baselines": [
+    {
+      "id": "demo-exact@1",
+      "development": {
+        "tp": 1,
+        "tn": 2,
+        "fp": 0,
+        "fn": 1,
+        "total": 4,
+        "accuracy": 0.75,
+        "precision": 1,
+        "recall": 0.5
+      },
+      "validation": {
+        "tp": 1,
+        "tn": 2,
+        "fp": 0,
+        "fn": 1,
+        "total": 4,
+        "accuracy": 0.75,
+        "precision": 1,
+        "recall": 0.5
+      }
+    },
+    {
+      "id": "demo-folded@1",
+      "development": {
+        "tp": 2,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "total": 4,
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1
+      },
+      "validation": {
+        "tp": 2,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "total": 4,
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1
+      }
+    }
+  ],
+  "gain": 0.25,
+  "minGain": 0.05,
+  "status": "candidate",
+  "approved": false,
+  "independent": false,
+  "validationFingerprint": "99ee5f8ffde7f1605ca5803cdf27f3f7c7e01a97f0837ce553a3824eb8fe34b5",
+  "limitations": "Disjoint caller-supplied cases; provenance, semantic overlap and classifier purity are not independently verified."
+}

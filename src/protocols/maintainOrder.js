@@ -181,7 +181,9 @@ export function saveMaintainOrder(home = homedir()) {
   for (const path of [join(home, '.prompt-works'), directory]) {
     try { mkdirSync(path, { mode: 0o700 }); }
     catch (error) { if (error.code !== 'EEXIST') throw error; }
-    if (!lstatSync(path).isDirectory()) throw new Error('Maintain Order needs a real report directory.');
+    const stat = lstatSync(path);
+    if (!stat.isDirectory() || (process.getuid && stat.uid !== process.getuid()) || (stat.mode & 0o077))
+      throw new Error('Maintain Order needs a private, owned report directory.');
   }
   const path = join(directory, 'latest.json');
   const temporary = join(directory, `.${basename(path)}-${randomUUID()}`);

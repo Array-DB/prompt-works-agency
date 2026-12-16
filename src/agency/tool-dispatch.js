@@ -4,6 +4,7 @@ export async function dispatchTool({id,input,signal,authorize,validate,execute})
   const check = () => {
     signal?.throwIfAborted();
     if (authorize(id) !== true) throw Error(`Tool permission denied: ${id}`);
+    signal?.throwIfAborted();
   };
   check();
   const snapshot = structuredClone(input);

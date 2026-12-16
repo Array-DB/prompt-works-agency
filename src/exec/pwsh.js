@@ -49,7 +49,17 @@ class Session {
       env: { ...process.env, PS1: '', PROMPT_COMMAND: '', TERM: 'dumb' },
       stdio: ['pipe', 'pipe', 'pipe'],
     });
-    this.proc.on('exit', (code, signal) => {
+    const child = this.proc;
+    child.stdin.on('error', () => {
+      if (this.proc === child) this.pendingExec?.onShellExit(null, null);
+    });
+    child.on('error', () => {
+      if (this.proc !== child) return;
+      this.proc = null;
+      this.pendingExec?.onShellExit(null, null);
+    });
+    child.on('exit', (code, signal) => {
+      if (this.proc !== child) return;
       this.proc = null;
       if (this.pendingExec) {
         // Shell died mid-exec — usually `exit N`. The shell's exit code

@@ -285,6 +285,21 @@ fi
 say "Installing the PromptWorks desktop launcher ..."
 node scripts/install-launcher.js || die "Unable to install the PromptWorks desktop launcher."
 
+# Batch 81: keep the original Terminal=true CLI menu entry, and add the
+# Terminal=false Agency Studio entry when a regular desktop session is present.
+# Never enable or start the user service during installation.
+if ! is_root && command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
+  say "Installing the Agency Studio graphical launcher ..."
+  if node scripts/install-studio-launcher.mjs; then
+    ok "Agency Studio is available in the application menu"
+  else
+    warn "Agency Studio launcher was not updated. Stop any running Studio service and run npm run install:studio-launcher from your desktop session."
+  fi
+else
+  warn "Agency Studio launcher requires a regular Linux desktop session; run npm run install:studio-launcher after signing in."
+fi
+
+
 # v1.5.3: the short `pw` alias was removed. Older installs (≤ 1.5.2)
 # left an `npm link`'d symlink behind that npm will not clean up just by
 # re-linking, so we sweep it ourselves. Both the npm-global bin dir and

@@ -1,0 +1,185 @@
+{
+  "preflight": {
+    "ready": false,
+    "entries": [
+      {
+        "name": "@modelcontextprotocol/sdk",
+        "expected": "1.32.2",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "commander",
+        "expected": "12.1.0",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "eslint",
+        "expected": "10.17.0",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "htm",
+        "expected": "3.1.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "ink",
+        "expected": "5.2.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "picocolors",
+        "expected": "1.1.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "playwright-core",
+        "expected": "1.66.0",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "react",
+        "expected": "18.3.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "typescript",
+        "expected": "5.9.3",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "typescript-language-server",
+        "expected": "4.3.4",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "vscode-jsonrpc",
+        "expected": "8.2.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "yaml",
+        "expected": "2.9.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      }
+    ],
+    "scope": "Direct package manifest versions only; not transitive integrity or runtime verification."
+  },
+  "historical": {
+    "totals": {
+      "tests": 215,
+      "pass": 139,
+      "fail": 76
+    },
+    "missingPackageMentions": {
+      "yaml": 66,
+      "commander": 13,
+      "vscode-jsonrpc": 1,
+      "@modelcontextprotocol/sdk": 1,
+      "react": 1
+    },
+    "failedEntries": [
+      "test/adaptive-profiles.test.js",
+      "test/agency.test.js",
+      "test/agent-directory.test.js",
+      "test/audit-integrity.test.js",
+      "test/blueprint-generator.test.js",
+      "test/capabilities.test.js",
+      "conflicting user timer is rejected before service installation",
+      "test/cognition.test.js",
+      "test/collaborative-release.test.js",
+      "test/configuration.test.js",
+      "test/context-ranking.test.js",
+      "test/delegation.test.js",
+      "test/developer-workflows.test.js",
+      "test/durable-agents.test.js",
+      "Foundation reads staged and unstaged paths and respects cancellation",
+      "Git history and literal staged and unstaged views preserve the real index",
+      "reviewed staging applies only the approved patch and consumes stale reviews",
+      "test/enforcement.test.js",
+      "test/evaluation.test.js",
+      "test/experience.test.js",
+      "test/factory.test.js",
+      "test/foundation-kernel.test.js",
+      "test/framework-integration.test.js",
+      "test/generated-agents.test.js",
+      "test/governance.test.js",
+      "test/ground-zerro.test.js",
+      "test/hardening.test.js",
+      "test/headless-host.test.js",
+      "test/integration.test.js",
+      "real CLI retains recent entries, preserves manual text and prevents replay",
+      "retention refuses competing writers and linked journal paths",
+      "test/knowledge-skills.test.js",
+      "test/language-server.test.js",
+      "launcher installs to XDG folders and resolves the installed CLI without PATH",
+      "test/learning-validation.test.js",
+      "test/learning.test.js",
+      "test/lessons.test.js",
+      "test/lifecycle-foundation.test.js",
+      "test/live-adapters.test.js",
+      "Maintain Order CLI saves a private inventory and exposes its reusable checklist",
+      "Maintain Order schedules one daily user timer and can disable it",
+      "test/mcp-stdio.test.js",
+      "test/memory-crypto.test.js",
+      "test/memory-engine.test.js",
+      "test/memory-foundation.test.js",
+      "test/memory-governance.test.js",
+      "test/memory-lifecycle.test.js",
+      "migrate an existing profile, rotate, reload and clear without plaintext or stale key fallback",
+      "test/orchestrator.test.js",
+      "test/persistent-release.test.js",
+      "test/planner-scope.test.js",
+      "test/procedures.test.js",
+      "test/production.test.js",
+      "test/project-editor.test.js",
+      "test/provider-intelligence.test.js",
+      "test/provider-monitor.test.js",
+      "test/provider-tools.test.js",
+      "test/release.test.js",
+      "test/research-studio.test.js",
+      "test/research.test.js",
+      "test/retrieval.test.js",
+      "test/routed-studio.test.js",
+      "test/runtime.test.js",
+      "test/security-completion.test.js",
+      "test/security-observability.test.js",
+      "test/session-cancellation.test.js",
+      "test/shared-budget.test.js",
+      "test/shared-memory.test.js",
+      "test/structured-memory.test.js",
+      "test/studio.test.js",
+      "test/supervisor.test.js",
+      "test/teams.test.js",
+      "test/tool-dispatch.test.js",
+      "test/tool-engine.test.js",
+      "test/trail-load.test.js",
+      "test/workflow-journal.test.js"
+    ],
+    "classification": "Historical diagnostic only; package mentions are not unique failures."
+  }
+}

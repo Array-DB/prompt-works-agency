@@ -1,0 +1,7 @@
+# Batch 24 — Persistent workforce scheduler
+
+Open `openScheduler({directory, governance})` with a trusted host governance instance. Enqueue tasks with id, input, weights, optional dependsOn (existing task IDs only), maxAttempts (1–3, default 2). Call `step(credentials,{agents,signal})` to dispatch one ready task through governance.run. Close the scheduler before reopening. Credentials and executable agent roots are supplied at dispatch, not persisted. Queue mutations are trusted-host operations, not authenticated endpoints.
+
+Queue states: queued, running, completed, interrupted, cancelled. A running checkpoint is persisted before dispatch; on reopening it becomes interrupted. Explicit retry is bounded and may duplicate effects: inspect underlying reports before retrying. Failed dependencies block descendants. Cancellation is for queued/interrupted tasks; running work uses cooperative abort. Single writer lock requires manual stale-lock recovery after process crash, only after confirming no live writer. Atomic rename is not fsync or a transaction with the execution journal. Queue data is trusted local storage, not fully schema-validated or tamper-resistant. No automatic promotion, source changes, background daemon, or exactly-once execution. Tests use stub governance, not real authenticated integration. Full framework regression and dependency recovery remain outstanding; formal acceptance unchanged.
+
+Run `npm run g0:test` or `node --test ground-zerro/scheduler.test.mjs`.

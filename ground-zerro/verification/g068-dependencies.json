@@ -1,0 +1,1594 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "lockSha256": "12a4bff5ac7fc630643214817875d2111ddfb361743ad12ef30d2027f37ec5d3",
+  "ready": false,
+  "counts": {
+    "unavailable": 213
+  },
+  "direct": {
+    "ready": false,
+    "entries": [
+      {
+        "name": "@modelcontextprotocol/sdk",
+        "expected": "1.32.2",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "commander",
+        "expected": "12.1.0",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "eslint",
+        "expected": "10.17.0",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "htm",
+        "expected": "3.1.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "ink",
+        "expected": "5.2.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "picocolors",
+        "expected": "1.1.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "playwright-core",
+        "expected": "1.66.0",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "react",
+        "expected": "18.3.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "typescript",
+        "expected": "5.9.3",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "typescript-language-server",
+        "expected": "4.3.4",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "vscode-jsonrpc",
+        "expected": "8.2.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      },
+      {
+        "name": "yaml",
+        "expected": "2.9.1",
+        "actual": null,
+        "error": "ENOENT",
+        "status": "unavailable"
+      }
+    ],
+    "scope": "Direct package manifest versions only; not transitive integrity or runtime verification."
+  },
+  "entries": [
+    {
+      "path": "node_modules/@alcalzone/ansi-tokenize",
+      "expected": "0.1.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@cacheable/memory",
+      "expected": "2.2.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@cacheable/utils",
+      "expected": "2.5.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@eslint-community/eslint-utils",
+      "expected": "4.10.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys",
+      "expected": "3.4.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@eslint-community/regexpp",
+      "expected": "4.12.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@eslint/config-array",
+      "expected": "0.23.7",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@eslint/config-helpers",
+      "expected": "0.7.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@eslint/core",
+      "expected": "1.2.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@eslint/object-schema",
+      "expected": "3.0.5",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@eslint/plugin-kit",
+      "expected": "0.7.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@hono/node-server",
+      "expected": "2.1.11",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@humanfs/core",
+      "expected": "0.19.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@humanfs/node",
+      "expected": "0.16.8",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@humanfs/types",
+      "expected": "0.15.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@humanwhocodes/module-importer",
+      "expected": "1.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@humanwhocodes/retry",
+      "expected": "0.4.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@isaacs/nonrecursive-glob-match",
+      "expected": "1.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@keyv/bigmap",
+      "expected": "1.3.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@keyv/serialize",
+      "expected": "1.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@modelcontextprotocol/sdk",
+      "expected": "1.32.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@modelcontextprotocol/sdk/node_modules/ajv",
+      "expected": "8.20.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@modelcontextprotocol/sdk/node_modules/json-schema-traverse",
+      "expected": "1.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@types/estree",
+      "expected": "1.0.11",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/@types/json-schema",
+      "expected": "7.0.15",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/accepts",
+      "expected": "2.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/acorn",
+      "expected": "8.19.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/acorn-jsx",
+      "expected": "5.3.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ajv",
+      "expected": "6.15.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ajv-formats",
+      "expected": "3.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ajv-formats/node_modules/ajv",
+      "expected": "8.20.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ajv-formats/node_modules/json-schema-traverse",
+      "expected": "1.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ansi-escapes",
+      "expected": "7.3.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ansi-regex",
+      "expected": "6.6.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ansi-styles",
+      "expected": "6.2.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/auto-bind",
+      "expected": "5.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/balanced-match",
+      "expected": "4.0.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/body-parser",
+      "expected": "2.4.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/body-parser/node_modules/content-type",
+      "expected": "2.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/brace-expansion",
+      "expected": "5.1.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/bytes",
+      "expected": "3.1.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cacheable",
+      "expected": "2.5.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/call-bind-apply-helpers",
+      "expected": "1.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/call-bound",
+      "expected": "1.0.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/chalk",
+      "expected": "5.6.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cli-boxes",
+      "expected": "3.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cli-cursor",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cli-truncate",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cli-truncate/node_modules/slice-ansi",
+      "expected": "5.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/code-excerpt",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/commander",
+      "expected": "12.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/content-disposition",
+      "expected": "2.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/content-type",
+      "expected": "1.0.5",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/convert-to-spaces",
+      "expected": "2.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cookie",
+      "expected": "0.7.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cookie-signature",
+      "expected": "1.2.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cors",
+      "expected": "2.8.6",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/cross-spawn",
+      "expected": "7.1.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/debug",
+      "expected": "4.4.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/deep-is",
+      "expected": "0.1.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/depd",
+      "expected": "2.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/dunder-proto",
+      "expected": "1.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ee-first",
+      "expected": "1.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/emoji-regex",
+      "expected": "10.6.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/encodeurl",
+      "expected": "2.0.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/environment",
+      "expected": "1.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/es-define-property",
+      "expected": "1.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/es-errors",
+      "expected": "1.3.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/es-object-atoms",
+      "expected": "1.1.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/es-toolkit",
+      "expected": "1.53.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/escape-html",
+      "expected": "1.0.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/escape-string-regexp",
+      "expected": "2.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/eslint",
+      "expected": "10.17.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/eslint-scope",
+      "expected": "9.1.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/eslint-visitor-keys",
+      "expected": "5.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/eslint/node_modules/escape-string-regexp",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/espree",
+      "expected": "11.2.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/esquery",
+      "expected": "1.7.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/estraverse",
+      "expected": "5.3.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/esutils",
+      "expected": "2.0.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/etag",
+      "expected": "1.8.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/eventsource",
+      "expected": "3.0.7",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/eventsource-parser",
+      "expected": "3.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/express",
+      "expected": "5.3.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/express-rate-limit",
+      "expected": "8.7.6",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/express/node_modules/content-type",
+      "expected": "2.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/fast-deep-equal",
+      "expected": "3.1.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/fast-json-stable-stringify",
+      "expected": "2.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/fast-levenshtein",
+      "expected": "2.0.6",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/fast-uri",
+      "expected": "3.1.9",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/file-entry-cache",
+      "expected": "11.1.5",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/finalhandler",
+      "expected": "2.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/find-up",
+      "expected": "5.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/flat-cache",
+      "expected": "6.1.23",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/flatted",
+      "expected": "3.6.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/forwarded",
+      "expected": "0.2.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/fresh",
+      "expected": "2.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/function-bind",
+      "expected": "1.1.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/get-east-asian-width",
+      "expected": "1.7.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/get-intrinsic",
+      "expected": "1.3.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/get-proto",
+      "expected": "1.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/glob-parent",
+      "expected": "6.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/gopd",
+      "expected": "1.2.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/has-symbols",
+      "expected": "1.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/hashery",
+      "expected": "1.5.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/hasown",
+      "expected": "2.0.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/hono",
+      "expected": "4.13.24",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/hookified",
+      "expected": "1.15.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/htm",
+      "expected": "3.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/http-errors",
+      "expected": "2.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/iconv-lite",
+      "expected": "0.7.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ignore",
+      "expected": "5.3.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/imurmurhash",
+      "expected": "0.1.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/indent-string",
+      "expected": "5.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/inherits",
+      "expected": "2.0.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ink",
+      "expected": "5.2.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ip-address",
+      "expected": "10.7.7",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ipaddr.js",
+      "expected": "1.9.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/is-extglob",
+      "expected": "2.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/is-fullwidth-code-point",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/is-glob",
+      "expected": "4.0.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/is-in-ci",
+      "expected": "1.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/is-promise",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/isexe",
+      "expected": "2.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/jose",
+      "expected": "6.3.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/js-tokens",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/json-schema-traverse",
+      "expected": "0.4.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/json-schema-typed",
+      "expected": "8.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/json-stable-stringify-without-jsonify",
+      "expected": "1.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/keyv",
+      "expected": "5.6.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/levn",
+      "expected": "0.4.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/locate-path",
+      "expected": "6.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/loose-envify",
+      "expected": "1.4.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/math-intrinsics",
+      "expected": "1.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/media-typer",
+      "expected": "1.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/merge-descriptors",
+      "expected": "2.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/mime-db",
+      "expected": "1.54.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/mime-types",
+      "expected": "3.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/mimic-fn",
+      "expected": "2.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/minimatch",
+      "expected": "11.0.12",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ms",
+      "expected": "2.1.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/natural-compare",
+      "expected": "1.4.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/negotiator",
+      "expected": "1.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/negotiator/node_modules/content-type",
+      "expected": "2.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/object-assign",
+      "expected": "4.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/object-inspect",
+      "expected": "1.14.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/on-finished",
+      "expected": "2.4.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/once",
+      "expected": "1.4.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/onetime",
+      "expected": "5.1.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/optionator",
+      "expected": "0.9.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/p-limit",
+      "expected": "3.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/p-locate",
+      "expected": "5.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/parseurl",
+      "expected": "1.3.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/patch-console",
+      "expected": "2.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/path-exists",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/path-key",
+      "expected": "3.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/path-to-regexp",
+      "expected": "8.4.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/picocolors",
+      "expected": "1.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/pkce-challenge",
+      "expected": "5.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/playwright-core",
+      "expected": "1.66.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/prelude-ls",
+      "expected": "1.2.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/proxy-addr",
+      "expected": "2.0.8",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/punycode",
+      "expected": "2.3.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/qified",
+      "expected": "0.10.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/qified/node_modules/hookified",
+      "expected": "2.2.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/qs",
+      "expected": "6.17.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/range-parser",
+      "expected": "1.3.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/raw-body",
+      "expected": "3.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/react",
+      "expected": "18.3.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/react-reconciler",
+      "expected": "0.29.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/require-from-string",
+      "expected": "2.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/restore-cursor",
+      "expected": "4.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/router",
+      "expected": "2.3.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/safer-buffer",
+      "expected": "2.1.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/scheduler",
+      "expected": "0.23.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/send",
+      "expected": "1.2.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/serve-static",
+      "expected": "2.2.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/setprototypeof",
+      "expected": "1.2.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/shebang-command",
+      "expected": "2.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/shebang-regex",
+      "expected": "3.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/side-channel",
+      "expected": "1.1.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/side-channel-list",
+      "expected": "1.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/side-channel-map",
+      "expected": "1.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/side-channel-weakmap",
+      "expected": "1.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/signal-exit",
+      "expected": "3.0.7",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/slice-ansi",
+      "expected": "7.1.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/slice-ansi/node_modules/is-fullwidth-code-point",
+      "expected": "5.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/stack-utils",
+      "expected": "2.0.6",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/statuses",
+      "expected": "2.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/string-width",
+      "expected": "7.2.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/strip-ansi",
+      "expected": "7.2.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/toidentifier",
+      "expected": "1.0.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/type-check",
+      "expected": "0.4.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/type-fest",
+      "expected": "4.41.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/type-is",
+      "expected": "2.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/type-is/node_modules/content-type",
+      "expected": "2.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/typescript",
+      "expected": "5.9.3",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/typescript-language-server",
+      "expected": "4.3.4",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/unpipe",
+      "expected": "1.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/uri-js",
+      "expected": "4.4.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/vary",
+      "expected": "1.1.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/vscode-jsonrpc",
+      "expected": "8.2.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/which",
+      "expected": "2.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/widest-line",
+      "expected": "5.0.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/word-wrap",
+      "expected": "1.2.5",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/wrap-ansi",
+      "expected": "9.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/wrappy",
+      "expected": "1.0.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/ws",
+      "expected": "8.23.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/yaml",
+      "expected": "2.9.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/yocto-queue",
+      "expected": "0.1.0",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/yoga-layout",
+      "expected": "3.2.1",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/zod",
+      "expected": "4.6.7",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    },
+    {
+      "path": "node_modules/zod-to-json-schema",
+      "expected": "3.25.2",
+      "actual": null,
+      "optional": false,
+      "status": "unavailable"
+    }
+  ],
+  "scope": "Installed manifest versions only; optional absence is not runtime compatibility evidence. No content integrity or release acceptance asserted."
+}

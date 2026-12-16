@@ -41,7 +41,7 @@ export class AgentRuntime {
     if (pinned && JSON.stringify(pinned.base) !== JSON.stringify({instructions:profile.instructions,tools:[...(profile.tools??[])],provider:profile.provider??null,model:profile.model??null})) throw new Error('Adaptive base mismatch');
     if (typeof objective !== 'string' || !objective.trim()) throw new TypeError('Objective required');
     if (!Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > 100) throw new RangeError('maxSteps must be 1–100');
-    if (!Array.isArray(tools) || tools.some(id => typeof id !== 'string')) throw new TypeError('Invalid tools');
+    if (!Array.isArray(tools) || Array.from(tools).some(id => typeof id !== 'string' || !id.length)) throw new TypeError('Invalid tools');
     if (!Number.isSafeInteger(maxDurationMs) || maxDurationMs < 1) throw new RangeError('Invalid duration budget');
     if (this.policy) ({maxSteps,maxDurationMs} = typeof this.policy.authorizeAgent === "function" ? this.policy.authorizeAgent(agent,tools,maxSteps,maxDurationMs) : this.policy.authorize(tools,maxSteps,maxDurationMs));
 

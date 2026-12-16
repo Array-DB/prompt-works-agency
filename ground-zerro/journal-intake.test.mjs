@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,rm,symlink} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {parseJournal,readJournal,monitorJournal,JOURNAL} from './journal-intake.mjs';
+test('natural language preserved and never authorized',()=>{const s='Build a local app.\n'; assert.equal(parseJournal(s)[0].original,s); assert.equal(parseJournal(s)[0].authorized,false);});
+test('stable heading identity and duplicate/conflict detection',()=>{const e=parseJournal('## App\nOne\n## App\nOne\n## App\nTwo\n'); assert.deepEqual(e.map(x=>x.status),['candidate','duplicate','conflict']); assert.equal(e[0].id,e[2].id);});
+test('fenced headings do not split entries',()=>assert.equal(parseJournal('## App\n```md\n## Example\n```\n').length,1));
+test('bounded read and symlink rejection',async()=>{const d=await mkdtemp(join(tmpdir(),'journal-'));try{await writeFile(join(d,JOURNAL),'Hello');assert.equal((await readJournal(d)).original,'Hello');await rm(join(d,JOURNAL));await symlink('/etc/passwd',join(d,JOURNAL));await assert.rejects(readJournal(d));await rm(join(d,JOURNAL));await writeFile(join(d,JOURNAL),Buffer.alloc(1048577));await assert.rejects(readJournal(d));}finally{await rm(d,{recursive:true,force:true});}});
+test('monitor detects modified entry',async()=>{const d=await mkdtemp(join(tmpdir(),'journal-'));let m;try{await writeFile(join(d,JOURNAL),'## App\nOne');await new Promise((ok,fail)=>{const timeout=setTimeout(()=>fail(Error('timeout')),3000);m=monitorJournal(d,{intervalMs:250,onError:fail,onChange:async s=>{if(s.entries[0].status==='new') await writeFile(join(d,JOURNAL),'## App\nTwo');else {assert.equal(s.entries[0].status,'modified');clearTimeout(timeout);ok();}}});});}finally{m?.close();await rm(d,{recursive:true,force:true});}});

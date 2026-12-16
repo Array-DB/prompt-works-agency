@@ -12,7 +12,9 @@ const flags=fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK;
 function withLock(file,fn){
   fs.mkdirSync(dirname(file),{recursive:true,mode:0o700});
   const lock=file+'.writer.db';
-  fs.closeSync(fs.openSync(lock,fs.constants.O_CREAT|fs.constants.O_RDWR|flags,0o600));
+  const lockFd=fs.openSync(lock,fs.constants.O_CREAT|fs.constants.O_RDWR|flags,0o600);
+  try {const stat=fs.fstatSync(lockFd);if(!stat.isFile()||stat.nlink!==1)throw Error('Unsafe audit lock');}
+  finally {fs.closeSync(lockFd);}
   const db=new DatabaseSync(lock);
   try{
     db.exec('PRAGMA busy_timeout=5000; BEGIN IMMEDIATE');

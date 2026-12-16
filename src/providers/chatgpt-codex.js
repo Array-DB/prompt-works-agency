@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { findCodex, codexStatus } from '../local/codex.js';
@@ -113,7 +114,7 @@ export class ChatGPTCodexProvider {
         signal?.throwIfAborted();
         const child = spawn(binary, args, { signal, cwd: process.cwd(), stdio: ['pipe', 'ignore', 'pipe'] });
         let stderr = '';
-        child.stderr.on('data', chunk => { stderr += chunk.toString(); });
+        child.stderr.on('data', chunk => { stderr = (stderr + chunk.toString()).slice(-16384); });
         child.stdin.on('error', () => { /* The child exit supplies the diagnostic. */ });
         child.stdin.end(prompt);
         const code = await new Promise((resolve, reject) => {
@@ -125,6 +126,7 @@ export class ChatGPTCodexProvider {
       };
 
       const text = await runCodex(bridgeNotice);
+      let requestedTools = false;
       if (useBridge) {
         let reply;
         try {
@@ -137,14 +139,15 @@ export class ChatGPTCodexProvider {
             throw new ProviderError(this.id, 'Codex returned an invalid PromptWorks tool response twice. No commands from those replies ran. Earlier tool results remain valid.');
           }
         }
+        requestedTools = reply.calls.length > 0;
         for (const [i, call] of reply.calls.entries()) {
-          yield { type: 'tool_call', id: `codex-${Date.now()}-${i}`, ...call };
+          yield { type: 'tool_call', id: `codex-${randomUUID()}-${i}`, ...call };
         }
         if (!reply.calls.length && reply.answer) yield { type: 'text', text: reply.answer };
       } else if (text) {
         yield { type: 'text', text };
       }
-      yield { type: 'done', reason: 'stop', usage: {} };
+      yield { type: 'done', reason: requestedTools ? 'tool_use' : 'stop', usage: {} };
     } finally {
       await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
     }

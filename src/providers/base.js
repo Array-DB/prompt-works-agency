@@ -21,18 +21,27 @@ export async function* readLines(stream) {
   const reader = stream.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let index;
-    while ((index = buffer.indexOf('\n')) !== -1) {
-      const line = buffer.slice(0, index).replace(/\r$/, '');
-      buffer = buffer.slice(index + 1);
-      yield line;
+  let finished = false;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) { finished = true; break; }
+      buffer += decoder.decode(value, { stream: true });
+      let index;
+      while ((index = buffer.indexOf('\n')) !== -1) {
+        if (index > 4 * 1024 * 1024) throw new Error('Provider stream line exceeds limit');
+        const line = buffer.slice(0, index).replace(/\r$/, '');
+        buffer = buffer.slice(index + 1);
+        yield line;
+      }
+      if (buffer.length > 4 * 1024 * 1024) throw new Error('Provider stream line exceeds limit');
     }
+    buffer += decoder.decode();
+    if (buffer) yield buffer.replace(/\r$/, '');
+  } finally {
+    if (!finished) { try { await reader.cancel(); } catch {} }
+    reader.releaseLock();
   }
-  if (buffer) yield buffer;
 }
 
 export function normalizeMessages(messages, system = '') {

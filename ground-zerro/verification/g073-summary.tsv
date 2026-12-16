@@ -1,0 +1,10 @@
+COMMAND	EXIT_CODE
+dependencies	1
+g0-test	0
+acceptance	0
+release-check	1
+test	BLOCKED
+lint	BLOCKED
+typecheck	BLOCKED
+build	BLOCKED
+lock-unchanged	0

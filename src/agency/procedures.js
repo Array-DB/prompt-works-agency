@@ -2,7 +2,7 @@
 // Local organizational restrictions are additive. Only the trusted host writes
 // policy. Each access reads the committed revision, including other processes.
 import {DatabaseSync} from 'node:sqlite';
-import {mkdirSync,openSync,closeSync,constants} from 'node:fs';
+import {mkdirSync,openSync,closeSync,fstatSync,constants} from 'node:fs';
 import {dirname} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {definitions} from './definitions.js';
@@ -15,7 +15,12 @@ export class OrganizationPolicy {
   constructor(file){
     if(typeof file!=='string'||!file||file===':memory:')throw Error('Persistent policy file required');
     mkdirSync(dirname(file),{recursive:true,mode:0o700});
-    closeSync(openSync(file,constants.O_RDWR|constants.O_CREAT|constants.O_NOFOLLOW,0o600));
+    const fd=openSync(file,constants.O_RDWR|constants.O_CREAT|constants.O_NOFOLLOW|constants.O_NONBLOCK,0o600);
+    try {
+      const stat=fstatSync(fd);
+      if(!stat.isFile()||stat.nlink!==1||(process.getuid&&stat.uid!==process.getuid())||(stat.mode&0o077))
+        throw Error('Unsafe organization policy file');
+    } finally {closeSync(fd);}
     this.#db=new DatabaseSync(file);
     try{
       this.#db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS policy_denials_v1(revision INTEGER PRIMARY KEY,kind TEXT NOT NULL,target TEXT NOT NULL,UNIQUE(kind,target))');

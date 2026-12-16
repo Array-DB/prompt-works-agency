@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createAgentCatalog,defaultAgentProfiles} from './agent-registry.mjs';
+import {planAssemblyLine} from './assembly-line.mjs';
+const project=(original='Develop a Manjaro desktop application.')=>({id:'demo',authorized:false,revisions:[{number:1,title:'Project',original,digest:createHash('sha256').update(original).digest('hex'),authorized:false}]});
+const catalog=()=>createAgentCatalog(defaultAgentProfiles());
+test('assembly tasks have ordered dependencies and acceptance criteria',()=>{const p=planAssemblyLine(project(),catalog());assert.equal(p.tasks.length,5);const seen=new Set();for(const t of p.tasks){assert.ok(t.dependsOn.every(d=>seen.has(d)));assert.ok(t.acceptance.length);assert.ok(!seen.has(t.id));seen.add(t.id);assert.equal(t.authorized,false);}assert.equal(p.executionReady,false);});
+test('plan deterministic and bound to revision',()=>{const a=planAssemblyLine(project(),catalog());assert.deepEqual(a,planAssemblyLine(project(),catalog()));assert.notEqual(a.planDigest,planAssemblyLine(project('Develop a Manjaro desktop application with settings.'),catalog()).planDigest);});
+test('missing specialists remain unassigned',()=>{const p=planAssemblyLine(project(),createAgentCatalog([]));assert.ok(p.tasks.every(t=>t.specialistId===null));assert.ok(p.blockers.length>1);});
+test('unknown category requires clarification',()=>{const p=planAssemblyLine(project('Something new'),catalog());assert.equal(p.tasks.length,3);assert.ok(p.blockers.includes('Project category requires clarification'));});
+test('tampered revision rejected',()=>{const p=project();p.revisions[0].original+=' changed';assert.throws(()=>planAssemblyLine(p,catalog()));});

@@ -1,0 +1,2 @@
+# Batch 34.7 — Neural Network inspector
+Read-only SVG projection of the authenticated overview matrix; disconnected or invalid reports show a labeled 11-node architecture preview. Original artwork remains in a disclosure. Native node buttons provide keyboard access; graph clicks select nodes; filter by edge kind. No execution, approval or draft mutation. Token changes and request errors reset the network. Recorded graph layout uses a bounded grid, not a reconstruction of the reference. Browser verification pending. 77 tests passed, including four new projection tests.

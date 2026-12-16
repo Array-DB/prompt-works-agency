@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, realpathSync, writeFileSync, renameSync, unlinkSync } from 'node:fs';
+import { readFileSync, mkdirSync, realpathSync, writeFileSync, renameSync, unlinkSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -48,7 +48,7 @@ function installLauncher() {
   const cli = realpathSync(join(packageRoot, 'bin', 'prompt-works.js'));
   mkdirSync(dirname(launcher), { recursive: true });
   mkdirSync(dirname(entry), { recursive: true });
-  copyFileSync(join(packageRoot, 'assets', 'launcher-icon.png'), icon);
+  writeLauncherFile(icon, readFileSync(join(packageRoot, 'assets', 'launcher-icon.png')), 0o644);
 
   writeLauncherFile(launcher, `#!/bin/sh
 cd -- "$HOME" || exit 1

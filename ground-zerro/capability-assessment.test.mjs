@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {defaultAgentProfiles} from './agent-registry.mjs';
+import {assessCapabilityGaps} from './capability-assessment.mjs';
+const original='Develop a Manjaro desktop application.';
+const project=()=>({id:'demo',authorized:false,revisions:[{number:1,title:'Project',original,digest:createHash('sha256').update(original).digest('hex'),authorized:false}]});
+test('assessment distinguishes missing and unverified',()=>{const r=assessCapabilityGaps(project(),defaultAgentProfiles(),{maxAgents:1});assert.equal(r.gaps.filter(g=>g.status==='missing').length,3);assert.equal(r.gaps.filter(g=>g.verified).length,0);assert.equal(r.authorized,false);assert.equal(r.executionReady,false);});
+test('assessment is deterministic and does not mutate profiles',()=>{const p=defaultAgentProfiles(),before=JSON.stringify(p);assert.deepEqual(assessCapabilityGaps(project(),p),assessCapabilityGaps(project(),p));assert.equal(JSON.stringify(p),before);});
+test('tampered revision rejected',()=>{const p=project();p.revisions[0].original+=' changed';assert.throws(()=>assessCapabilityGaps(p,defaultAgentProfiles()));});
+test('catalog cannot inject permissions',()=>{const p=defaultAgentProfiles();p[0].authorized=true;assert.throws(()=>assessCapabilityGaps(project(),p));});
+test('empty catalog reports missing without promotion',()=>{const r=assessCapabilityGaps(project(),[]);assert.ok(r.gaps.every(g=>g.status==='missing'));assert.equal(r.automaticPromotion,false);});

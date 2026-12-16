@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {evidenceCommitment,evaluateEvidence} from './evidence-provenance.mjs';
+const cases=(x,y)=>[{a:x+'é',b:x+'e',context:'strict',expected:false},{a:y+'é',b:y+'e',context:'loose',expected:true},{a:x,b:x,context:'strict',expected:true},{a:x,b:y,context:'loose',expected:false}];
+const fixture=()=>({tools:[{id:'exact',predict:(a,b)=>a===b},{id:'folded',predict:(a,b)=>a.normalize('NFD').replace(/\p{M}/gu,'')===b.normalize('NFD').replace(/\p{M}/gu,'')}],development:evidenceCommitment({source:'dev',author:'alice',rows:cases('a','b')}),validation:evidenceCommitment({source:'val',author:'bob',rows:cases('c','d')})});
+test('committed evidence produces reproducible candidate without claiming independence',()=>{const i=fixture(),r=evaluateEvidence(i);assert.deepEqual(r,evaluateEvidence(i));assert.equal(r.gain,.25);assert.equal(r.approved,false);assert.equal(r.independent,false);assert.equal(r.provenance.verifiedCommitments,true);assert.equal(r.reviewRequired,true);assert.equal(r.provenance.validation.rows,undefined);});
+test('label or attribution changes invalidate commitments',()=>{const i=fixture();i.validation.rows[0].expected=true;assert.throws(()=>evaluateEvidence(i),/mismatch/);const j=fixture();j.validation.author='eve';assert.throws(()=>evaluateEvidence(j),/mismatch/);});
+test('shared declared authors and overlapping cases are rejected',()=>{const i=fixture();i.validation=evidenceCommitment({...i.validation,author:'alice'});assert.throws(()=>evaluateEvidence(i),/Separate/);const j=fixture();j.validation=evidenceCommitment({...j.validation,rows:j.development.rows});assert.throws(()=>evaluateEvidence(j),/overlap/);});

@@ -102,7 +102,12 @@ function write(data,key){
 function locked(fn){
   checkDirectory(true);
   const file=path.join(DIR,'oauth-writer.db');
-  fs.closeSync(fs.openSync(file,fs.constants.O_CREAT|fs.constants.O_RDWR|fs.constants.O_NOFOLLOW,0o600));
+  const fd=fs.openSync(file,fs.constants.O_CREAT|fs.constants.O_RDWR|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK,0o600);
+  try {
+    const st=fs.fstatSync(fd);
+    if(!st.isFile()||st.nlink!==1||(process.getuid&&(st.uid!==process.getuid()||(st.mode&0o077))))
+      throw Error('Unsafe OAuth writer lock');
+  } finally {fs.closeSync(fd);}
   const db=new DatabaseSync(file);
   try{db.exec('PRAGMA busy_timeout=5000; BEGIN IMMEDIATE');return fn();}
   finally{db.close();}

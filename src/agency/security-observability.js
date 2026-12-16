@@ -35,7 +35,7 @@ export class ProjectReader {
     if(!rel||rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel))throw new Error('Path denied');
     const fd=await open(target,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
     try {
-      const stat=await fd.stat(); if(!stat.isFile()||stat.size>this.#limit)throw new Error('File denied');
+      const stat=await fd.stat(); if(!stat.isFile()||stat.nlink!==1||stat.size>this.#limit)throw new Error('File denied');
       const buffer=Buffer.alloc(this.#limit+1); let offset=0;
       while(offset<buffer.length){const {bytesRead}=await fd.read(buffer,offset,buffer.length-offset,null);if(!bytesRead)break;offset+=bytesRead;}
       if(offset>this.#limit)throw new Error('File too large'); return buffer.subarray(0,offset).toString('utf8');
@@ -73,7 +73,7 @@ export class TraceCollector {
   }
   record({type,task}) {
     if(this.#closed)throw new Error('Trace collector closed');
-    if(!['started','tool.pending','tool.completed','finished'].includes(type)||!task||typeof task.id!=='string'||!Array.isArray(task.steps))throw new TypeError('Invalid trace event');
+    if(!['started','tool.pending','tool.completed','finished'].includes(type)||!task||typeof task.id!=='string'||!task.id||task.id.length>256||typeof task.status!=='string'||task.status.length>80||(task.correlationId!==undefined&&(typeof task.correlationId!=='string'||task.correlationId.length>256))||!Array.isArray(task.steps))throw new TypeError('Invalid trace event');
     const at=performance.now(), timestamp=new Date().toISOString();
     const started=type==='finished'?this.#events.find(e=>e.taskId===task.id&&e.type==='started'):null;
     const elapsed=started?Date.parse(timestamp)-Date.parse(started.timestamp):null;
@@ -83,10 +83,12 @@ export class TraceCollector {
       try {
         this.#db.prepare('INSERT INTO traces(event) VALUES (?)').run(JSON.stringify(event));
         this.#db.prepare('DELETE FROM traces WHERE seq NOT IN (SELECT seq FROM traces ORDER BY seq DESC LIMIT ?)').run(this.#limit);
+        const events=this.#db.prepare('SELECT event FROM traces ORDER BY seq').all().map(row=>Object.freeze(JSON.parse(row.event)));
         this.#db.exec('COMMIT');
+        this.#events=events;
       }catch(error){this.#db.exec('ROLLBACK');throw error;}
     }
-    this.#events.push(event);if(this.#events.length>this.#limit)this.#events.shift();
+    if(!this.#db){this.#events.push(event);if(this.#events.length>this.#limit)this.#events.shift();}
   }
   list(){return [...this.#events];}
   metrics(){

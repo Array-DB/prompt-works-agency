@@ -1,0 +1,2 @@
+# Batch 43 — Capability assessment (initial increment)
+Read-only, deterministic project capability gap assessment using validated descriptive agent profiles and the existing workforce planner. Reports missing versus declared-unverified capabilities, project revision binding and generic evidence requirements. The SHA-256 digest is a checksum, not a signature. No experiments, evidence verification, promotion, execution or permission changes. CLI: `node examples/assess-capabilities.mjs REGISTRY_DIRECTORY`. Uses built-in profiles. Full framework and browser tests not run.

@@ -1,8 +1,12 @@
+import {localHttpAllowed} from './local-http-policy.js';
+import {voiceRequest} from './g0-voice.js';
+import {createG0Chat,listG0Models} from './g0-chat.js';
 // Copyright (c) PromptWorks — PromptWorks Dual License v1.0
 import {dataRequest} from './data-api.js';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
 import { createConfiguredRuntime } from './configuration.js';
+import {desktopSessionResponse} from '../../ground-zerro/desktop-handoff.mjs';
 
 // Bounded in-memory queue; cancellation is cooperative.
 export class TaskQueue {
@@ -30,17 +34,39 @@ export class TaskQueue {
 export function createAgencyServer(queue,{token,studio,dataScope,readOnly=false}={}){
   if(typeof readOnly!=="boolean"||(dataScope&&studio))throw Error("Invalid server scope");
   if(typeof token!=='string'||token.length<32||token.length>256||!/^[A-Za-z0-9._~-]+$/.test(token))throw new TypeError('Invalid API token');
+  const g0Chat=createG0Chat();
   const expected=Buffer.from('Bearer '+token);
   const server=createServer({requestTimeout:10000,headersTimeout:5000},async(req,res)=>{
     const send=(status,body)=>{res.writeHead(status,{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(JSON.stringify(body));};
-    if(studio && req.method==='GET' && req.url==='/'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'x-content-type-options':'nosniff'});res.end(studio.html);return;}
+    if(!localHttpAllowed(req,server.address().port)){send(403,{error:'Local origin required'});return;}
+    if(studio && req.method==='GET' && req.url==='/'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'x-content-type-options':'nosniff'});res.end(studio.html);return;}
+    if(studio && req.method==='GET' && ['/agency-team.webp','/agency-guide.webp','/agency-logo.webp','/neural-network.webp','/neural-capability-matrix.webp'].includes(req.url)){
+      const image=req.url==='/neural-network.webp'?studio.neuralNetwork:req.url==='/neural-capability-matrix.webp'?studio.neuralCapabilityMatrix:req.url==='/agency-team.webp'?studio.team:req.url==='/agency-logo.webp'?studio.logo:studio.guide;
+      if(image){res.writeHead(200,{'content-type':'image/webp','x-content-type-options':'nosniff'});res.end(image);return;}
+    }
+    if(studio && req.method==='GET' && studio.menuArt && Object.hasOwn(studio.menuArt,req.url.slice(1))){
+      res.writeHead(200,{'content-type':req.url.endsWith('.png')?'image/png':'image/webp','x-content-type-options':'nosniff'});res.end(studio.menuArt[req.url.slice(1)]);return;
+    }
+    if(studio && req.method==='GET' && /^\/icons\/[a-z-]+\.svg$/.test(req.url)){
+      const name=req.url.slice(7,-4);const svg=studio.icons && Object.hasOwn(studio.icons,name)?studio.icons[name]:null;
+      if(svg){res.writeHead(200,{'content-type':'image/svg+xml','x-content-type-options':'nosniff'});res.end(svg);return;}
+      res.writeHead(404);res.end();return;
+    }
     if(studio && studio.mascot && req.method==='GET' && req.url==='/mascot.webp'){res.writeHead(200,{'content-type':'image/webp','x-content-type-options':'nosniff'});res.end(studio.mascot);return;}
     if(studio && req.method==='GET' && ['/studio.js','/studio.css'].includes(req.url)){res.writeHead(200,{'content-type':req.url.endsWith('.js')?'text/javascript':'text/css','x-content-type-options':'nosniff','cache-control':'no-store'});res.end(req.url.endsWith('.js')?studio.js:studio.css);return;}
+    // Only desktop Studio explicitly receives a one-use handoff issuer.
+    if(studio?.desktopHandoff&&!readOnly&&req.url==='/desktop-session'){
+      const reply=desktopSessionResponse(req,{port:server.address().port,token,handoff:studio.desktopHandoff});
+      send(reply.status,reply.body);return;
+    }
     const actual=Buffer.from(req.headers.authorization??'');
     if(actual.length!==expected.length||!timingSafeEqual(actual,expected)){send(401,{error:'Unauthorized'});return;}
     try{
       if(readOnly&&req.method!=='GET'){send(403,{error:'Read only'});return;}
+      if(studio && req.method==='POST' && ['/g0/transcribe','/g0/speak'].includes(req.url))return await voiceRequest(req,res,send);
       if(dataScope)return await dataRequest(req,send,dataScope);
+      if(studio && req.method==='GET' && req.url==='/g0/models'){try{send(200,{models:await listG0Models()});}catch{send(503,{error:'Ollama unavailable'});}return;}
+      if(studio?.journalImport && req.method==='POST' && req.url==='/journals/import'){try{send(200,await studio.journalImport());}catch{send(409,{error:'Journal setup or import failed; check local vault and registry locks.'});}return;}
       if(studio && req.method==='GET' && req.url==='/overview'){send(200,await studio.overview());return;}
       if(studio && req.method==='DELETE' && /^\/history\/[a-f0-9-]{36}$/.test(req.url??'')){send(queue.remove(req.url.slice(9))?200:409,{removed:!queue.get(req.url.slice(9))});return;}
       if(req.method==='GET'&&req.url==='/tasks'){send(200,queue.list());return;}
@@ -57,10 +83,22 @@ export function createAgencyServer(queue,{token,studio,dataScope,readOnly=false}
         send(removed?200:404,{removed});
         return;
       }
-      if(req.method==='POST' && (req.url==='/tasks'||(journal && req.url==='/schedules')||(documents && ['/documents','/documents/search'].includes(req.url)))){
+      if(req.method==='POST' && (req.url==='/tasks'||(studio && req.url==='/g0/chat')||(journal && req.url==='/schedules')||(documents && ['/documents','/documents/search'].includes(req.url)))){
         if(req.headers['content-type']!=='application/json'){send(415,{error:'JSON required'});return;}
         let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>65536){send(413,{error:'Body too large'});return;}chunks.push(chunk);}
         const body=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if(req.url==='/g0/chat'){
+          const controller=new AbortController();
+          const cancel=()=>controller.abort();res.once('close',cancel);
+          try{
+            if(req.headers.accept==='application/x-ndjson'){
+              res.writeHead(200,{'content-type':'application/x-ndjson','cache-control':'no-store','x-content-type-options':'nosniff'});
+              const emit=event=>{if(!res.destroyed)res.write(JSON.stringify(event)+'\n');};
+              const reply=await g0Chat(body,{signal:controller.signal,onDelta:delta=>emit({delta})});
+              if(!res.destroyed){emit(reply.status===200?{done:true,...reply.body}:{error:reply.body.error});res.end();}
+            }else{const reply=await g0Chat(body,{signal:controller.signal});if(!res.destroyed)send(reply.status,reply.body);}
+          }finally{res.off('close',cancel);}return;
+        }
         if(req.url==='/schedules'){
           if(!body||Object.keys(body).some(k=>!['agent','objective','due','key','confirm'].includes(k)))throw new TypeError();
           send(201,{id:journal.scheduleTask(body)});

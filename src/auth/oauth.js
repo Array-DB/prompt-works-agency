@@ -70,14 +70,17 @@ export function authorizeUrl(mode = 'max') {
  * console.anthropic.com callback — both are handled.
  */
 export async function exchangeCode(code, verifier) {
+  if (typeof code !== 'string' || !code.trim() || typeof verifier !== 'string' || !verifier.trim()) throw Error('Invalid OAuth exchange');
   let state = verifier;
   if (code.includes('#')) {
-    const [c, s] = code.split('#');
+    const [c, s, ...extra] = code.split('#');
     code  = c;
-    state = s || verifier;
+    if (!c || s !== verifier || extra.length) throw Error('OAuth state mismatch');
+    state = s;
   }
   const res = await fetch(OAUTH.token_url, {
     redirect: 'error',
+    signal: AbortSignal.timeout(30000),
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
@@ -94,6 +97,7 @@ export async function exchangeCode(code, verifier) {
     throw new Error(`token exchange failed (HTTP ${res.status})`);
   }
   const json = await res.json();
+  validateTokenResponse(json);
   return {
     access_token:  json.access_token,
     refresh_token: json.refresh_token,
@@ -108,8 +112,10 @@ export async function exchangeCode(code, verifier) {
  * the refresh token on each use, so callers must persist the returned pair.
  */
 export async function refreshTokens(refresh_token) {
+  if (typeof refresh_token !== 'string' || !refresh_token.trim()) throw Error('Invalid refresh token');
   const res = await fetch(OAUTH.token_url, {
     redirect: 'error',
+    signal: AbortSignal.timeout(30000),
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
@@ -123,6 +129,7 @@ export async function refreshTokens(refresh_token) {
     throw new Error(`token refresh failed (HTTP ${res.status})`);
   }
   const json = await res.json();
+  validateTokenResponse(json);
   return {
     access_token:  json.access_token,
     refresh_token: json.refresh_token ?? refresh_token, // in case it isn't rotated
@@ -132,3 +139,12 @@ export async function refreshTokens(refresh_token) {
   };
 }
 
+
+function validateTokenResponse(json) {
+  if (!json || typeof json.access_token !== 'string' || !json.access_token.trim() ||
+      !Number.isSafeInteger(json.expires_in) || json.expires_in <= 0 ||
+      !Number.isSafeInteger(Date.now() + json.expires_in * 1000) ||
+      (json.refresh_token !== undefined && (typeof json.refresh_token !== 'string' || !json.refresh_token.trim()))) {
+    throw Error('Invalid OAuth token response');
+  }
+}
