@@ -55,7 +55,7 @@ export function validateDesktopConfig(config){
  return config;
 }
 
-export function desktopInstallContent({paths,node,root,config}){
+export function desktopInstallContent({paths,node,root,config,releaseVersion}){
  const launchScript=join(root,'examples','desktop-launcher.mjs');
  const serviceScript=join(root,'examples','desktop-studio-service.mjs');
  const open='#!/bin/sh\n'+marker+'\nexec '+shQuote(node)+' '+shQuote(launchScript)+' "$@"\n';
@@ -65,7 +65,7 @@ export function desktopInstallContent({paths,node,root,config}){
 [Desktop Entry]
 Type=Application
 Name=PromptWorks Agency Studio
-Comment=Open Ground Zerro Agency Studio
+Comment=Open Ground Zerro Agency Studio v${releaseVersion??'unknown'}
 Exec=${exec} open
 Icon=${desktopString(paths.icon)}
 TryExec=${desktopString(paths.open)}
@@ -116,7 +116,8 @@ export async function installStudioLauncher({root,node=process.execPath,env=proc
   stateDirectory:env.G0_STUDIO_STATE_DIR?requirePath(env.G0_STUDIO_STATE_DIR):old?.stateDirectory??paths.state,
   registry:explicitRegistry?(env.G0_PROJECT_REGISTRY?requirePath(env.G0_PROJECT_REGISTRY):null):old?.registry??null,
   continuity:explicitContinuity?(env.G0_CONTINUITY_REGISTRY?requirePath(env.G0_CONTINUITY_REGISTRY):null):explicitRegistry?null:old?.continuity??null});
- const content=desktopInstallContent({paths,node,root,config});
+ const releaseVersion=JSON.parse(await readFile(join(root,'package.json'),'utf8')).version;
+ const content=desktopInstallContent({paths,node,root,config,releaseVersion});
  // Refuse to replace an unrelated existing menu item, service or script.
  for(const key of ['open','serviceWrapper','entry','unit']){
   const oldBytes=await readOwned(paths[key]);

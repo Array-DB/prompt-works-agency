@@ -1,11 +1,11 @@
 // Multi-provider configuration loader. Environment variables override
-// ~/.prompt-works/config.json, which overrides ./.env and defaults.
+// ~/.promptworks-legacy/config.json, which overrides ./.env and defaults.
 import fs from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 
-const DIR=path.join(os.homedir(),'.prompt-works');
+const DIR=path.join(os.homedir(),'.promptworks-legacy');
 const FILE=path.join(DIR,'config.json');
 function parseDotenv(file){if(!fs.existsSync(file))return{};const out={};for(const raw of fs.readFileSync(file,'utf8').split(/\r?\n/)){const line=raw.trim();if(!line||line.startsWith('#'))continue;const i=line.indexOf('=');if(i<0)continue;let v=line.slice(i+1).trim();if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'")))v=v.slice(1,-1);out[line.slice(0,i).trim()]=v;}return out}
 function split(v,fallback=[]){return String(v||'').split(',').map(x=>x.trim()).filter(Boolean).length?String(v||'').split(',').map(x=>x.trim()).filter(Boolean):fallback}

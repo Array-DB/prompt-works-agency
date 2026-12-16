@@ -177,7 +177,7 @@ export function App({ cfg, client, auth, exec = 'ask', initialSystem = '', resum
   function buildContexts() {
     const promptWorksMd = contextsFromPromptWorksMd(promptWorksMdFiles.current);
     const memCtx = buildMemoryContext({
-      persona:     memory.global.persona,
+      persona:     memory.global.persona === 'default' ? 'g0' : memory.global.persona,
       preferences: memory.global.preferences || [],
       facts:       memory.project.facts || [],
     });
@@ -412,6 +412,15 @@ export function App({ cfg, client, auth, exec = 'ask', initialSystem = '', resum
         });
         break;
       }
+      case 'settings': {
+        say(`LEGACY settings\nProvider: ${client.parseTarget(state.model).provider}\nExecution profile: ${client.get('chatgpt').execution ? 'promptworksdk' : 'personal'}\nFallback: ${cfg.fallbackEnabled ? 'enabled' : 'disabled'}\n/connect codex — browser login\n/model — model selection\n/status — session details`); break;
+      }
+      case 'journal': {
+        const vault = process.env.PROMPT_WORKS_VAULT;
+        if (!vault) { say('Set PROMPT_WORKS_VAULT to your Obsidian vault path before launch.'); break; }
+        try { const {readJournal}=await import('../../ground-zerro/journal-intake.mjs'); const snapshot=await readJournal(vault); say(snapshot.original.slice(-3000)); } catch(e) { say(`Journal unavailable: ${e.message}`); } break;
+      }
+      case 'team': { say('Autonomous Journal scheduler is not connected. Use prompt-works agents list to inspect framework profiles.'); break; }
       case 'help': case '?': {
         const active = client.parseTarget(state.model);
         dispatch({ type: 'PUSH', entry: {
@@ -582,12 +591,13 @@ ${r.models.map((m) => `    • ${r.id}:${m}`).join('\n') || '    (none discovere
           }
 
           if (arg === 'chatgpt' || arg === 'codex') {
-            let status = codexStatus();
+            const execution = client.get('chatgpt').execution === true;
+            let status = codexStatus({execution});
             if (!status.loggedIn) {
               say(status.installed
                 ? 'Opening ChatGPT browser login through the official Codex CLI…'
                 : 'Installing the official Codex CLI, then opening ChatGPT browser login…');
-              status = await loginCodex({ device: false });
+              status = await loginCodex({ device: false, execution });
             }
             if (!status.loggedIn) {
               throw new Error('ChatGPT browser login did not complete. Try /connect chatgpt again, or run prompt-works login --provider chatgpt.');
@@ -759,7 +769,7 @@ status → ${health.label || (health.connected ? 'connected' : 'not connected')}
     return html`<${Message} key=${g.id} entry=${g} />`;
   };
 
-  const inputHint = frameWidth() < 48 ? '@ files · / commands' : 'Enter @ to mention files or / for commands';
+  const inputHint = frameWidth() < 48 ? 'Enter / for commands' : 'Enter @ to mention files or / for commands';
 
   // Banner — rendered inline (no <Static>) so the whole UI re-flows cleanly
   // when the terminal is resized. The trade-off: the banner scrolls up with
@@ -781,10 +791,11 @@ status → ${health.label || (health.connected ? 'connected' : 'not connected')}
   />`;
 
   return html`
-    <${Box} flexDirection="column" width=${frameWidth()}>
+    <${Box} flexDirection="column" marginLeft=${2} width=${frameWidth()} minHeight=${process.env.PROMPT_WORKS_LEGACY_WINDOW === '1' ? Math.max(1,(process.stdout.rows || 45)-2) : undefined}>
       ${bannerEl}
 
-      <${Box} flexDirection="column" marginTop=${1}>
+      <${Box} flexDirection="column" marginTop=${1} flexGrow=${1}>
+        ${grouped.length === 0 && !state.streaming && html`<${Text}>Welcome to LEGACY. Boss, what’s the mission? Type /help or /settings.<//>`}
         ${grouped.map(renderGroup)}
         ${state.streaming != null && html`
           <${Message} entry=${{ kind: 'assistant', text: state.streaming, streaming: true }} />
@@ -802,7 +813,7 @@ status → ${health.label || (health.connected ? 'connected' : 'not connected')}
               cwd=${process.cwd()}
               exec=${state.execMode}
               model=${state.model}
-              persona=${memory.global.persona}
+              persona=${memory.global.persona === 'default' ? 'g0' : memory.global.persona}
             />
           <//>
         `}

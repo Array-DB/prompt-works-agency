@@ -33,7 +33,7 @@ export function HelpPanel({ version, activeProvider, activeModel, fallbackEnable
     <${Box} flexDirection="column" width=${width} paddingX=${1} marginTop=${1}>
       <${Box} borderStyle="round" borderColor="cyanBright" paddingX=${1} flexDirection="column">
         <${Box} flexDirection=${width < 48 ? 'column' : 'row'} justifyContent="space-between">
-          <${Text} color="cyanBright" bold>PROMPT WORKS · COMMAND CENTER<//>
+          <${Text} color="cyanBright" bold>LEGACY · COMMAND CENTER<//>
           <${Text} dimColor>v${version}<//>
         <//>
         <${Text} dimColor>${rule}<//>
@@ -52,6 +52,10 @@ export function HelpPanel({ version, activeProvider, activeModel, fallbackEnable
 
       <${Box} flexDirection="column" marginTop=${1}>
         <${Section} title="QUICK START">
+          <${Row} command="/settings" description="show Legacy profile and settings" />
+          <${Row} command="/journal" description="read configured Obsidian journal" />
+          <${Row} command="/team" description="show execution integration status" />
+          <${Row} command="/connect codex" description="official Codex browser login" />
           <${Row} command="/connect ollama" description="install/start Ollama, verify Qwen, select it" />
           <${Row} command="/model ollama:<model>" description="switch local model" />
           <${Row} command="/connections" description="live provider health" />

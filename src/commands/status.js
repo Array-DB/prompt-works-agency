@@ -1,6 +1,6 @@
 // `prompt-works status` — one-glance dashboard.
 //
-// Reads ~/.prompt-works/ and reports the state of journal, sessions, and
+// Reads ~/.promptworks-legacy/ and reports the state of journal, sessions, and
 // the network store. Used both as a CLI surface and as a quick health check.
 
 import fs   from 'node:fs';
@@ -11,7 +11,7 @@ import { listHosts, NETWORK_FILE } from '../engine/network.js';
 import { journalSnapshot } from '../engine/journalWatch.js';
 
 const HOME         = os.homedir();
-const PW_DIR       = path.join(HOME, '.prompt-works');
+const PW_DIR       = path.join(HOME, '.promptworks-legacy');
 const SESSIONS_DIR = path.join(PW_DIR, 'sessions');
 
 function ageSec(t) { return t == null ? null : Math.round((Date.now() - t) / 1000); }

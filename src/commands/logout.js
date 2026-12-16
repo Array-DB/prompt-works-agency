@@ -6,12 +6,12 @@ import pc from 'picocolors';
 import { loadOAuth, clearOAuth, credentialsPath } from '../auth/store.js';
 import { logoutCodex, codexStatus } from '../local/codex.js';
 
-export async function runLogout({ provider = 'anthropic' } = {}) {
+export async function runLogout({ provider = 'anthropic', execution = false } = {}) {
   provider = String(provider || 'anthropic').toLowerCase();
   if (provider === 'chatgpt' || provider === 'codex' || provider === 'openai-chatgpt') {
-    const status = codexStatus();
+    const status = codexStatus({execution});
     if (!status.installed || !status.loggedIn) { console.log(pc.dim('no Codex ChatGPT login to remove.')); return; }
-    await logoutCodex();
+    await logoutCodex({execution});
     console.log(pc.green('✓') + ' ChatGPT/Codex login cleared.');
     return;
   }

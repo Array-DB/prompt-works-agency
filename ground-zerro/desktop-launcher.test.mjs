@@ -139,6 +139,7 @@ test('upgrade from a different extracted release rewrites both launcher targets'
  const oldRoot=join(home,'old release'),newRoot=join(home,'new release');
  for(const dir of [oldRoot,newRoot]){
   await mkdir(join(dir,'assets'),{recursive:true});
+  await writeFile(join(dir,'package.json'),JSON.stringify({version:dir===oldRoot?'5.30.0-alpha.2':'5.30.0-alpha.7'}));
   await writeFile(join(dir,'assets','agency-studio-launcher.png'),await readFile(join(root,'assets','agency-studio-launcher.png')));
  }
  const old=await installStudioLauncher({root:oldRoot,env,home});
@@ -148,4 +149,5 @@ test('upgrade from a different extracted release rewrites both launcher targets'
   assert(content.includes(newRoot));assert(!content.includes(oldRoot));
  }
  assert.deepEqual(next.config,old.config);
+ assert.match(await readFile(next.paths.entry,'utf8'),/v5\.30\.0-alpha\.7/);
 });

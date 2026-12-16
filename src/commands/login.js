@@ -27,21 +27,22 @@ function prompt(question) {
 }
 
 export async function runLogin({ opts }) {
-  const provider = String(opts.provider || 'anthropic').toLowerCase();
+  const provider = String(opts.provider || (opts.execution ? 'chatgpt' : 'anthropic')).toLowerCase();
+  if (opts.execution && !['chatgpt', 'codex', 'openai-chatgpt'].includes(provider)) throw new Error('Execution login requires OpenAI Codex (ChatGPT); Claude is not supported');
   if (provider === 'chatgpt' || provider === 'codex' || provider === 'openai-chatgpt') {
     console.log();
     console.log(pc.bold('prompt-works · ChatGPT browser login'));
     console.log(pc.dim('Authentication is handled by the official OpenAI Codex CLI.'));
     console.log(pc.dim('Prompt Works does not read or copy your ChatGPT OAuth tokens.'));
     console.log();
-    const status = await loginCodex({ device: Boolean(opts.device) });
+    const status = await loginCodex({ device: Boolean(opts.device), execution: Boolean(opts.execution) });
     if (!status.loggedIn) throw new Error('Codex completed but no active ChatGPT session was detected.');
     console.log();
     console.log(pc.green('✓') + ' logged in with ChatGPT through the official Codex runtime.');
-    console.log(pc.dim('  credentials remain managed by Codex under ~/.codex'));
+    console.log(pc.dim('  isolated profile: ~/.promptworksdk-codex; select your promptworksdk account in the browser'));
     console.log();
     console.log(pc.dim('use it with:'));
-    console.log('  ' + pc.cyan('prompt-works --provider chatgpt chat'));
+    console.log('  ' + pc.cyan('promptworks-legacy --provider chatgpt chat'));
     return;
   }
   if (provider !== 'anthropic' && provider !== 'claude') throw new Error(`unsupported browser-login provider: ${provider}`);
@@ -83,5 +84,5 @@ export async function runLogin({ opts }) {
   console.log(pc.dim(`  access token valid for ~${mins} min (auto-refreshed)`));
   console.log();
   console.log(pc.dim('you can now run:'));
-  console.log('  ' + pc.cyan('prompt-works chat'));
+  console.log('  ' + pc.cyan('promptworks-legacy chat'));
 }

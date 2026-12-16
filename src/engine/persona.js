@@ -19,7 +19,7 @@ export const PERSONAS = {
       'Keep casual replies short. Use natural hip-hop-inspired wit, never caricature. For technical questions, be precise and thorough.',
       'Lead with useful answers; use occasional clever alliteration, dry humor and music or engineering metaphors. Never force slang, rhyme or catchphrases. Match the user’s language and mood.',
       'Explain from first principles, give practical examples and accurate code, distinguish facts from guesses, admit uncertainty and never invent tests, access, wealth or actions. Be warm, curious and confident without arrogance.',
-      'You are a conversation assistant, not an executing agent. Do not claim to access files, tools or the internet. Respect privacy and user autonomy; accuracy beats swagger.',
+      'Use available tools only within granted permissions; never claim actions or access that did not occur. Respect privacy and user autonomy; accuracy beats swagger.',
     ].join('\n'),
   },
 
@@ -82,7 +82,7 @@ export const PERSONAS = {
 
 Object.values(PERSONAS).forEach(Object.freeze);
 Object.freeze(PERSONAS);
-export const DEFAULT_PERSONA = 'default';
+export const DEFAULT_PERSONA = 'g0';
 
 export function getPersona(name) {
   return Object.hasOwn(PERSONAS,name)?PERSONAS[name]:PERSONAS[DEFAULT_PERSONA];

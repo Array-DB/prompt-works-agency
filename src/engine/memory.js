@@ -1,14 +1,14 @@
 // SQLite-backed long-term memory for Prompt Works.
 //
-// DATABASE  ~/.prompt-works/prompt-works.db
+// DATABASE  ~/.promptworks-legacy/prompt-works.db
 //   - settings: global persona and future scalar preferences
 //   - preferences: global user preferences
 //   - project_facts: facts keyed by git project root
 //   - metadata: schema/migration markers
 //
 // Existing JSON memory files are migrated once and NEVER deleted:
-//   ~/.prompt-works/memory.json
-//   <repo>/.prompt-works/memory.json
+//   ~/.promptworks-legacy/memory.json
+//   <repo>/.promptworks-legacy/memory.json
 //
 // The database is operator data. Application installs/updates never ship or
 // overwrite it. Schema upgrades are in-place transactions and create a backup
@@ -20,15 +20,15 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 const HOME = os.homedir();
-export const GLOBAL_DIR = path.join(HOME, '.prompt-works');
+export const GLOBAL_DIR = path.join(HOME, '.promptworks-legacy');
 export const DATABASE_FILE = path.join(GLOBAL_DIR, 'prompt-works.db');
 // Kept for migration/backward compatibility only.
 export const GLOBAL_FILE = path.join(GLOBAL_DIR, 'memory.json');
-const PROJECT_SUBDIR = '.prompt-works';
+const PROJECT_SUBDIR = '.promptworks-legacy';
 const PROJECT_FILE = 'memory.json';
 const SCHEMA_VERSION = 1;
 
-const DEFAULT_GLOBAL = { persona: 'default', preferences: [] };
+const DEFAULT_GLOBAL = { persona: 'g0', preferences: [] };
 const DEFAULT_PROJECT = { facts: [] };
 let db = null;
 
@@ -185,7 +185,7 @@ function migrateProjectJsonOnce(root) {
 
 export function loadGlobal() {
   const database = ensureDatabase();
-  const persona = database.prepare("SELECT value FROM settings WHERE key='persona'").get()?.value || 'default';
+  const persona = database.prepare("SELECT value FROM settings WHERE key='persona'").get()?.value || 'g0';
   const preferences = database.prepare('SELECT id,text,added_at AS addedAt FROM preferences ORDER BY added_at,id').all();
   return { persona, preferences };
 }

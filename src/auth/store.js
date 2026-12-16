@@ -7,7 +7,7 @@ import path from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
 import {createCipheriv,createDecipheriv,randomBytes,randomUUID,timingSafeEqual} from 'node:crypto';
 
-const DIR=path.join(os.homedir(),'.prompt-works');
+const DIR=path.join(os.homedir(),'.promptworks-legacy');
 const FILE=path.join(DIR,'credentials.json');
 const FORMAT='promptworks-oauth-v1';
 const MAX=1024*1024;

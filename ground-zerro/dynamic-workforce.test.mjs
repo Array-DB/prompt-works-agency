@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validatePlan,dynamicWorkforce} from './dynamic-workforce.mjs';
+const task=(id,dependsOn=[])=>({id,role:id,task:'inspect',dependsOn});
+test('reject cycles and missing dependencies',()=>{for(const tasks of [[task('a',['a'])],[task('a',['b'])],[task('a'),task('a')]])assert.throws(()=>validatePlan(JSON.stringify({tasks})));});
+test('parallel independent specialists, bounded concurrency and dependent handoff',async()=>{let active=0,peak=0;const r=await dynamicWorkforce({original:'mission'},async x=>{if(x.role.includes('Commander'))return JSON.stringify({tasks:[task('a'),task('b'),task('c',['a','b'])]});if(x.role==='c')assert.equal(x.prior.length,3);active++;peak=Math.max(peak,active);await new Promise(r=>setTimeout(r,10));active--;return 'evidence';});assert.equal(peak,2);assert.equal(r.agents.length,5);});

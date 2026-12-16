@@ -40,6 +40,7 @@ const pkg = JSON.parse(readFileSync(join(__dirname, '..', 'package.json'), 'utf8
 // Helper: build the client once per command (respecting global flags).
 function ctx(opts) {
   const cfg = loadConfig();
+  if (process.env.PROMPT_WORKS_LEGACY_WINDOW === '1') { cfg.providers.chatgpt.execution = true; cfg.fallbackEnabled = false; }
   if (opts.apiKey) { cfg.providers.openai.apiKey = opts.apiKey; }
   if (opts.adminKey) cfg.adminKey = opts.adminKey;
   if (opts.baseUrl) cfg.providers.openai.baseUrl = opts.baseUrl;
@@ -54,7 +55,7 @@ export async function run(argv) {
   const program = new Command();
 
   program
-    .name(argv[1]?.split(/[\\/]/).pop() === 'agency' ? 'agency' : 'prompt-works')
+    .name('promptworks-legacy')
     .description('prompt-works — multi-provider AI CLI for OpenAI, Anthropic, Gemini, Ollama, and OpenRouter.')
     .version(pkg.version, '-v, --version')
     .option('--api-key <key>',   'override OPENAI_API_KEY for this invocation')
@@ -79,18 +80,20 @@ export async function run(argv) {
   program
     .command('login')
     .description('browser login: Claude subscription or ChatGPT via the official Codex CLI')
-    .option('-p, --provider <provider>', 'browser-login provider: claude | chatgpt', 'anthropic')
+    .option('-p, --provider <provider>', 'browser-login provider: claude | chatgpt')
     .option('-m, --mode <mode>', 'Claude auth mode (anthropic only)', 'max')
+    .option('--execution', 'use isolated promptworksdk Codex profile')
     .option('--device', 'use ChatGPT/Codex device-code login instead of browser callback')
     .action(async (opts) => {
-      await runLogin({ opts });
+      await runLogin({ opts: { ...opts, provider: opts.provider ?? program.opts().provider ?? 'chatgpt', execution: opts.execution ?? !(opts.provider ?? program.opts().provider) } });
     });
 
   program
     .command('logout')
     .description('log out of Claude or ChatGPT/Codex')
-    .option('-p, --provider <provider>', 'provider: anthropic | chatgpt', 'anthropic')
-    .action(async (opts) => { await runLogout({ provider: opts.provider }); });
+    .option('-p, --provider <provider>', 'provider: anthropic | chatgpt')
+    .option('--execution', 'use isolated promptworksdk Codex profile')
+    .action(async (opts) => { await runLogout({ provider: opts.provider ?? program.opts().provider ?? (opts.execution ? 'chatgpt' : 'anthropic'), execution: opts.execution }); });
 
   program
     .command('whoami')
@@ -404,10 +407,10 @@ export async function run(argv) {
     });
 
   // ── config ────────────────────────────────────────────────────────────────
-  const config = program.command('config').description('inspect and edit ~/.prompt-works/config.json');
+  const config = program.command('config').description('inspect and edit ~/.promptworks-legacy/config.json');
   config.command('show').description('print the resolved configuration')
     .action(async () => { await runConfig('show'); });
-  config.command('set <key> <value>').description('persist a value to ~/.prompt-works/config.json')
+  config.command('set <key> <value>').description('persist a value to ~/.promptworks-legacy/config.json')
     .action(async (key, value) => { await runConfig('set', { key, value }); });
   config.command('path').description('print the config file path')
     .action(async () => { await runConfig('path'); });
@@ -416,7 +419,7 @@ export async function run(argv) {
   // Stores ssh/curl/etc targets seen in previous bash commands so the
   // model can reference them across sessions without the operator
   // re-stating them.
-  const net = program.command('network').description('inspect & edit network state memory at ~/.prompt-works/network.json');
+  const net = program.command('network').description('inspect & edit network state memory at ~/.promptworks-legacy/network.json');
   net.command('list [filter]').description('list known hosts (recent by default)')
     .option('--all', 'include stale entries past the 30-day freshness window')
     .action(async (filter, opts, cmd) => {
@@ -435,17 +438,17 @@ export async function run(argv) {
   net.command('forget <target>').description('remove host(s) by id, hostname, or "all"')
     .option('-y, --yes', 'skip confirmation when target is "all"')
     .action(async (target, opts) => { await runNetwork('forget', { target }, opts); });
-  net.command('ingest').description('scan ~/.prompt-works/history + sessions/ to seed the store retroactively')
+  net.command('ingest').description('scan ~/.promptworks-legacy/history + sessions/ to seed the store retroactively')
     .option('--limit <n>', 'max records to ingest', (v) => parseInt(v, 10))
     .action(async (opts) => { await runNetwork('ingest', {}, opts); });
   net.command('path').description('print the network store file path')
     .action(async () => { await runNetwork('path', {}, {}); });
 
   // ── journal (v1.5.0) ──────────────────────────────────────────────────────
-  // Auto-stamped activity log at ~/.prompt-works/journal.md. Stamps go in
+  // Auto-stamped activity log at ~/.promptworks-legacy/journal.md. Stamps go in
   // on /clear, /compact, /exit, and auto-compact. Manual entries via the
   // `ops-log` alias the operator adds to their shell rc.
-  const j = program.command('journal').description('inspect the auto-stamped journal at ~/.prompt-works/journal.md');
+  const j = program.command('journal').description('inspect the auto-stamped journal at ~/.promptworks-legacy/journal.md');
   j.command('list').description('show last entries')
     .action(async (opts, cmd) => { await runJournal('list', {}, { json: cmd.optsWithGlobals().json }); });
   j.command('scan').description('stamp any unsaved sessions (catches sessions that ended without a graceful exit)')

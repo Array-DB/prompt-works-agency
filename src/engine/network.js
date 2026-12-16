@@ -5,7 +5,7 @@
 //   - parses every executed bash command for ssh/scp/sftp/rsync/
 //     ssh-copy-id/curl/wget/ping/ping6/nmap/traceroute/tracepath/mtr/
 //     nc/ncat targets
-//   - records them in ~/.prompt-works/network.json with last-seen,
+//   - records them in ~/.promptworks-legacy/network.json with last-seen,
 //     last-result (ok/fail/unknown), provenance (auto/manual)
 //   - 500-host cap, 30-day freshness window, manual entries protected
 //     from eviction
@@ -26,9 +26,9 @@ import os   from 'node:os';
 import path from 'node:path';
 
 const HOME              = os.homedir();
-export const NETWORK_FILE = path.join(HOME, '.prompt-works', 'network.json');
-const HISTORY_FILE      = path.join(HOME, '.prompt-works', 'history');
-const SESSIONS_DIR      = path.join(HOME, '.prompt-works', 'sessions');
+export const NETWORK_FILE = path.join(HOME, '.promptworks-legacy', 'network.json');
+const HISTORY_FILE      = path.join(HOME, '.promptworks-legacy', 'history');
+const SESSIONS_DIR      = path.join(HOME, '.promptworks-legacy', 'sessions');
 
 const DEFAULT_NETWORK = { hosts: [] };
 const MAX_HOSTS    = 500;
@@ -59,7 +59,7 @@ function safeWriteJson(p, data) {
 // ── command parser ───────────────────────────────────────────────────────
 // Common English words that look like bare hostnames after `ssh` or
 // `ping` but are actually parts of natural-language phrases recorded
-// in ~/.prompt-works/history. The history file mixes real commands
+// in ~/.promptworks-legacy/history. The history file mixes real commands
 // with user prompts ("how to ssh into my pi?"), so we guard.
 const ENGLISH_NOISE_HOSTS = new Set([
   'into', 'onto', 'from', 'with', 'over', 'under', 'through',

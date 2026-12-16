@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
-import { findCodex, codexStatus } from '../local/codex.js';
+import { findCodex, codexStatus, executionCodexEnv } from '../local/codex.js';
 import { normalizeMessages, ProviderError } from './base.js';
 
 function serializePrompt(messages, system) {
@@ -36,16 +36,17 @@ export function parseBridgeReply(text, tools) {
 
 export class ChatGPTCodexProvider {
   constructor(cfg = {}) {
+    this.execution = cfg.execution === true;
     this.sandbox = cfg.sandbox || process.env.CHATGPT_CODEX_SANDBOX || 'read-only';
     this.id = 'chatgpt';
     this.name = 'ChatGPT (Codex OAuth)';
     this.model = cfg.model || 'default';
   }
 
-  isConfigured() { return codexStatus().loggedIn; }
+  isConfigured() { return codexStatus({execution:this.execution}).loggedIn; }
 
   async status() {
-    const status = codexStatus();
+    const status = codexStatus({execution:this.execution});
     return {
       configured: status.loggedIn,
       connected: status.loggedIn,
@@ -61,10 +62,10 @@ export class ChatGPTCodexProvider {
     return { text, model: req.model || this.model, usage: {}, raw: null };
   }
 
-  async *stream({ signal, messages, model = this.model, system = '', tools = [], exec }) {
+  async *stream({ signal, messages, model = this.model, system = '', tools = [], onActivity, exec, cwd = process.cwd() }) {
     const binary = findCodex();
-    if (!binary) throw new ProviderError(this.id, 'Official Codex CLI is not installed. Run `prompt-works login --provider chatgpt`.');
-    if (!codexStatus().loggedIn) throw new ProviderError(this.id, 'No ChatGPT login found. Run `prompt-works login --provider chatgpt`.');
+    if (!binary) throw new ProviderError(this.id, 'Official Codex CLI is not installed. Run `prompt-works login --provider chatgpt --execution` for the execution profile.');
+    if (!codexStatus({execution:this.execution}).loggedIn) throw new ProviderError(this.id, 'No ChatGPT login found. Run `prompt-works login --provider chatgpt --execution` for the execution profile.');
 
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'prompt-works-codex-'));
     const output = path.join(dir, 'last-message.txt');
@@ -106,14 +107,18 @@ export class ChatGPTCodexProvider {
           `Available PromptWorks tools: ${JSON.stringify(tools)}`,
         ].join('\n');
       }
+      if(onActivity) args.push('--json');
       args.push('-');
 
       const runCodex = async (notice) => {
         await fs.rm(output, { force: true });
         const prompt = serializePrompt(messages, `${notice}\n\n${system || ''}`);
         signal?.throwIfAborted();
-        const child = spawn(binary, args, { signal, cwd: process.cwd(), stdio: ['pipe', 'ignore', 'pipe'] });
+        const child = spawn(binary, args, { signal, env:executionCodexEnv(), cwd, stdio: ['pipe', onActivity?'pipe':'ignore', 'pipe'] });
         let stderr = '';
+        let pending='', activity=Promise.resolve();
+        child.stdout?.setEncoding('utf8');
+        child.stdout?.on('data', chunk=>{pending+=chunk; if(pending.length>1000000)pending=''; const lines=pending.split('\n');pending=lines.pop();for(const line of lines){try{const e=JSON.parse(line);const item=e.item;if(e.type==='item.completed' && item?.type==='agent_message' && typeof item.text==='string'){activity=activity.then(()=>onActivity(item.text.slice(0,4000)));activity.catch(()=>{});}}catch{}}});
         child.stderr.on('data', chunk => { stderr = (stderr + chunk.toString()).slice(-16384); });
         child.stdin.on('error', () => { /* The child exit supplies the diagnostic. */ });
         child.stdin.end(prompt);
@@ -121,6 +126,7 @@ export class ChatGPTCodexProvider {
           child.on('error', reject);
           child.on('close', resolve);
         });
+        await activity;
         if (code !== 0) throw new ProviderError(this.id, `Codex exited with code ${code}: ${stderr.trim() || 'unknown error'}`);
         return fs.readFile(output, 'utf8');
       };

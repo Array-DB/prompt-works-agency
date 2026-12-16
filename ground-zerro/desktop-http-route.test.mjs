@@ -9,13 +9,14 @@ import {timingSafeEqual,randomBytes} from 'node:crypto';
 import {createDesktopHandoff,desktopSessionResponse} from './desktop-handoff.mjs';
 
 import {createG0Chat} from '../src/agency/g0-chat.js';
+import {localHttpAllowed} from '../src/agency/local-http-policy.js';
 
 const file=readFileSync(new URL('../src/agency/integration.js',import.meta.url),'utf8');
 const start=file.indexOf('export function createAgencyServer(');
 const end=file.indexOf('export function createIntegratedAgency(',start);
 assert(start>=0&&end>start);
 const createAgencyServer=runInNewContext(file.slice(start,end).replace(/^export /,'')+'\ncreateAgencyServer;',
- {createServer,timingSafeEqual,desktopSessionResponse,createG0Chat,Buffer,dataRequest(){throw Error('Not part of this fixture');}});
+ {createServer,timingSafeEqual,desktopSessionResponse,createG0Chat,localHttpAllowed,Buffer,dataRequest(){throw Error('Not part of this fixture');}});
 test('actual Studio HTTP handler isolates optional desktop exchange from existing bearer authentication',async t=>{
  const token=randomBytes(32).toString('hex'),handoff=createDesktopHandoff();
  const queue={list:()=>[]};

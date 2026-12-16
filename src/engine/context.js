@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const HOME        = os.homedir();
-const SESSION_DIR = path.join(HOME, '.prompt-works', 'sessions');
+const SESSION_DIR = path.join(HOME, '.promptworks-legacy', 'sessions');
 
 // Walk up from cwd to filesystem root (or home) looking for PromptWorks.md files.
 // Files found further from cwd are listed first; cwd-local wins on conflict
@@ -22,7 +22,7 @@ export function loadPromptWorksMd(cwd) {
       return file;
     }
   };
-  const globalPath=contextPath(path.join(HOME,'.prompt-works'));
+  const globalPath=contextPath(path.join(HOME,'.promptworks-legacy'));
   if(globalPath)found.push({path:globalPath,content:fs.readFileSync(globalPath,'utf8')});
 
   const chain = [];

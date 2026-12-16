@@ -1,6 +1,7 @@
 // Copyright (c) PromptWorks — PromptWorks Dual License v1.0
 // Batch 81: application menu entry point. No terminal and no shell evaluation.
 import {execFile,spawn} from 'node:child_process';
+import {readFileSync} from 'node:fs';
 import {promisify} from 'node:util';
 import {DESKTOP_SERVICE,desktopSocketPath,waitForDesktopURL} from '../ground-zerro/desktop-control.mjs';
 const exec=promisify(execFile);
@@ -33,6 +34,10 @@ async function main(){
  if(action==='stop'){await systemctl('stop');return;}
  await systemctl('start'); // existing service is reused; no duplicate PID or port assumptions
  const url=await waitForDesktopURL(desktopSocketPath(),action==='journals'?'journalsPanel':'home');
+ const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
+ const response=await fetch(new URL('/',url),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+ const html=await response.text();
+ if(!response.ok||!html.includes('AGENCY STUDIO · v'+version+'</small>'))throw Error('Studio release mismatch');
  await openBrowser(url);
 }
 try{await main();}

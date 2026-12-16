@@ -6,7 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 
-const UNDO_DIR = path.join(os.homedir(), '.prompt-works', 'undo');
+const UNDO_DIR = path.join(os.homedir(), '.promptworks-legacy', 'undo');
 
 function syncDirectory(dir) {
   if(process.platform==='win32')return;

@@ -1,6 +1,6 @@
 // Persistent input history for prompt-works chat.
 // Format: one entry per line, plain text. Compatible with bash/zsh history
-// for easy inspection.  Stored at ~/.prompt-works/history.
+// for easy inspection.  Stored at ~/.promptworks-legacy/history.
 //
 // Capped at 1000 entries (oldest dropped). Adjacent duplicates and exact
 // re-submissions of the most-recent entry are skipped.
@@ -9,7 +9,7 @@ import {randomUUID} from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 
-const HIST_FILE = path.join(os.homedir(), '.prompt-works', 'history');
+const HIST_FILE = path.join(os.homedir(), '.promptworks-legacy', 'history');
 const MAX_ENTRIES = 1000;
 
 export function loadHistory() {

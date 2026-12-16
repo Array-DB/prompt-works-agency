@@ -216,3 +216,7 @@ Interactive chat imports are deferred until invocation. Local SDK task identifie
 
 ### v5.18.0-alpha.3 — Durable queue privacy
 Terminal jobs clear stored objectives on completion or cancellation; interrupted jobs retain recovery input. Candidate evidence for 01.10 and 10 (security): test/lifecycle-foundation.test.js. No formal acceptance promotion. Logical deletion is not secure erasure.
+
+## 5.30.0-alpha.19 — Application Runtime Manager
+
+Release-local A19.01–A19.08: approved application discovery, available ports, Mission Control launch, health, owned stop/restart, persistent registry, Obsidian synchronization and existing validated ZIP delivery. Source and automated evidence in [ALPHA19-APPLICATION-RUNTIME.md](ALPHA19-APPLICATION-RUNTIME.md). Next acceptance work: browser and actual desktop/systemd verification, additional framework adapters, live application integration and independently reviewed OS isolation. No formal 131-feature status promotion.

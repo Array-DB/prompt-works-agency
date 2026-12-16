@@ -18,12 +18,21 @@ export function findCodex() {
   return null;
 }
 
-export function codexStatus() {
+export function executionCodexEnv() {
+  const home = path.join(os.homedir(), '.promptworksdk-codex');
+  fs.mkdirSync(home, {recursive:true, mode:0o700});
+  const st=fs.lstatSync(home);
+  if(!st.isDirectory() || (process.getuid && (st.uid!==process.getuid() || (st.mode & 0o077)))) throw Error('Unsafe execution Codex home');
+  const env={...process.env,CODEX_HOME:home};
+  for(const key of ['OPENAI_API_KEY','CODEX_API_KEY','OPENAI_BASE_URL','CODEX_ACCESS_TOKEN']) delete env[key];
+  return env;
+}
+export function codexStatus({execution=false}={}) {
   const binary = findCodex();
   if (!binary) return { installed: false, loggedIn: false, binary: null, detail: 'Codex CLI not installed' };
-  const result = spawnSync(binary, ['login', 'status'], { encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'pipe'] });
+  const result = spawnSync(binary, ['login', 'status'], { encoding: 'utf8', timeout: 5000, env:executionCodexEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
   const detail = `${result.stdout || ''}${result.stderr || ''}`.trim();
-  return { installed: true, loggedIn: result.status === 0 && /\blogged in\b/i.test(detail) && !/\b(?:not logged in|not signed in|logged out)\b/i.test(detail), binary, detail };
+  return { installed: true, loggedIn: /logged in using chatgpt/i.test(detail) && result.status === 0 && /\blogged in\b/i.test(detail) && !/\b(?:not logged in|not signed in|logged out)\b/i.test(detail), binary, detail };
 }
 
 export async function installCodex() {
@@ -39,20 +48,20 @@ export async function installCodex() {
   return binary;
 }
 
-export async function loginCodex({ device = false } = {}) {
+export async function loginCodex({ device = false, execution = false } = {}) {
   const binary = findCodex() || await installCodex();
   const args = ['login'];
   if (device) args.push('--device-auth');
-  const child = spawn(binary, args, { stdio: 'inherit' });
+  const child = spawn(binary, args, { stdio: 'inherit', env:executionCodexEnv() });
   const code = await new Promise((resolve, reject) => { child.on('error', reject); child.on('exit', resolve); });
   if (code !== 0) throw new Error(`Codex ChatGPT login exited with code ${code}`);
-  return codexStatus();
+  return codexStatus({execution});
 }
 
-export async function logoutCodex() {
+export async function logoutCodex({execution=false}={}) {
   const binary = findCodex();
   if (!binary) return;
-  const child = spawn(binary, ['logout'], { stdio: 'inherit' });
+  const child = spawn(binary, ['logout'], { stdio: 'inherit', env:executionCodexEnv() });
   const code = await new Promise((resolve, reject) => { child.on('error', reject); child.on('exit', resolve); });
   if (code !== 0) throw new Error(`Codex logout exited with code ${code}`);
 }

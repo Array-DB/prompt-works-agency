@@ -50,7 +50,8 @@ export class Agency {
     if (typeof prompt !== 'string' || !prompt.trim()) throw new TypeError('A non-empty prompt is required');
     if (typeof agent.instructions !== 'string') throw new TypeError('Agent instructions must be a string');
     signal?.throwIfAborted();
-    const manager = this.#manager ??= new ProviderManager(loadConfig());
+    const manager = this.#manager ??= new ProviderManager((()=>{const cfg=loadConfig(); return {...cfg,defaultProvider:'chatgpt',fallbackEnabled:false,providers:{...cfg.providers,chatgpt:{...cfg.providers.chatgpt,execution:true}}};})());
+    if (!provider && !agent.provider && manager.cfg?.providers?.chatgpt?.execution) provider='chatgpt';
     const target = manager.parseTarget(manager.selectStartup({ provider: provider ?? agent.provider, model: model ?? agent.model }));
     if(strictTarget && ((provider!==undefined&&target.provider!==provider)||(model!==undefined&&target.model!==model)))
       throw Error('Provider target mismatch before dispatch');

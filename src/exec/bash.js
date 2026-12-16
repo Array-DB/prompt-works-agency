@@ -11,10 +11,10 @@ import {detached,stopGroup} from './process-group.js';
 //                   manager — cd / export / venv persist across calls in
 //                   the same chat
 //   * network observation:  every command is parsed for ssh/curl/etc
-//                           targets and recorded in ~/.prompt-works/network.json
+//                           targets and recorded in ~/.promptworks-legacy/network.json
 //
 // The classify() function and DENY patterns are untouched — same safety
-// contract as v1.4.3. The audit log at ~/.prompt-works/exec.log keeps the
+// contract as v1.4.3. The audit log at ~/.promptworks-legacy/exec.log keeps the
 // same line format.
 
 import { spawn } from 'node:child_process';
@@ -25,7 +25,7 @@ import path from 'node:path';
 import { runInSession }       from './pwsh.js';
 import { observeCommand }     from '../engine/network.js';
 
-const LOG_FILE = path.join(os.homedir(), '.prompt-works', 'exec.log');
+const LOG_FILE = path.join(os.homedir(), '.promptworks-legacy', 'exec.log');
 
 // ── safety classification (unchanged) ────────────────────────────────────
 const DENY = [

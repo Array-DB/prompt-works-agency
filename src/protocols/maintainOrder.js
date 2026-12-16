@@ -21,7 +21,7 @@ export function getMaintainOrderPrompt() {
 }
 
 export function maintainOrderDirectory(home = homedir()) {
-  return join(home, '.prompt-works', 'maintain-order');
+  return join(home, '.promptworks-legacy', 'maintain-order');
 }
 
 // Keep the report on disk. The agent can inspect selected fields and paths
@@ -178,7 +178,7 @@ export function saveMaintainOrder(home = homedir()) {
   const report = inventoryMaintainOrder(home);
   const directory = maintainOrderDirectory(home);
   // Avoid writing reports through a pre-existing symlink.
-  for (const path of [join(home, '.prompt-works'), directory]) {
+  for (const path of [join(home, '.promptworks-legacy'), directory]) {
     try { mkdirSync(path, { mode: 0o700 }); }
     catch (error) { if (error.code !== 'EEXIST') throw error; }
     const stat = lstatSync(path);

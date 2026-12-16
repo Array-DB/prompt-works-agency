@@ -1,7 +1,7 @@
 // Shared terminal geometry. Leave a gutter to avoid terminal auto-wrap.
 const dimension = (value, fallback = 1) => Number.isFinite(value) ? Math.max(1, Math.floor(value)) : fallback;
 export function frameWidth(columns = process.stdout.columns || 80) {
-  return Math.max(1, Math.min(100, dimension(columns, 80) - 2));
+  return Math.max(1, Math.min(100, dimension(columns, 80) - 4));
 }
 export function bannerLayout(width, compactWidth) {
   width = dimension(width);

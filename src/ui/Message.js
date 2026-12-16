@@ -67,7 +67,7 @@ export function Message({ entry }) {
   if (kind === 'user') {
     return html`
       <${Box} paddingX=${1}>
-        <${Text} color="blueBright">❯ <//>
+        <${Text} color="blueBright">❯ You · <//>
         <${Text}>${text}<//>
       <//>
     `;
@@ -77,14 +77,14 @@ export function Message({ entry }) {
     if (meta.dim) {
       return html`
         <${Box} paddingX=${1}>
-          <${Text} color="cyan">⌣ <//>
+          <${Text} color="cyan">◆ LEGACY · <//>
           <${Text} dimColor>${text}<//>
         <//>
       `;
     }
     return html`
       <${Box} flexDirection="column" paddingX=${1}>
-        <${Box}><${Text} color="cyan">⌣<//><//>
+        <${Box}><${Text} color="cyan">◆ Agent G0 · The Asset<//><//>
         <${Box} flexDirection="column" paddingLeft=${2}>${renderProse(text)}<//>
       <//>
     `;

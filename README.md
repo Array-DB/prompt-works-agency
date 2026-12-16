@@ -1,355 +1,187 @@
-<p align="center">
-  <img src="assets/branding/hero-banner.webp" alt="Prompt Works Agency — multi-provider AI developer CLI" width="100%" />
-</p>
+<p align="center"><img src="assets/branding/hero-banner.webp" alt="PromptWorks Agency" width="100%" /></p>
+<h1 align="center">PromptWorks Framework</h1>
+<p align="center"><strong>Build agents. Assemble workforces. Turn ideas into working software.</strong></p>
+<p align="center">Prompt Works Agency · Powered by AGI-G0 · Created by Antonio</p>
+<p align="center"><img src="https://img.shields.io/badge/version-5.30.0--alpha.19-00CFE8" alt="Version" /> <img src="https://img.shields.io/badge/status-development%20alpha-yellow" alt="Alpha" /> <img src="https://img.shields.io/badge/Node.js-24-339933" alt="Node 24 recommended" /> <a href="LICENSE"><img src="https://img.shields.io/badge/license-PromptWorks%20Dual%20v1.0-blue" alt="License" /></a></p>
+<p align="center"><a href="#what-can-you-build">Build with PromptWorks</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="#release-status">Release status</a></p>
 
-<h1 align="center">Prompt Works Agency</h1>
-<p align="center"><strong>One CLI. Multiple AI providers. Governed agent workflows.</strong></p>
-<p align="center">
-  <img src="https://img.shields.io/badge/version-5.29.0--alpha.1-00CFE8?style=flat-square" alt="Version 5.29.0-alpha.1" />
-  <img src="https://img.shields.io/badge/status-development%20alpha-E5B83B?style=flat-square" alt="Development alpha" />
-  <img src="https://img.shields.io/badge/Node.js-24-339933?style=flat-square" alt="Recommended Node.js 24" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PromptWorks%20Dual%20v1.0-E5B83B?style=flat-square" alt="PromptWorks Dual License v1.0" /></a>
-</p>
-<p align="center">
-  <a href="#quick-start">Quick start</a> · <a href="#capabilities">Capabilities</a> · <a href="#providers">Providers</a> · <a href="#documentation">Documentation</a> · <a href="#release-status">Release status</a>
-</p>
+## Beyond the chatbot
 
-## Overview
+A prompt can produce an answer. A framework can turn that answer into a repeatable process.
 
-Prompt Works Agency is a source-available, multi-provider AI developer CLI and agentic framework. It combines terminal-based assistance, agent orchestration, persistent memory, governed tools and a local browser-based Studio. Powered by PromptWorks AGI-G0 and developed by Antonio.
+PromptWorks is a source-available, multi-provider agentic development framework for developers who want to build AI systems rather than just consume AI conversations. It brings a JavaScript SDK, developer CLI, specialized agents, persistent project context, governed execution and a local Studio into one development environment.
 
-> **Development prerelease:** This is not a stable or production-ready release. Review the current acceptance register and security boundaries before using it with sensitive data or important repositories.
+The vision is an AI agency that can help plan, research, develop, review and deliver work while keeping the developer in control of permissions, validation and execution. AGI-G0 is the project's orchestration identity and research direction, not a claim of achieved artificial general intelligence.
 
-## Capabilities
+## What can you build?
 
-| Area | What the project provides |
+| Application idea | Framework building blocks |
 | --- | --- |
-| Developer CLI | Interactive chat, persistent shell sessions, HTTP fetch and reviewed file edits |
-| Agent framework | Agent identities, teams, delegation, task graphs and workflow checkpoints |
-| Memory | SQLite-backed persistent memory, scoped retrieval and optional embeddings |
-| Research | Public search adapters and document retrieval |
-| Governance | Tool permissions, approval boundaries, cancellation and audit mechanisms |
-| Studio | Local browser interface for agent workflows, research, documents and schedules |
-| SDK | JavaScript integration entry points for building custom hosts |
+| AI software development agency | Developer and reviewer agents, task graphs, engineering missions, validation and ZIP delivery |
+| Custom AI assistant | Agent profiles, provider adapters, CLI or SDK integration, scoped memory |
+| Research and knowledge workspace | Search adapters, document retrieval, persistent memory and Obsidian journals |
+| Multi-agent workforce | Agent blueprints, teams, delegation, workforce proposals and assembly lines |
+| Local WebApp development studio | Mission Control, reviewed application launch, health monitoring and runtime registry |
+| Project continuity assistant | Project registry, scheduled missions, checkpoints and journal synchronization |
+| Domain-specific AI product | Custom host tools, explicit permissions, SDK and local HTTP integration |
 
-<p align="center"><img src="assets/branding/agency-team.webp" alt="Illustrated Prompt Works agent team" width="100%" /></p>
+These are application patterns to build on the framework, not promises of turnkey production products. Developers must supply domain logic, integrations, tests and appropriate security controls.
 
-<!-- AGENT-CATALOGUE:START -->
-## Available Agents
+<p align="center"><img src="assets/branding/agency-team.webp" alt="PromptWorks agent team" width="100%" /></p>
 
-PromptWorks AGI-G0 provides a central agent identity
-and a catalogue of specialist planning agents.
+## Why PromptWorks?
 
-| Agent | Division | Capability |
-| --- | --- | --- |
-| Agent G0 — The Asset | Central orchestration | Framework assistance |
-| Executive & Operations | executive | project-planning |
-| Software Engineering | software | software-design |
-| Web Development | web | web-design |
-| Native Linux Development | linux | desktop-design |
-| AI Engineering | ai | model-evaluation |
-| Agent Development | agents | workflow-design |
-| Game Development | game | game-design |
-| Film Production | film | storyboarding |
-| Music Production | music | composition |
-| Image Production | image | visual-design |
-| Research & Analytics | research | literature-review |
-| Independent Verification | verification | test-planning |
+- **Provider choice:** build against a common framework rather than hardwire every workflow to one model vendor.
+- **Reusable intelligence:** define specialized agent identities and blueprints, then compose them into teams.
+- **Continuity:** retain project context, checkpoints and journals beyond a single chat session.
+- **Governed execution:** use explicit tool permissions, approval boundaries, evaluation and audit mechanisms instead of treating model output as trusted code.
+- **Developer ownership:** inspect and extend the source, run local components and integrate your own tools.
+- **From idea to deliverable:** connect planning, engineering, review, packaging and local application preview in a single workflow.
 
-**Registered specialist profiles:** 12
+Local operation does not guarantee privacy when hosted providers are selected. Governance is not OS-level isolation.
 
-Specialist profiles are planning identities, not independently
-certified autonomous production services.
+## Architecture
 
-### List registered agents
-
-```bash
-node examples/list-agents.mjs
+```mermaid
+flowchart TD
+    A[Developer / custom application] --> B[CLI / Studio / JavaScript SDK]
+    B --> C[AGI-G0 orchestration and agent runtime]
+    C --> D[Agent profiles / teams / workflows]
+    C --> E[Provider adapters]
+    C --> F[Memory / journals / project registry]
+    D --> G[Governed tools and validation]
+    G --> H[Artifacts / ZIP delivery / reviewed local runtime]
 ```
 
-Agent definitions are maintained in
-[agent-profiles.json](ground-zerro/agent-profiles.json).
+Conceptual view; see [Architecture](ARCHITECTURE.md), [Foundation](FOUNDATION.md) and [SDK guide](docs/AGENCY.md) for implementation boundaries.
 
-<!-- AGENT-CATALOGUE:END -->
+## What's new in alpha.19 — Application Runtime Manager
+
+Batch 112 connects authorized, independently validated engineering missions to reviewed local application execution. Discover an entry point, explicitly confirm launch, monitor health, open the application, stop or restart its owned process, and retain runtime metadata with Obsidian synchronization. Existing ZIP delivery remains available independently.
+
+Adapters cover static HTML, Node, Python, Flask, FastAPI/ASGI and Vite. Live Flask and Vite integrations remain unverified. Applications must honor the documented loopback/port contract and have dependencies available. This is a local preview manager, not public hosting, container isolation or automatic deployment.
+
+Read the [alpha.19 runtime guide](ALPHA19-APPLICATION-RUNTIME.md) before launching generated code.
 
 ## Quick start
 
-Use Node.js 24, npm 11, Git and GNU sed as recommended by the current release guide. Run the following from the extracted or cloned repository root.
+Node.js 22.5+ is required; Node 24 and npm 11 are recommended. Linux is required for the alpha.19 application runtime manager.
 
 ```bash
+git clone https://github.com/Array-DB/prompt-works-agency.git
+cd prompt-works-agency
 npm ci
-npm test
-npm run acceptance
+npm run smoke-test
 ```
 
-### Launch Studio offline
+For this source archive, extract it and run the same npm commands from the directory containing `package.json`.
+
+### Explore without provider credentials
 
 ```bash
-npm run studio -- --offline --research --documents --schedules
+node examples/offline-team.mjs
+node examples/offline-framework.mjs
+STUDIO_PORT=0 npm run g0:studio
 ```
 
-Open <http://127.0.0.1:8765> and enter the session token printed in the terminal. No live provider credentials are needed in offline mode. Stop Studio with `Ctrl+C`.
+The examples use simulated providers. Open the Studio URL printed in the terminal and use its session token. Automatic port allocation avoids relying on port 8765. Stop with Ctrl+C.
 
-### Launch the CLI
+### Developer CLI
 
 ```bash
 npm start -- --help
-npm start -- chat
-```
-
-To make the `prompt-works` and `agency` commands available locally through npm:
-
-```bash
 npm link
-prompt-works --help
+promptworks-legacy --help
+promptworks-legacy connections
 ```
 
-Live chat requires a configured provider. See [.env.example](.env.example) and the [release guide](docs/RELEASE-5.29.0-alpha.1.md). Keep credentials out of Git.
+Configure a provider before live chat. See [.env.example](.env.example) and [historical CLI documentation](README.legacy.md). Never commit credentials or session tokens.
 
-## Providers
+### Build your first agent
+
+```js
+import { createAgency } from '@prompt-works/agency';
+const agency = createAgency();
+agency.agents.register({
+  id: 'architect',
+  instructions: 'Propose modular software designs and explain tradeoffs.'
+});
+console.log(await agency.run('architect', 'Design a local project dashboard.'));
+```
+
+This SDK example requires a configured provider. Run it within this repository or a project with the package installed from trusted source. See [SDK examples](examples/) for simulated teams, memory, evaluation and governed runtime execution.
+
+### Linux desktop installation
+
+For the managed LEGACY command, GNOME launcher and mission service, review [installation and upgrade instructions](ALPHA19-APPLICATION-RUNTIME.md), then run `bash install.sh` as your normal desktop user. The installer may restart existing PromptWorks services; pause active missions first and keep the previous installation for rollback.
+
+## Model providers
 
 | Provider | Integration |
 | --- | --- |
 | Anthropic / Claude | Anthropic adapter |
 | OpenAI | API-key / compatible endpoint adapter |
-| ChatGPT | Official Codex CLI bridge; separate from OpenAI API-key access |
+| ChatGPT | Official Codex CLI bridge, separate from API-key access |
 | Google Gemini | Gemini adapter |
 | Ollama | Local model adapter |
-| OpenRouter | OpenAI-compatible provider |
+| OpenRouter | OpenAI-compatible adapter |
 
-Provider availability, account requirements and feature support vary. Hosted account and billing behavior are not established by the current local inference checks.
+Provider availability, authentication, billing and supported capabilities vary. Live provider access is not established by offline tests.
 
-```bash
-prompt-works login --provider chatgpt
-prompt-works connections
-prompt-works --provider chatgpt chat
-```
+## Studio preview
 
-The Codex bridge may install the official Codex CLI if missing on Linux/macOS. Review the [original CLI guide](README.legacy.md) for historical configuration details and the current release guide for supported behavior.
+<p align="center"><img src="assets/legacy-interface-preview.webp" alt="PromptWorks LEGACY Agent G0 interface" width="385" /></p>
 
-## Interface preview
+## Repository map
 
-<p align="center"><img src="assets/prompt-works-preview.png" alt="Existing Prompt Works interface preview" width="90%" /></p>
-
-## Repository structure
-
-```text
-bin/          CLI entry point
-src/          Runtime, providers, agents and interface
-docs/         Release guides, acceptance records and evidence
-examples/     SDK and Studio examples
-extensions/   Extension examples and integrations
-scripts/      Build, validation and installation utilities
-test/         Regression tests
-assets/       Interface graphics and branding
-```
+| Directory | Purpose |
+| --- | --- |
+| `src/` | SDK, runtime, providers, agents and Studio |
+| `ground-zerro/` | G0 orchestration, journals, missions and application runtime |
+| `bin/` | CLI entry point |
+| `examples/` | Integration and offline demonstrations |
+| `extensions/` | Extension examples |
+| `scripts/` | Build, installation and validation |
+| `test/` | Regression tests |
+| `docs/` | Guides and historical evidence |
+| `assets/` | Branding and interface graphics |
 
 ## Release status
 
-The supplied [5.29.0-alpha.1 release report](docs/RELEASE-5.29.0-alpha.1.md) records:
+**5.30.0-alpha.19 · Batch 112 — development prerelease, not production certified.**
 
-| Metric | Reported result |
-| --- | ---: |
-| Accepted requirements | 90 / 131 |
-| Open requirements | 41 |
-| Regression tests passed | 409 |
+The supplied [release evidence](ALPHA19-APPLICATION-RUNTIME.md) reports the following results on Node 24.24.0/Linux. These are historical source-release results, not a fresh verification of this GitHub packaging.
 
-These are historical results from the supplied release evidence, not a new verification run. See the [acceptance register](docs/ACCEPTANCE-5.29.md) for scope and outstanding work.
-
-## Documentation
-
-| Guide | Purpose |
+| Check | Recorded result |
 | --- | --- |
-| [Current release](docs/RELEASE-5.29.0-alpha.1.md) | Installation, migration and limitations |
-| [Architecture](ARCHITECTURE.md) | System design |
-| [Agency SDK](docs/AGENCY.md) | Framework and integration |
-| [Security](SECURITY.md) | Security boundaries |
-| [Feature matrix](FEATURE-MATRIX.md) | Implementation status |
-| [Roadmap](ROADMAP.md) | Planned development |
-| [Changelog](CHANGES.md) | Release history |
-| [Contributing](CONTRIBUTING.md) | Contribution requirements |
-| [Original README](README.legacy.md) | Preserved historical documentation |
-| [Brand assets](assets/branding/README.md) | Logos, banners and illustrations |
-
-## Development
+| Targeted release regression | 91/91 passed |
+| Full regression | 678/695 passed; 17 failed (also reproduced on alpha.18) |
+| Build, lint, typecheck | Passed |
+| FastAPI live fixture | Passed |
+| Real Chromium verification | Blocked by missing browser binary |
+| Desktop installation, live providers, production certification | Not verified |
 
 ```bash
+npm run release:targeted
+npm run runtime:test
+npm run build
 npm run lint
 npm run typecheck
-npm run build
-npm run smoke-test
 npm test
+npm run acceptance
 ```
 
-## License
+Do not treat a passing targeted suite as full release acceptance. Review [security boundaries](SECURITY.md) before running untrusted code or processing sensitive data.
 
-Source-available under the [PromptWorks Dual License v1.0](LICENSE). Community use and redistribution are subject to its terms; commercial use requires a separate license. This is not an OSI open-source license.
+## Documentation and contribution
 
-<p align="center"><img src="assets/branding/mascot.webp" alt="Prompt Works Agency robot mascot" width="180" /></p>
-<p align="center"><strong>Prompt Works Agency</strong><br />Created by Antonio · Powered by AGI-G0</p>
+[Architecture](ARCHITECTURE.md) · [SDK](docs/AGENCY.md) · [Feature matrix](FEATURE-MATRIX.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Changelog](CHANGES.md) · [Contributing](CONTRIBUTING.md) · [Original alpha.19 README and batch history](README.alpha19-original.md)
 
-Batch 34.7: see [Neural Network inspector](BATCH34.7-NETWORK.md).
+Explore the source, run the offline examples, propose focused improvements and include reproducible evidence with contributions. Report issues with the version, environment, reproduction steps and sanitized logs.
 
-Batch 34.8: see [interactive matrix](BATCH34.8-MATRIX.md).
+## License and commercial opportunities
 
-Batch 34.9: see [integrated architecture inspection](BATCH34.9-ARCHITECTURE.md).
+PromptWorks is source-available under the [PromptWorks Dual License v1.0](LICENSE), not an OSI open-source license. Personal, research and educational use and non-commercial redistribution are permitted subject to the license terms. Commercial use requires a separate PromptWorks Commercial License. Review the license before building a commercial product or offering hosted services.
 
-## Batch 35
-See [reliability checkpoint](BATCH35-RELIABILITY.md).
-
-## Batch 36 — Acceptance checkpoint
-
-See [BATCH36-ACCEPTANCE.md](BATCH36-ACCEPTANCE.md). Stable release remains blocked; historical register unchanged.
-
-## Batch 37
-See [read-only journal intake](BATCH37-JOURNALS.md).
-
-## Batch 38
-See [persistent project registry](BATCH38-REGISTRY.md).
-
-## Batch 39
-See [Specialized Agent Registry](BATCH39-AGENTS.md).
-
-## Batch 39.1
-Compact borderless home chat, shared Lucide icon loader with local fallbacks, and transparent Ground Zerro emblem. Draft-only controls remain disabled. G0 tests: 104 passed; browser visual verification pending.
-
-## Batch 40
-
-See [workforce proposals](BATCH40-WORKFORCE.md).
-
-## Batch 41 — Development Assembly Lines
-
-See [BATCH41-ASSEMBLY.md](BATCH41-ASSEMBLY.md).
-
-## Batch 42
-See [Scheduled Project Continuity](BATCH42-CONTINUITY.md).
-
-Batch 43 initial capability assessment: see [BATCH43-CAPABILITY-ASSESSMENT.md](BATCH43-CAPABILITY-ASSESSMENT.md).
-
-## Batch 44
-See [Obsidian synchronization](BATCH44-OBSIDIAN.md).
-
-Batch 45: see [Journals inspection](BATCH45-JOURNALS.md).
-
-## Batch 46
-See [Journals lifecycle verification](BATCH46-VERIFICATION.md).
-
-## Batch 47 — Integrated release acceptance
-
-See [BATCH47-ACCEPTANCE.md](BATCH47-ACCEPTANCE.md) for fresh verification and remaining release blockers. Stable release remains blocked.
-
-## Batch 48 — Full-framework verification
-
-See [BATCH48-FRAMEWORK.md](BATCH48-FRAMEWORK.md) for fresh regression evidence and dependency blockers.
-
-## Batch 49
-See [browser verification checkpoint](BATCH49-BROWSER.md).
-
-See [Batch 50 Journals acceptance](BATCH50-JOURNALS-ACCEPTANCE.md) for navigation and provisional evidence inventory.
-
-## Batch 50.1
-
-See [Journals interface expansion](BATCH50.1-JOURNALS-UI.md).
-
-Batch 51: see [Persistence & Recovery Verification](BATCH51-RECOVERY.md).
-
-## Batch 52 — Security & Governance Review
-
-See [BATCH52-SECURITY.md](BATCH52-SECURITY.md) for four new defensive regression tests and their limitations.
-
-## Batch 53 — Acceptance gap reconciliation
-
-See [BATCH53-RECONCILIATION.md](BATCH53-RECONCILIATION.md). Launch with `STUDIO_PORT=0 npm run g0:studio` and use the printed URL.
-
-## Batch 54 — Beta assessment
-
-See [BATCH54-BETA-ASSESSMENT.md](BATCH54-BETA-ASSESSMENT.md). Beta decision: no-go; Alpha retained. Start Studio with `STUDIO_PORT=0 npm run g0:studio`.
-
-Batch 55: see [dependency reproducibility](BATCH55-DEPENDENCIES.md).
-
-## Batch 56 — Full-framework verification
-
-See [BATCH56-FRAMEWORK.md](BATCH56-FRAMEWORK.md) for fresh command results and limitations. Use `STUDIO_PORT=0 npm run g0:studio` for automatic port allocation.
-
-Batch 57: see [Studio verification](BATCH57-STUDIO.md). Use STUDIO_PORT=0 and the actual printed URL.
-
-### Batch 58
-See [Journals specification reconciliation](BATCH58-JOURNALS-RECONCILIATION.md). Section-level review; no acceptance promotion.
-
-### Batch 59 — Security and recovery
-See [BATCH59-SECURITY-RECOVERY.md](BATCH59-SECURITY-RECOVERY.md). Three new defensive tests; 147 G0 tests passed. No production changes. Start with `STUDIO_PORT=0 npm run g0:studio`.
-
-### Batch 60 — Beta release reassessment
-See [BATCH60-BETA-REASSESSMENT.md](BATCH60-BETA-REASSESSMENT.md). 147 G0 tests passed; Beta remains blocked. Use `STUDIO_PORT=0 npm run g0:studio`.
-
-### Batch 60.1 — Agent G0 mascot
-See [BATCH60.1-MASCOT.md](BATCH60.1-MASCOT.md). Start with `STUDIO_PORT=0 npm run g0:studio`.
-
-## Batch 60.2
-Open `#worldModelPanel` from the Studio drawer or home. Original spatial concept artwork; read-only. See `BATCH60.2-WORLD-MODEL.md`. Start with `STUDIO_PORT=0 npm run g0:studio`.
-
-## Batch 61 — Manjaro environment verification
-
-See [BATCH61-MANJARO.md](BATCH61-MANJARO.md) for evidence collection and limitations.
-
-## Batch 62
-
-Diagnostic counter correction and regression evidence: [BATCH62-FRAMEWORK-DEFECT.md](BATCH62-FRAMEWORK-DEFECT.md).
-
-## Batch 63
-See [authenticated Studio verification](BATCH63-STUDIO-VERIFICATION.md). Live checks remain pending due to missing dependencies.
-
-### Batch 64 — Journals Data Integrity
-
-Two additional lifecycle tests passed (150/150 G0 tests). See [Batch 64](BATCH64-JOURNALS-INTEGRITY.md). Production source unchanged; live verification remains pending.
-
-## Batch 65 — Controlled recovery
-See [BATCH65-CONTROLLED-RECOVERY.md](BATCH65-CONTROLLED-RECOVERY.md). Two isolated process termination tests; 152 G0 tests passed.
-
-### Batch 66 — Release Candidate Assessment
-
-See [BATCH66-RELEASE-CANDIDATE.md](BATCH66-RELEASE-CANDIDATE.md). Fresh G0: 152 passed, zero failed. Stable gate and dependency inspection remain blocked. Retain Alpha; no production changes.
-
-
-Batch 67: [Acceptance gap inventory](BATCH67-ACCEPTANCE-GAPS.md). All 41 historical open requirements retained; no promotions.
-
-## Batch 68
-
-See [environment blocker evidence](BATCH68-ENVIRONMENT.md). Alpha retained; offline installation blocked, 152 G0 tests passed.
-
-## Batch 68.1
-Original Home artwork below operational controls; static display only. See BATCH68.1-HOME-ART.md.
-
-### Batch 69 — Framework verification
-See [BATCH69-FRAMEWORK.md](BATCH69-FRAMEWORK.md). Full framework checks remain dependency-blocked; no release promotion.
-
-## Batch 70
-Expanded Home poster visual verification; 152 G0 tests passed. Live browser verification blocked by missing yaml. See BATCH70-VISUAL-ACCEPTANCE.md.
-
-## Batch 71 — Journals protection verification
-
-153 G0 tests passed; see BATCH71-JOURNALS-PROTECTION.md.
-
-### Batch 72 — Formal acceptance reassessment
-
-153 G0 tests passed; 90 historical acceptances and 41 open requirements. Alpha retained. See [Batch 72](BATCH72-FORMAL-ACCEPTANCE.md).
-
-### Batch 73
-Local evidence collector: `bash examples/collect-manjaro-evidence.sh`. See `BATCH73-MANJARO-EVIDENCE.md`. Actual Manjaro results pending.
-
-### Batch 74
-Bounded evidence collector checks; see BATCH74-DEFECT-REMEDIATION.md. G0 regression: 154 passed.
-
-### Batch 75 — Studio integration
-Expanded local browser verification across eight routes at two viewport widths. 154 regression tests passed; live startup blocked by missing yaml. See BATCH75-STUDIO-INTEGRATION.md.
-
-## Batch 76 — Journals integration
-
-See [Batch 76 evidence](BATCH76-JOURNALS-INTEGRATION.md). Isolated lifecycle tests: 5/5; G0 suite: 155/155. Live integration remains pending.
-
-### Batch 77 — Security and privacy acceptance
-Fixture-only checkpoint metadata and registry byte-preservation regression: 156 G0 tests passed. See BATCH77-SECURITY-PRIVACY.md.
-
-## Batch 78 — Final Alpha handover
-
-See [BATCH78-FINAL-HANDOVER.md](BATCH78-FINAL-HANDOVER.md) for fresh evidence, limitations and local installation. Stable release remains blocked.
+<p align="center"><img src="assets/branding/mascot.webp" alt="AGI-G0 mascot" width="180" /></p>
+<p align="center"><strong>PromptWorks — Build the intelligence behind your next idea.</strong><br/>Created by Antonio · Powered by AGI-G0</p>

@@ -9,7 +9,7 @@ function run({port='0',listenError=null}={}){
  let created=0,closed=0,portSeen;
  const signals=new Map();
  const studio={server:{listen:async value=>{portSeen=value;if(listenError)throw listenError;return {port:45891};}},close:async()=>{closed++;}};
- const ctx={randomBytes:()=>({toString:()=> 'a'.repeat(64)}),
+ const ctx={createDesktopHandoff:()=>({issue:()=> 'test-code'}),discoverJournal:async()=>null,homedir:()=>'/tmp/test-home',join:(...parts)=>parts.join('/'),mkdir:async()=>{},randomBytes:()=>({toString:()=> 'a'.repeat(64)}),
   createStudio:()=>{created++;return studio;},createResearchStudio:async()=>{created++;return studio;},
   process:{argv:['node','start-studio','--research','--offline'],env:{STUDIO_PORT:port},once:(name,fn)=>signals.set(name,fn)},
   console:{log(){},error(){}}};

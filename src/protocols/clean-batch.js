@@ -102,7 +102,7 @@ export class CleanBatch {
     if(this.#verify(home)!==true)fail('Local Manjaro home required. No cleanup performed.');
     const dev=fs.lstatSync(home).dev;
     const root=maintainOrderDirectory(home);
-    for(const dir of [home,join(home,'.prompt-works'),root])directory(dir,dev);
+    for(const dir of [home,join(home,'.promptworks-legacy'),root])directory(dir,dev);
     return root;
   }
   review(){

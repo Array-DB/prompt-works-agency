@@ -11,7 +11,7 @@ import path from 'node:path';
 
 import { journalSnapshot, scanAll } from '../engine/journalWatch.js';
 
-const JOURNAL_FILE = path.join(os.homedir(), '.prompt-works', 'journal.md');
+const JOURNAL_FILE = path.join(os.homedir(), '.promptworks-legacy', 'journal.md');
 
 export async function runJournal(subcmd, args = {}, opts = {}) {
   switch (subcmd) {

@@ -1,7 +1,7 @@
 {
   "name": "@prompt-works/agency",
-  "version": "5.29.0-alpha.1",
-  "description": "Prompt Works Agency — agentic framework and developer toolkit",
+  "version": "5.30.0-alpha.19",
+  "description": "Prompt Works Agency \u2014 agentic framework and developer toolkit",
   "keywords": [
     "claude",
     "anthropic",
@@ -20,8 +20,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "bin": {
-    "prompt-works": "./bin/prompt-works.js",
-    "agency": "./bin/prompt-works.js"
+    "promptworks-legacy": "./bin/prompt-works.js"
   },
   "engines": {
     "node": ">=22.5"
@@ -33,6 +32,8 @@
     "assets/",
     "LICENSE",
     "README.md",
+    "ALPHA19-APPLICATION-RUNTIME.md",
+    "release.json",
     "PromptWorks.md",
     "docs/",
     "FOUNDATION.md",
@@ -75,14 +76,21 @@
     "studio:deploy": "node scripts/deploy-studio.mjs install",
     "studio:rollback": "node scripts/deploy-studio.mjs rollback",
     "studio:deployment-status": "node scripts/deploy-studio.mjs status",
-    "release:targeted": "node --test test/g0-chat.test.js test/g0-voice-validation.test.js ground-zerro/journal-desktop.test.mjs ground-zerro/journal-intake.test.mjs ground-zerro/journals-lifecycle.test.mjs ground-zerro/journals-report.test.mjs ground-zerro/journals-ui.test.mjs ground-zerro/obsidian-sync.test.mjs ground-zerro/obsidian-vault.test.mjs ground-zerro/project-continuity.test.mjs ground-zerro/project-registry.test.mjs ground-zerro/acceptance.test.mjs ground-zerro/acceptance-gaps.test.mjs test/g0-benchmark.test.js test/local-http-policy.test.js test/execution-boundaries.test.js test/studio-smoke.test.js test/deployment-recovery.test.js test/release-audit.test.js test/production-acceptance.test.js test/test-recovery.test.js",
+    "release:targeted": "node --test ground-zerro/application-runtime.test.mjs test/application-runtime-http.test.js test/application-runtime-ui.test.js ground-zerro/delivery.test.mjs ground-zerro/desktop-http-route.test.mjs ground-zerro/workspace-execution.test.mjs test/g0-chat.test.js test/g0-voice-validation.test.js ground-zerro/journal-desktop.test.mjs ground-zerro/journal-intake.test.mjs ground-zerro/journals-lifecycle.test.mjs ground-zerro/journals-report.test.mjs ground-zerro/journals-ui.test.mjs ground-zerro/obsidian-sync.test.mjs ground-zerro/obsidian-vault.test.mjs ground-zerro/project-continuity.test.mjs ground-zerro/project-registry.test.mjs ground-zerro/acceptance.test.mjs ground-zerro/acceptance-gaps.test.mjs test/g0-benchmark.test.js test/local-http-policy.test.js test/execution-boundaries.test.js test/studio-smoke.test.js test/deployment-recovery.test.js test/release-audit.test.js test/production-acceptance.test.js test/test-recovery.test.js",
     "release:gaps": "node scripts/acceptance-gaps.mjs",
     "studio:doctor": "node scripts/integration-check.mjs",
     "studio:benchmark": "node scripts/benchmark-g0.mjs",
     "studio:smoke": "node scripts/run-studio-smoke.mjs",
     "release:audit": "node scripts/release-audit.mjs",
     "release:packet": "node scripts/production-acceptance.mjs",
-    "release:recovery": "node scripts/test-recovery.mjs"
+    "release:recovery": "node scripts/test-recovery.mjs",
+    "install:legacy": "node scripts/install-legacy-command.mjs",
+    "mission:daemon": "node examples/mission-daemon.mjs",
+    "mission:stop": "node examples/mission-daemon-stop.mjs",
+    "mission:install-service": "node scripts/install-mission-service.mjs",
+    "mission:merge": "node examples/mission-merge.mjs",
+    "runtime:test": "node --test ground-zerro/application-runtime.test.mjs test/application-runtime-http.test.js test/application-runtime-ui.test.js ground-zerro/delivery.test.mjs",
+    "runtime:browser": "node examples/verify-application-runtime-browser.mjs"
   },
   "dependencies": {
     "commander": "^12.1.0",

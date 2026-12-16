@@ -1,3 +1,8 @@
+process.env.PROMPT_WORKS_MISSION_DAEMON ??= '1';
+import {discoverJournal} from '../ground-zerro/mission-control.mjs';
+import {homedir} from 'node:os';
+import {join} from 'node:path';
+import {mkdir} from 'node:fs/promises';
 // Batch 81: validate the port before allocating resources and close the
 // application on failed startup or SIGTERM, as well as Ctrl+C.
 import {createDesktopHandoff} from '../ground-zerro/desktop-handoff.mjs';
@@ -14,7 +19,9 @@ async function shutdown(){
  return closing??=studio.close();
 }
 try{
- studio=process.argv.includes('--research')?await createResearchStudio({schemaVersion:1},{token,manager,desktopHandoff,scheduleAccess:process.argv.includes('--schedules'),knowledgeAccess:process.argv.includes('--documents'),journalsConfig:process.env.G0_PROJECT_REGISTRY?{registry:process.env.G0_PROJECT_REGISTRY,continuity:process.env.G0_CONTINUITY_REGISTRY}:undefined,directory:'./agency-data'}):createStudio({schemaVersion:1},{token,manager,desktopHandoff,...(process.argv.includes('--persistent')?{lifecycleFile:'./agency-data/agents.db',queueFile:'./agency-data/tasks.db',memoryDirectory:'./agency-data'}:{})});
+ const journalsConfig=await discoverJournal();
+ const data=join(homedir(),'PromptWorks-G0','Studio Data','agency-data');await mkdir(data,{recursive:true,mode:0o700});
+ studio=process.argv.includes('--research')?await createResearchStudio({schemaVersion:1},{token,manager,desktopHandoff,scheduleAccess:process.argv.includes('--schedules'),knowledgeAccess:process.argv.includes('--documents'),journalsConfig,directory:data}):createStudio({schemaVersion:1},{token,manager,desktopHandoff,journalsConfig,lifecycleFile:join(data,'agents.db'),queueFile:join(data,'tasks.db'),memoryDirectory:data});
  const {port}=await studio.server.listen(requestedPort);
  if(process.argv.includes('--schedules')&&studio.groundZerro){
   studio.groundZerro.foundation.services.journal.start({

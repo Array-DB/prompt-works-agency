@@ -1,3 +1,4 @@
+import {deliveryFiles,openDelivery} from '../../ground-zerro/delivery.mjs';
 import {localHttpAllowed} from './local-http-policy.js';
 import {voiceRequest} from './g0-voice.js';
 import {createG0Chat,listG0Models} from './g0-chat.js';
@@ -34,7 +35,11 @@ export class TaskQueue {
 export function createAgencyServer(queue,{token,studio,dataScope,readOnly=false}={}){
   if(typeof readOnly!=="boolean"||(dataScope&&studio))throw Error("Invalid server scope");
   if(typeof token!=='string'||token.length<32||token.length>256||!/^[A-Za-z0-9._~-]+$/.test(token))throw new TypeError('Invalid API token');
-  const g0Chat=createG0Chat();
+  const localChat=createG0Chat();
+  const g0Chat=async(body,options)=>{
+    if(studio?.chatMission){try{const result=await studio.chatMission(body?.message);if(result)return {status:200,body:result};}catch(e){return {status:409,body:{error:e.message}};}}
+    return localChat(body,options);
+  };
   const expected=Buffer.from('Bearer '+token);
   const server=createServer({requestTimeout:10000,headersTimeout:5000},async(req,res)=>{
     const send=(status,body)=>{res.writeHead(status,{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(JSON.stringify(body));};
@@ -45,7 +50,7 @@ export function createAgencyServer(queue,{token,studio,dataScope,readOnly=false}
       if(image){res.writeHead(200,{'content-type':'image/webp','x-content-type-options':'nosniff'});res.end(image);return;}
     }
     if(studio && req.method==='GET' && studio.menuArt && Object.hasOwn(studio.menuArt,req.url.slice(1))){
-      res.writeHead(200,{'content-type':req.url.endsWith('.png')?'image/png':'image/webp','x-content-type-options':'nosniff'});res.end(studio.menuArt[req.url.slice(1)]);return;
+      res.writeHead(200,{'content-type':req.url.endsWith('.png')?'image/png':'image/webp','x-content-type-options':'nosniff','cache-control':'no-store'});res.end(studio.menuArt[req.url.slice(1)]);return;
     }
     if(studio && req.method==='GET' && /^\/icons\/[a-z-]+\.svg$/.test(req.url)){
       const name=req.url.slice(7,-4);const svg=studio.icons && Object.hasOwn(studio.icons,name)?studio.icons[name]:null;
@@ -66,6 +71,23 @@ export function createAgencyServer(queue,{token,studio,dataScope,readOnly=false}
       if(studio && req.method==='POST' && ['/g0/transcribe','/g0/speak'].includes(req.url))return await voiceRequest(req,res,send);
       if(dataScope)return await dataRequest(req,send,dataScope);
       if(studio && req.method==='GET' && req.url==='/g0/models'){try{send(200,{models:await listG0Models()});}catch{send(503,{error:'Ollama unavailable'});}return;}
+      if(studio?.missionControl && req.method==='GET' && req.url.startsWith('/mission-delivery?')){
+        try{const q=new URL(req.url,'http://localhost').searchParams;const job=(await studio.missionControl.status()).jobs.find(j=>j.id===q.get('id')&&j.digest===q.get('digest'));
+        if(!q.has('file')){send(200,{files:(await deliveryFiles(job)).map(({name,size})=>({name,size}))});return;}
+        const f=await openDelivery(job,q.get('file'));res.writeHead(200,{'content-type':'application/zip','content-length':f.size,'content-disposition':'attachment; filename="'+f.name+'"','cache-control':'no-store','x-content-type-options':'nosniff'});const stream=f.handle.createReadStream();stream.on('error',()=>res.destroy());res.on('close',()=>stream.destroy());stream.pipe(res);
+        }catch(e){if(!res.headersSent)send(409,{error:e.message});else res.destroy();}return;
+      }
+      // Alpha.19: keep runtime actions behind existing local origin and bearer checks.
+      if(studio?.applicationRuntime && studio.missionControl && req.method==='GET' && (req.url==='/application-runtime'||req.url.startsWith('/application-runtime?'))){
+        try{
+          const q=new URL(req.url,'http://localhost').searchParams;
+          if(!q.size){send(200,await studio.applicationRuntime.status());return;}
+          if(q.size!==2||!q.has('id')||!q.has('digest'))throw Error('Invalid runtime discovery request');
+          const job=(await studio.missionControl.status()).jobs.find(j=>j.id===q.get('id')&&j.digest===q.get('digest'));
+          send(200,await studio.applicationRuntime.discover(job));
+        }catch(e){send(409,{error:e.message});}return;
+      }
+      if(studio?.missionControl && req.method==='GET' && req.url==='/missions'){try{send(200,await studio.missionControl.status());}catch(e){send(409,{error:e.message});}return;}
       if(studio?.journalImport && req.method==='POST' && req.url==='/journals/import'){try{send(200,await studio.journalImport());}catch{send(409,{error:'Journal setup or import failed; check local vault and registry locks.'});}return;}
       if(studio && req.method==='GET' && req.url==='/overview'){send(200,await studio.overview());return;}
       if(studio && req.method==='DELETE' && /^\/history\/[a-f0-9-]{36}$/.test(req.url??'')){send(queue.remove(req.url.slice(9))?200:409,{removed:!queue.get(req.url.slice(9))});return;}
@@ -83,10 +105,19 @@ export function createAgencyServer(queue,{token,studio,dataScope,readOnly=false}
         send(removed?200:404,{removed});
         return;
       }
-      if(req.method==='POST' && (req.url==='/tasks'||(studio && req.url==='/g0/chat')||(journal && req.url==='/schedules')||(documents && ['/documents','/documents/search'].includes(req.url)))){
+      if(req.method==='POST' && (req.url==='/tasks'||(studio?.missionControl && req.url==='/missions')||(studio?.applicationRuntime&&studio.missionControl&&req.url==='/application-runtime')||(studio?.journalCompose && req.url==='/journals/compose')||(studio && req.url==='/g0/chat')||(journal && req.url==='/schedules')||(documents && ['/documents','/documents/search'].includes(req.url)))){
         if(req.headers['content-type']!=='application/json'){send(415,{error:'JSON required'});return;}
         let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>65536){send(413,{error:'Body too large'});return;}chunks.push(chunk);}
         const body=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if(req.url==='/application-runtime'){
+          try{
+            if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['action','id','digest','candidate','confirm'].includes(k))||!['launch','stop','restart'].includes(body.action)||body.confirm!==true)throw Error('Explicit runtime confirmation required');
+            const job=body.action==='stop'?null:(await studio.missionControl.status()).jobs.find(j=>j.id===body.id&&j.digest===body.digest);
+            send(200,await studio.applicationRuntime.action(body,job));
+          }catch(e){send(409,{error:e.message});}return;
+        }
+        if(req.url==='/missions'){try{send(200,await studio.missionControl.action(body));}catch(e){send(409,{error:e.message});}return;}
+        if(req.url==='/journals/compose'){try{send(201,await studio.journalCompose(body));}catch{send(409,{error:'Journal write failed; check fields and vault.'});}return;}
         if(req.url==='/g0/chat'){
           const controller=new AbortController();
           const cancel=()=>controller.abort();res.once('close',cancel);

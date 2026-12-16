@@ -15,10 +15,12 @@ export async function runChat({ cfg, client, opts }) {
       client=${client}
       auth=${auth}
       exec=${opts.exec || process.env.PROMPT_WORKS_EXEC || 'ask'}
-      initialSystem=${opts.system || ''}
+      initialSystem=${opts.system || (process.env.PROMPT_WORKS_LEGACY_WINDOW === '1' ? 'You are Agent G0, PromptWorks mission commander. Be confident, concise, witty and practical. Never claim a task ran without evidence.' : '')}
       resumeSession=${opts.resume || null}
     />
   `;
-  const instance = render(element, { exitOnCtrlC: true });
-  await instance.waitUntilExit();
+  const desktopScreen = process.env.PROMPT_WORKS_LEGACY_WINDOW === '1' && process.stdin.isTTY && process.stdout.isTTY && process.env.TERM !== 'dumb';
+  if (desktopScreen) process.stdout.write('\x1b[?1049h\x1b]0;PromptWorks LEGACY\x07');
+  try { const instance = render(element, { exitOnCtrlC: true }); await instance.waitUntilExit(); }
+  finally { if (desktopScreen) process.stdout.write('\x1b[?1049l'); }
 }

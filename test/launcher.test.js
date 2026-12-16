@@ -19,10 +19,10 @@ test('launcher installs to XDG folders and resolves the installed CLI without PA
   install();
   install();
 
-  const launcher = join(data, 'prompt-works', 'launcher', 'open-chat');
-  const icon = join(data, 'prompt-works', 'launcher', 'prompt-works.png');
-  const entry = readFileSync(join(data, 'applications', 'prompt-works.desktop'), 'utf8');
-  assert.match(entry, /\nName=PromptWorks\n/);
+  const launcher = join(data, 'promptworks-legacy', 'launcher', 'open-chat');
+  const icon = join(data, 'promptworks-legacy', 'launcher', 'prompt-works.png');
+  const entry = readFileSync(join(data, 'applications', 'promptworks-legacy.desktop'), 'utf8');
+  assert.match(entry, /\nName=PromptWorks LEGACY\n/);
   assert.match(entry, /\nTerminal=true\n/);
   assert.ok(entry.includes(`Exec="${launcher.replaceAll('%', '%%')}"`));
   assert.ok(entry.includes(`Icon=${icon}\n`));

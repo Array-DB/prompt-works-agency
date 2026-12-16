@@ -18,7 +18,7 @@
 // accept OAuth.
 //
 // Access tokens are silently refreshed when within 60 s of expiry; the rotated
-// pair is written back to ~/.prompt-works/credentials.json.
+// pair is written back to ~/.promptworks-legacy/credentials.json.
 
 import { refreshTokens, OAUTH } from './auth/oauth.js';
 import { loadOAuth, saveOAuth } from './auth/store.js';

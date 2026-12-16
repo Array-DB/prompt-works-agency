@@ -5,7 +5,7 @@
 //   add  <host> [--port N] [--user U] [--key K] [--tag T] [--note ...]
 //   tag  <host|id> <tag1> [tag2 ...]
 //   forget <host|id|all> [-y]
-//   ingest [--limit N]               scan ~/.prompt-works/history + sessions
+//   ingest [--limit N]               scan ~/.promptworks-legacy/history + sessions
 //   path                             print the store file path
 
 import readline from 'node:readline';
@@ -90,7 +90,7 @@ export async function runNetwork(subcmd, args = {}, opts = {}) {
     case 'ingest': {
       const limit = opts.limit ? parseInt(opts.limit, 10) : Infinity;
       const r = ingest({ limit });
-      console.log(`✓ ingested ${r.ingested} records from ~/.prompt-works/history + sessions/.`);
+      console.log(`✓ ingested ${r.ingested} records from ~/.promptworks-legacy/history + sessions/.`);
       console.log(`store: ${NETWORK_FILE}`);
       return;
     }

@@ -5,7 +5,7 @@ import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
 
-const dir=join(homedir(),'.prompt-works');
+const dir=join(homedir(),'.promptworks-legacy');
 const journal=join(dir,'journal.md');
 export function regular(file){
   const st=fs.lstatSync(file,{throwIfNoEntry:false});

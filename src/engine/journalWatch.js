@@ -1,7 +1,7 @@
 // Journal auto-stamper — in-process version.
 //
 // The sidecar I shipped earlier ran as a separate node process polling
-// ~/.prompt-works/sessions/ every 30 seconds. Inside the CLI itself we
+// ~/.promptworks-legacy/sessions/ every 30 seconds. Inside the CLI itself we
 // can do better: hook directly into the save lifecycle. When a session
 // reaches a "stamp-worthy" moment (compact, exit, or a long idle),
 // stamp it.
@@ -9,7 +9,7 @@
 // Stamp policy (matches the sidecar):
 //   - tag '(auto)' so operator can distinguish from manual ops-log entries
 //   - never edit existing entries; we only append
-//   - track stamped session IDs in ~/.prompt-works/journal-watch.state.json
+//   - track stamped session IDs in ~/.promptworks-legacy/journal-watch.state.json
 //     so we don't double-stamp a session that gets saved multiple times
 //   - empty sessions (zero history) get marked stamped without writing
 //     anything, to keep the state file from growing unbounded
@@ -31,7 +31,7 @@ import os   from 'node:os';
 import path from 'node:path';
 
 const HOME         = os.homedir();
-const PW_DIR       = path.join(HOME, '.prompt-works');
+const PW_DIR       = path.join(HOME, '.promptworks-legacy');
 const JOURNAL_FILE = path.join(PW_DIR, 'journal.md');
 const STATE_FILE   = path.join(PW_DIR, 'journal-watch.state.json');
 

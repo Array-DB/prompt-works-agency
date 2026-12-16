@@ -1,3 +1,12 @@
+## 5.30.0-alpha.19 — Application Runtime Manager (Batch 112)
+
+- Discover supported application entry points in validated mission workspaces and explicitly launch from Mission Control.
+- Allocate an available loopback port, verify socket ownership and HTTP health, and control only an owned Linux session.
+- Preserve validated source and release ZIPs by running an independent application copy.
+- Persist application metadata in a per-Vault registry and synchronize separate managed runtime notes.
+- Repair the existing desktop HTTP fixture’s missing local-origin-policy binding; no production desktop behavior changed.
+- See [release and acceptance evidence](ALPHA19-APPLICATION-RUNTIME.md); desktop/browser and formal production acceptance remain open.
+
 ## 3.4.0-beta.2 — Capability Composition Engine
 
 `CapabilityRegistry(agency)` registers immutable versioned tool bundles with exact dependency references (`id@version`) and conflicts by capability ID. `compose(parentId, refs, {allowedTools})` resolves dependencies and rejects missing references, cycles, conflicting versions, declared conflicts and tools outside parent and host ceilings. `BlueprintGenerator.propose` accepts host-selected `{capabilityRegistry, capabilities}` to further restrict proposed tools and record composition references. No new authority is granted; the existing runtime and factory checks remain separate. Registry is in-memory; no automatic capability selection or persistent registry. Four new tests; 167/167 passed using recovered dependencies on Node 22.16.0. Clean install and live providers unverified. Run `node examples/offline-capabilities.mjs`.

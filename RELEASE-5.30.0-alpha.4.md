@@ -1,0 +1,5 @@
+# v5.30.0-alpha.4 — Persistent Autonomous Operations preview
+
+Standalone Studio delegates mission control to a detached per-user process via a private Unix socket. Start and pause remain explicit; closing Studio does not stop the queue. Specialist start/completion/failure events persist in mission records. No automatic replay of interrupted writable work. Embedded Studio retains its existing in-process behavior.
+
+Before upgrading, pause the queue and wait for the current mission to finish, then run `npm run mission:stop` from the old release if available. Stop Studio and run the new root installer. The daemon inherits workspace and project settings at launch; stop it before changing these. `npm run mission:daemon` runs it in the foreground for diagnostics. `npm run mission:stop` requests graceful shutdown. A crash may leave owner and mission lock files; do not remove them until you have verified that the daemon and all its child processes have stopped. No automatic boot startup or crash recovery is provided in this preview.

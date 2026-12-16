@@ -1,4 +1,4 @@
-import {journalDesktopConfig} from '../ground-zerro/journal-desktop.mjs';
+import {discoverJournal} from '../ground-zerro/mission-control.mjs';
 // Copyright (c) PromptWorks — PromptWorks Dual License v1.0
 // Batch 81: systemd user service. Offline, loopback-only, no scheduled work.
 import {randomBytes} from 'node:crypto';
@@ -15,7 +15,7 @@ async function loadConfig(path){
 }
 async function journalConfig(config){
  if(config.registry)return {registry:config.registry,continuity:config.continuity??undefined};
- return journalDesktopConfig();
+ return discoverJournal();
 }
 
 async function main(){
@@ -27,6 +27,7 @@ async function main(){
  if(!state.isDirectory()||state.isSymbolicLink()||state.uid!==process.getuid()||(state.mode&0o077)!==0)throw Error('Unsafe Studio state directory');
  process.umask(0o077);
  process.chdir(config.stateDirectory);
+ process.env.PROMPT_WORKS_MISSION_DAEMON='1';
  const journalsConfig=await journalConfig(config);
  const token=randomBytes(32).toString('hex');
  const handoff=createDesktopHandoff();
