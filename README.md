@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/branding/hero-banner.webp" alt="PromptWorks Agency" width="100%" /></p>
+<p align="center"><img src="assets/github-showcase/agency-team-new.webp" alt="PromptWorks Agency" width="100%" /></p>
 <h1 align="center">PromptWorks Framework</h1>
 <p align="center"><strong>Build agents. Assemble workforces. Turn ideas into working software.</strong></p>
 <p align="center">Prompt Works Agency · Powered by AGI-G0 · Created by Antonio</p>
@@ -88,6 +88,10 @@ The examples use simulated providers. Open the Studio URL printed in the termina
 
 ### Developer CLI
 
+After desktop installation, run `promptworks-legacy` in a terminal to open LEGACY. From the source directory, `npm start` is the alternative.
+
+The desktop launcher in this package accepts the alpha.19 batch label while retaining the exact release check. The local desktop fix is not yet independently end-to-end tested.
+
 ```bash
 npm start -- --help
 npm link
@@ -127,6 +131,19 @@ For the managed LEGACY command, GNOME launcher and mission service, review [inst
 | OpenRouter | OpenAI-compatible adapter |
 
 Provider availability, authentication, billing and supported capabilities vary. Live provider access is not established by offline tests.
+
+## Meet Agent G0 — The Asset
+
+<p align="center"><img src="assets/github-showcase/agent-g0-orchestrator.webp" alt="Agent G0 orchestration concept artwork" width="100%" /></p>
+
+Build a specialist agency around a central orchestration identity, with human-reviewed workflows and persistent project context. The artwork represents the project vision, not evidence of autonomous AGI.
+
+## Studio showcase
+
+<p align="center"><img src="assets/github-showcase/journals-desktop.webp" alt="Desktop Journals workspace" width="100%" /></p>
+<table><tr><td><img src="assets/github-showcase/studio-mobile.webp" alt="Compact Agency Studio" width="280" /></td><td><img src="assets/github-showcase/world-model-agent-g0.webp" alt="World Model concept and Agent G0" width="280" /></td></tr><tr><td>Agency Studio</td><td>World Model concept</td></tr><tr><td><img src="assets/github-showcase/neural-matrix.webp" alt="Neural capability architecture preview" width="280" /></td><td><img src="assets/github-showcase/mission-control-setup.webp" alt="Mission Control before vault setup" width="280" /></td></tr><tr><td>Neural Capability Matrix — schematic preview</td><td>Mission Control — setup required</td></tr></table>
+
+The screenshots document the development alpha, including an unconfigured journal vault and unavailable runtime registry. Register an existing vault or set up a new journal before starting missions. The World Model and neural schematic are not proof of a functioning learned world model.
 
 ## Studio preview
 

@@ -37,7 +37,7 @@ async function main(){
  const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
  const response=await fetch(new URL('/',url),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
  const html=await response.text();
- if(!response.ok||!html.includes('AGENCY STUDIO · v'+version+'</small>'))throw Error('Studio release mismatch');
+ if(!response.ok||!(html.includes('AGENCY STUDIO · v'+version+'</small>') || /^(?:[0-9]+)<\/small>/.test(html.split('AGENCY STUDIO · v'+version+' · Batch ')[1]??'')))throw Error('Studio release mismatch');
  await openBrowser(url);
 }
 try{await main();}
