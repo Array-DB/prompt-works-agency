@@ -1,71 +1,37 @@
-<p align="center"><img src="assets/github-showcase/agency-team-new.webp" alt="PromptWorks Agency" width="100%" /></p>
-<h1 align="center">PromptWorks Framework</h1>
-<p align="center"><strong>Build agents. Assemble workforces. Turn ideas into working software.</strong></p>
-<p align="center">Prompt Works Agency · Powered by AGI-G0 · Created by Array</p>
-<p align="center"><img src="https://img.shields.io/badge/version-5.30.0--alpha.19-00CFE8" alt="Version" /> <img src="https://img.shields.io/badge/status-development%20alpha-yellow" alt="Alpha" /> <img src="https://img.shields.io/badge/Node.js-24-339933" alt="Node 24 recommended" /> <a href="LICENSE"><img src="https://img.shields.io/badge/license-PromptWorks%20Dual%20v1.0-blue" alt="License" /></a></p>
-<p align="center"><a href="#what-can-you-build">Build with PromptWorks</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="#release-status">Release status</a></p>
+<div align="center">
 
-## Beyond the chatbot
+<img src="assets/github-showcase/agency-team-new.webp" width="100%" alt="Illustration of the PromptWorks Agency team in a black, cyan and gold command center">
 
-A prompt can produce an answer. A framework can turn that answer into a repeatable process.
+# PromptWorks Agency
 
-PromptWorks is a source-available, multi-provider agentic development framework for developers who want to build AI systems rather than just consume AI conversations. It brings a JavaScript SDK, developer CLI, specialized agents, persistent project context, governed execution and a local Studio into one development environment.
+**Build agents. Assemble workforces. Turn ideas into working software.**
 
-The vision is an AI agency that can help plan, research, develop, review and deliver work while keeping the developer in control of permissions, validation and execution. AGI-G0 is the project's orchestration identity and research direction, not a claim of achieved artificial general intelligence.
+JavaScript SDK · LEGACY developer CLI · Agency Studio · Ground Zerro research
 
-## What can you build?
+<img src="https://img.shields.io/badge/version-5.30.0--alpha.19-152638?style=flat-square&labelColor=080E18&color=74EAF2" alt="Version 5.30.0-alpha.19">
+<img src="https://img.shields.io/badge/release-development%20alpha-D4AD67?style=flat-square&labelColor=080E18" alt="Development alpha">
+<img src="https://img.shields.io/badge/Node-24%20recommended-152638?style=flat-square&logo=nodedotjs&logoColor=74EAF2" alt="Node 24 recommended">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-source--available-152638?style=flat-square&labelColor=080E18" alt="PromptWorks Dual License v1.0, source-available"></a>
 
-| Application idea | Framework building blocks |
-| --- | --- |
-| AI software development agency | Developer and reviewer agents, task graphs, engineering missions, validation and ZIP delivery |
-| Custom AI assistant | Agent profiles, provider adapters, CLI or SDK integration, scoped memory |
-| Research and knowledge workspace | Search adapters, document retrieval, persistent memory and Obsidian journals |
-| Multi-agent workforce | Agent blueprints, teams, delegation, workforce proposals and assembly lines |
-| Local WebApp development studio | Mission Control, reviewed application launch, health monitoring and runtime registry |
-| Project continuity assistant | Project registry, scheduled missions, checkpoints and journal synchronization |
-| Domain-specific AI product | Custom host tools, explicit permissions, SDK and local HTTP integration |
+[Quick start](#quick-start) · [Architecture](#architecture) · [Studio](#studio--legacy) · [Release evidence](#release-evidence) · [Documentation](#documentation)
 
-These are application patterns to build on the framework, not promises of turnkey production products. Developers must supply domain logic, integrations, tests and appropriate security controls.
+</div>
 
-<p align="center"><img src="assets/branding/agency-team.webp" alt="PromptWorks agent team" width="100%" /></p>
+---
 
-## Why PromptWorks?
+## The intelligence behind your next idea
 
-- **Provider choice:** build against a common framework rather than hardwire every workflow to one model vendor.
-- **Reusable intelligence:** define specialized agent identities and blueprints, then compose them into teams.
-- **Continuity:** retain project context, checkpoints and journals beyond a single chat session.
-- **Governed execution:** use explicit tool permissions, approval boundaries, evaluation and audit mechanisms instead of treating model output as trusted code.
-- **Developer ownership:** inspect and extend the source, run local components and integrate your own tools.
-- **From idea to deliverable:** connect planning, engineering, review, packaging and local application preview in a single workflow.
+PromptWorks is a **source-available agentic development framework** for developers who want to create AI systems, not just chat with them. Use a provider-neutral SDK, specialized agents, governed tools, persistent project context and a local development workspace to connect software planning, execution and validation.
 
-Local operation does not guarantee privacy when hosted providers are selected. Governance is not OS-level isolation.
+| Build | Orchestrate | Deliver |
+| :--- | :--- | :--- |
+| Compose specialized agents with the JavaScript SDK and provider adapters. | Assemble agent teams and reviewed workflows with Ground Zerro and project journals. | Validate engineering missions, package artifacts and preview reviewed local applications. |
 
-## Architecture
-
-```mermaid
-flowchart TD
-    A[Developer / custom application] --> B[CLI / Studio / JavaScript SDK]
-    B --> C[AGI-G0 orchestration and agent runtime]
-    C --> D[Agent profiles / teams / workflows]
-    C --> E[Provider adapters]
-    C --> F[Memory / journals / project registry]
-    D --> G[Governed tools and validation]
-    G --> H[Artifacts / ZIP delivery / reviewed local runtime]
-```
-
-Conceptual view; see [Architecture](ARCHITECTURE.md), [Foundation](FOUNDATION.md) and [SDK guide](docs/AGENCY.md) for implementation boundaries.
-
-## What's new in alpha.19 — Application Runtime Manager
-
-Batch 112 connects authorized, independently validated engineering missions to reviewed local application execution. Discover an entry point, explicitly confirm launch, monitor health, open the application, stop or restart its owned process, and retain runtime metadata with Obsidian synchronization. Existing ZIP delivery remains available independently.
-
-Adapters cover static HTML, Node, Python, Flask, FastAPI/ASGI and Vite. Live Flask and Vite integrations remain unverified. Applications must honor the documented loopback/port contract and have dependencies available. This is a local preview manager, not public hosting, container isolation or automatic deployment.
-
-Read the [alpha.19 runtime guide](ALPHA19-APPLICATION-RUNTIME.md) before launching generated code.
+**Agent G0 — The Asset** is the project's mascot and orchestration identity. AGI-G0 is a research direction, not a claim of achieved AGI.
 
 ## Quick start
 
-Node.js 22.5+ is required; Node 24 and npm 11 are recommended. Linux is required for the alpha.19 application runtime manager.
+Requirements: **Node.js 22.5+** (Node 24 recommended), npm and Git. The alpha.19 application runtime manager requires Linux.
 
 ```bash
 git clone https://github.com/Array-DB/prompt-works-agency.git
@@ -74,9 +40,7 @@ npm ci
 npm run smoke-test
 ```
 
-For this source archive, extract it and run the same npm commands from the directory containing `package.json`.
-
-### Explore without provider credentials
+Try an offline team, then open your local Studio—no provider credentials required:
 
 ```bash
 node examples/offline-team.mjs
@@ -84,98 +48,94 @@ node examples/offline-framework.mjs
 STUDIO_PORT=0 npm run g0:studio
 ```
 
-The examples use simulated providers. Open the Studio URL printed in the terminal and use its session token. Automatic port allocation avoids relying on port 8765. Stop with Ctrl+C.
-
-### Developer CLI
-
-After desktop installation, run `promptworks-legacy` in a terminal to open LEGACY. From the source directory, `npm start` is the alternative.
-
-The desktop launcher in this package accepts the alpha.19 batch label while retaining the exact release check. The local desktop fix is not yet independently end-to-end tested.
-
-```bash
-npm start -- --help
-npm link
-promptworks-legacy --help
-promptworks-legacy connections
-```
-
-Configure a provider before live chat. See [.env.example](.env.example) and [historical CLI documentation](README.legacy.md). Never commit credentials or session tokens.
+Open the loopback URL printed in your terminal, enter its session token, and stop with Ctrl+C. Offline examples use simulated providers. Never commit credentials or tokens.
 
 ### Build your first agent
 
 ```js
 import { createAgency } from '@prompt-works/agency';
+
 const agency = createAgency();
+
 agency.agents.register({
   id: 'architect',
   instructions: 'Propose modular software designs and explain tradeoffs.'
 });
-console.log(await agency.run('architect', 'Design a local project dashboard.'));
+
+console.log(
+  await agency.run('architect', 'Design a local project dashboard.')
+);
 ```
 
-This SDK example requires a configured provider. Run it within this repository or a project with the package installed from trusted source. See [SDK examples](examples/) for simulated teams, memory, evaluation and governed runtime execution.
+This SDK example requires a configured provider. Run within the source repository or a project with the package installed from trusted source. See [SDK examples](examples/), [provider setup](.env.example) and the [SDK developer guide](docs/AGENCY.md).
 
-### Linux desktop installation
+### Developer CLI
 
-For the managed LEGACY command, GNOME launcher and mission service, review [installation and upgrade instructions](ALPHA19-APPLICATION-RUNTIME.md), then run `bash install.sh` as your normal desktop user. The installer may restart existing PromptWorks services; pause active missions first and keep the previous installation for rollback.
+```bash
+npm start -- --help
+npm start -- connections
+npm start
+```
 
-## Model providers
+For the managed Linux desktop command and launcher, read the [alpha.19 installation and runtime guide](ALPHA19-APPLICATION-RUNTIME.md) before running `bash install.sh`. Pause active missions first; the installer may restart managed services. Keep your previous installation for rollback. The current desktop installation path has not been independently end-to-end verified.
 
-| Provider | Integration |
-| --- | --- |
-| Anthropic / Claude | Anthropic adapter |
-| OpenAI | API-key / compatible endpoint adapter |
-| ChatGPT | Official Codex CLI bridge, separate from API-key access |
-| Google Gemini | Gemini adapter |
-| Ollama | Local model adapter |
-| OpenRouter | OpenAI-compatible adapter |
+## Architecture
 
-Provider availability, authentication, billing and supported capabilities vary. Live provider access is not established by offline tests.
+<img src="assets/branding/repository-architecture.svg" width="100%" alt="Conceptual architecture: CLI, Studio and SDK connect to Agency Foundation and Ground Zerro with agent workflows, model providers and project context. Reviewed missions may execute, validate and deliver ZIP or preview a local app.">
 
-## Meet Agent G0 — The Asset
+The diagram shows conceptual relationships rather than guaranteed integration parity. See [architecture](ARCHITECTURE.md), [Agency Foundation](FOUNDATION.md) and [security boundaries](SECURITY.md). Legacy CLI authority differs from SDK governance, and neither is an operating-system sandbox.
 
-<p align="center"><img src="assets/github-showcase/agent-g0-orchestrator.webp" alt="Agent G0 orchestration concept artwork" width="100%" /></p>
+### Model providers
 
-Build a specialist agency around a central orchestration identity, with human-reviewed workflows and persistent project context. The artwork represents the project vision, not evidence of autonomous AGI.
+| Integration | Provider |
+| :--- | :--- |
+| Native adapters | Anthropic Claude · Google Gemini |
+| API / compatible endpoints | OpenAI · OpenRouter |
+| Local models | Ollama |
+| Official terminal bridge | ChatGPT via Codex CLI (separate from API-key access) |
 
-## Studio showcase
+Provider availability, authentication, billing and supported capabilities vary. Hosted providers may receive content even when the application runs locally. Offline tests do not establish live provider access.
 
-<p align="center"><img src="assets/github-showcase/journals-desktop.webp" alt="Desktop Journals workspace" width="100%" /></p>
-<table><tr><td><img src="assets/github-showcase/studio-mobile.webp" alt="Compact Agency Studio" width="280" /></td><td><img src="assets/github-showcase/world-model-agent-g0.webp" alt="World Model concept and Agent G0" width="280" /></td></tr><tr><td>Agency Studio</td><td>World Model concept</td></tr><tr><td><img src="assets/github-showcase/neural-matrix.webp" alt="Neural capability architecture preview" width="280" /></td><td><img src="assets/github-showcase/mission-control-setup.webp" alt="Mission Control before vault setup" width="280" /></td></tr><tr><td>Neural Capability Matrix — schematic preview</td><td>Mission Control — setup required</td></tr></table>
+## Studio & LEGACY
 
-The screenshots document the development alpha, including an unconfigured journal vault and unavailable runtime registry. Register an existing vault or set up a new journal before starting missions. The World Model and neural schematic are not proof of a functioning learned world model.
+<img src="assets/github-showcase/journals-desktop.webp" width="100%" alt="Actual alpha.19 Studio desktop Journals screen with no projects registered">
 
-## Studio preview
+**Agency Studio** — the local workspace for project journals, task inspection, mission control and research. The screenshot is from the development alpha with no journal projects registered.
 
-<p align="center"><img src="assets/legacy-interface-preview.webp" alt="PromptWorks LEGACY Agent G0 interface" width="385" /></p>
+<table>
+<tr>
+<td align="center" width="50%"><img src="assets/github-showcase/studio-mobile.webp" alt="Compact alpha.19 Studio interface" width="260"></td>
+<td align="center" width="50%"><img src="assets/legacy-interface-preview.webp" alt="Historical alpha 5.29 LEGACY CLI interface" width="230"></td>
+</tr>
+<tr>
+<td align="center"><strong>Agency Studio</strong><br>Compact alpha.19 interface</td>
+<td align="center"><strong>LEGACY</strong><br>Historical 5.29 CLI preview</td>
+</tr>
+</table>
 
-## Repository map
+### New in alpha.19 · Application Runtime Manager
 
-| Directory | Purpose |
-| --- | --- |
-| `src/` | SDK, runtime, providers, agents and Studio |
-| `ground-zerro/` | G0 orchestration, journals, missions and application runtime |
-| `bin/` | CLI entry point |
-| `examples/` | Integration and offline demonstrations |
-| `extensions/` | Extension examples |
-| `scripts/` | Build, installation and validation |
-| `test/` | Regression tests |
-| `docs/` | Guides and historical evidence |
-| `assets/` | Branding and interface graphics |
+Authorized, independently validated engineering missions can discover a supported entry point, request explicit execution approval, launch a reviewed local application, check its health and stop or restart its owned process. Runtime metadata is persisted separately and can sync to Obsidian. ZIP delivery is still available.
 
-## Release status
+Supported adapters include static HTML, Node, Python, Flask, FastAPI/ASGI and Vite. Live Flask and Vite integration is not yet verified. Apps must honor the documented loopback/port contract and have dependencies available. This is a local preview manager—not container isolation, public hosting or automatic deployment.
+
+[Read the runtime guide and limitations](ALPHA19-APPLICATION-RUNTIME.md)
+
+## Release evidence
 
 **5.30.0-alpha.19 · Batch 112 — development prerelease, not production certified.**
 
-The supplied [release evidence](ALPHA19-APPLICATION-RUNTIME.md) reports the following results on Node 24.24.0/Linux. These are historical source-release results, not a fresh verification of this GitHub packaging.
+<img src="assets/branding/repository-release-evidence.svg" width="100%" alt="Historical 5.29 acceptance register: 90 accepted, 41 open of 131. Alpha.19 targeted tests: 91 of 91 passed; full suite: 678 of 695 passed, 17 failed, reproduced on alpha.18.">
 
-| Check | Recorded result |
-| --- | --- |
-| Targeted release regression | 91/91 passed |
-| Full regression | 678/695 passed; 17 failed (also reproduced on alpha.18) |
+The acceptance register and regression results describe different scopes. These are historical source-release records, **not fresh GitHub CI results**.
+
+| Check | Recorded alpha.19 result |
+| :--- | :--- |
+| Targeted regression | 91/91 passing |
+| Full suite | 678/695 passing; 17 failed (also reproduced on alpha.18) |
 | Build, lint, typecheck | Passed |
-| FastAPI live fixture | Passed |
-| Real Chromium verification | Blocked by missing browser binary |
+| Live FastAPI/Uvicorn fixture | Passed |
+| Real Chromium verification | Blocked in the recorded environment |
 | Desktop installation, live providers, production certification | Not verified |
 
 ```bash
@@ -188,17 +148,35 @@ npm test
 npm run acceptance
 ```
 
-Do not treat a passing targeted suite as full release acceptance. Review [security boundaries](SECURITY.md) before running untrusted code or processing sensitive data.
+[Alpha.19 evidence and limits](ALPHA19-APPLICATION-RUNTIME.md) · [5.29 acceptance register](docs/ACCEPTANCE-5.29.md) · [Feature matrix](FEATURE-MATRIX.md)
 
-## Documentation and contribution
+## Documentation
 
-[Architecture](ARCHITECTURE.md) · [SDK](docs/AGENCY.md) · [Feature matrix](FEATURE-MATRIX.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Changelog](CHANGES.md) · [Contributing](CONTRIBUTING.md) · [Original alpha.19 README and batch history](README.alpha19-original.md)
+| Start here | Project reference |
+| :--- | :--- |
+| [SDK and developer guide](docs/AGENCY.md) | [Architecture](ARCHITECTURE.md) |
+| [Installation and runtime manager](ALPHA19-APPLICATION-RUNTIME.md) | [Feature matrix](FEATURE-MATRIX.md) |
+| [Ground Zerro research](ground-zerro/README.md) | [Roadmap](ROADMAP.md) |
+| [Security boundaries](SECURITY.md) | [Changelog](CHANGES.md) |
+| [Contributing](CONTRIBUTING.md) | [Historical release archive](docs/HISTORY.md) |
+| [Brand system and asset guide](docs/GITHUB-BRAND-GUIDE.md) | [Founding manifesto](MANIFESTO.md) |
 
-Explore the source, run the offline examples, propose focused improvements and include reproducible evidence with contributions. Report issues with the version, environment, reproduction steps and sanitized logs.
+| Folder | Contents |
+| :--- | :--- |
+| `src/` | SDK, agent runtime, providers and Studio |
+| `ground-zerro/` | Research composition, missions, journals and application runtime |
+| `bin/` · `scripts/` | CLI, installation, build and verification |
+| `examples/` · `extensions/` | Integration and offline demonstrations |
+| `test/` | Regression tests |
+| `docs/` · `assets/` | Canonical guides, evidence and visual identity |
 
-## License and commercial opportunities
+## License
 
-PromptWorks is source-available under the [PromptWorks Dual License v1.0](LICENSE), not an OSI open-source license. Personal, research and educational use and non-commercial redistribution are permitted subject to the license terms. Commercial use requires a separate PromptWorks Commercial License. Review the license before building a commercial product or offering hosted services.
+PromptWorks is **source-available** under the [PromptWorks Dual License v1.0](LICENSE), not an OSI open-source license. Personal, research and educational use and non-commercial redistribution are permitted subject to the license terms. Commercial use requires a separate PromptWorks Commercial License.
 
-<p align="center"><img src="assets/branding/mascot.webp" alt="AGI-G0 mascot" width="180" /></p>
-<p align="center"><strong>PromptWorks — Build the intelligence behind your next idea.</strong><br/>Created by Antonio · Powered by AGI-G0</p>
+<div align="center">
+<img src="assets/branding/mascot.webp" width="145" alt="Agent G0 mascot, promotional artwork">
+
+**PromptWorks Agency** · Built by Antonio · Powered by AGI-G0
+
+</div>

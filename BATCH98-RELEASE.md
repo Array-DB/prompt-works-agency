@@ -1,6 +1,0 @@
-# Batch 98 — managed deployment candidate
-Run from a freshly extracted trusted archive as a regular Linux desktop user:
-
-    npm run studio:deploy
-
-This stages a separate release under the XDG data directory, installs dependencies before stopping Studio, and registers the existing GNOME launcher against the staged release. No sudo or autostart. The current and previous symlinks track managed releases; launchers point to the registered release itself. Keep old releases until verified. First migration from an unmanaged installation has no automatic rollback target; retain the old source and use its launcher installer if necessary. Subsequent managed upgrades can use `npm run studio:rollback`. Use `npm run studio:deployment-status` to inspect paths. Rollback does not restore user data or reverse schema changes. Failed staging directories are retained. Do not deploy from a working tree containing secrets or local data: the source tree is copied except node_modules and .git. Do not run competing launcher installers during deployment. A stale deployment lock after interruption requires manual inspection before removal. No live GNOME or npm installation was verified in this environment. Existing desktop tests passed 8/8; new deployment script syntax checked. Production certification remains blocked.

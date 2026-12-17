@@ -1,7 +1,0 @@
-# Batch 52 — Security & Governance Review
-
-Four defensive regression tests in `ground-zerro/security-boundaries.test.mjs` use isolated temporary registries and a benign notebook project. They check that journal text does not confer authorization, project and revision authorization tampering is rejected without rewriting records, and changing a returned inspection object does not mutate persistent storage.
-
-Fresh Node.js 22.16.0 G0 suite: 144 passed, 0 failed, 0 skipped or cancelled. See `ground-zerro/verification/g052-tests.log`.
-
-Existing governance tests cover reviewer identity, denial of wrong roles and invalid tokens, duplicate credential hashes, audit failure before dispatch, expiry and revocation. These are local tests, not independent security certification. The Journals report intentionally exposes project titles; original body and checkpoint notes are excluded from that report, but generated Obsidian snapshots can contain checkpoint notes. Registry files contain original text. Hashes are not signatures and local filesystem access remains a trust boundary. Revocation is in-memory. No live HTTP or browser checks, dependency installation, full-framework verification or penetration testing were performed in this batch. No production code, permissions or acceptance register changed. Stable release remains blocked according to the prior acceptance checkpoint; not freshly reassessed.

@@ -45,7 +45,7 @@ Agency Studio now exposes read-only Motor, inheritance and historical developer 
 
 ## Batch 12
 
-Run `npm run g0:acceptance` to reconcile the original baseline and formal register without modifying decisions. See `BATCH12-ACCEPTANCE.md` for the open backlog.
+Run `npm run g0:acceptance` to reconcile the original baseline and formal register without modifying decisions. See [BATCH12-ACCEPTANCE.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/ground-zerro/BATCH12-ACCEPTANCE.md) for the open backlog.
 
 ## Batch 13 — Talent discovery foundation
 
@@ -74,10 +74,10 @@ Limits: 1000 events, 16 MiB journal, one writer, replay on each mutation. Raw ex
 Inspect recorded nodes, add/remove typed pathways, validate immediate acyclicity, reset and export local JSON drafts. Refresh or token changes discard drafts. No server writes, execution or approval. Browser interaction not verified.
 
 ## Batch 20
-See [verification report](../BATCH20-VERIFICATION.md). Stable release remains blocked.
+See [verification report](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH20-VERIFICATION.md). Stable release remains blocked.
 
 ## Batch 21 — regression triage
-Run `node ground-zerro/regression-triage.mjs` for read-only dependency preflight and historical failure inventory. See BATCH21-TRIAGE.md. Dependency recovery remains blocked; no acceptance promotion.
+Run `node ground-zerro/regression-triage.mjs` for read-only dependency preflight and historical failure inventory. See [BATCH21-TRIAGE.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH21-TRIAGE.md). Dependency recovery remains blocked; no acceptance promotion.
 
 ## Batch 22 — Cross-subsystem integration
 
@@ -87,35 +87,35 @@ Run `node ground-zerro/regression-triage.mjs` for read-only dependency preflight
 `createGovernance({directory, principals})` provides trusted-host wrappers for integration execution and capability review. Principals have unique IDs, roles (`operator` or `reviewer`) and SHA-256 token hashes. Provision random 32-byte tokens externally; never commit plaintext credentials. `run(credentials, options)` fixes the execution directory beneath the configured governance directory; `review(credentials, session, id, reason)` binds reviewer identity to the authenticated principal. Audit decisions precede dispatch and completion records follow it. Raw engines remain callable by trusted code; this is not a network authentication service or sandbox. Audit files are not tamper-proof; a completion audit failure cannot roll back prior effects. No automatic promotion or acceptance changes. Run `npm run g0:test`.
 
 ## Batch 24
-Persistent single-writer scheduler: see ../BATCH24-SCHEDULER.md.
+Persistent single-writer scheduler: see [../BATCH24-SCHEDULER.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH24-SCHEDULER.md).
 
 ## Batch 25
-Evidence-derived workforce ranking is opt-in via `metricSource: "history"`. See [Batch 25 evaluation](../BATCH25-EVALUATION.md).
+Evidence-derived workforce ranking is opt-in via `metricSource: "history"`. See [Batch 25 evaluation](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH25-EVALUATION.md).
 
 Batch 26: read-only operational summaries in authenticated Studio overview. Default scheduler path ground-zerro-data/scheduler; governance path ground-zerro-data/governance. No dispatch controls. Journal evaluation is descriptive, not independently verified.
 
 ## Batch 27
 
-See [hardening notes](../BATCH27-HARDENING.md). Bounded storage reads, queue validation and journal evidence consistency checks; no new dependencies.
+See [hardening notes](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH27-HARDENING.md). Bounded storage reads, queue validation and journal evidence consistency checks; no new dependencies.
 
 ## Batch 28
-Release-readiness evidence and reproduction instructions: ../BATCH28-RELEASE.md. Stable release remains blocked.
+Release-readiness evidence and reproduction instructions: [../BATCH28-RELEASE.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH28-RELEASE.md). Stable release remains blocked.
 
 ## Batch 29
-See ../BATCH29-INSTALL.md and run `node ground-zerro/verify-install.mjs` for gated verification.
+See [../BATCH29-INSTALL.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH29-INSTALL.md) and run `node ground-zerro/verify-install.mjs` for gated verification.
 
 ## Batch 30
-Real authenticated lifecycle regression: see ../BATCH30-AUTHENTICATED-INTEGRATION.md.
+Real authenticated lifecycle regression: see [../BATCH30-AUTHENTICATED-INTEGRATION.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH30-AUTHENTICATED-INTEGRATION.md).
 
-Batch 31: standalone transaction journal foundation; see ../BATCH31-TRANSACTIONS.md.
+Batch 31: standalone transaction journal foundation; see [../BATCH31-TRANSACTIONS.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH31-TRANSACTIONS.md).
 
-Batch 31.1: scheduler journal integration and explicit uncertain retry acknowledgment; see BATCH31.1-RECOVERY.md.
+Batch 31.1: scheduler journal integration and explicit uncertain retry acknowledgment; see [BATCH31.1-RECOVERY.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH31.1-RECOVERY.md).
 
 ## Batch 32
-Optional credential expiration and trusted-host in-memory revocation. See ../BATCH32-GOVERNANCE.md for limitations.
+Optional credential expiration and trusted-host in-memory revocation. See [../BATCH32-GOVERNANCE.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH32-GOVERNANCE.md) for limitations.
 
 ## Batch 33
-See [evidence provenance foundation](../BATCH33-EVIDENCE.md). Optional offline evidence commitments and comparative evaluation; independence remains unverified.
+See [evidence provenance foundation](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH33-EVIDENCE.md). Optional offline evidence commitments and comparative evaluation; independence remains unverified.
 
 ## Batch 34
-Reference-led Agency Studio dashboard and read-only transaction inspection. See BATCH34-STUDIO.md.
+Reference-led Agency Studio dashboard and read-only transaction inspection. See [BATCH34-STUDIO.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/BATCH34-STUDIO.md).

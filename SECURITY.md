@@ -21,7 +21,7 @@ Optional Foundation `inferenceBudget` integrates `InferenceBudget` with every Ag
 
 ## 5.21 operating limits
 
-Keep the research directory private and local. Use one trusted host. Back up only after shutdown. ProjectEditor assumes trusted parent directories and cannot prevent concurrent filesystem substitution. Review every proposed edit and generated test before execution. Browser read requires a host-controlled origin policy and independent network egress controls. Never grant untrusted callers authority to configure routes, origins or confirmations. See docs/RELEASE-5.21.0-alpha.1.md for outstanding checks.
+Keep the research directory private and local. Use one trusted host. Back up only after shutdown. ProjectEditor assumes trusted parent directories and cannot prevent concurrent filesystem substitution. Review every proposed edit and generated test before execution. Browser read requires a host-controlled origin policy and independent network egress controls. Never grant untrusted callers authority to configure routes, origins or confirmations. See [docs/RELEASE-5.21.0-alpha.1.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/RELEASE-5.21.0-alpha.1.md) for outstanding checks.
 
 ## 5.23 cancellation boundaries
 

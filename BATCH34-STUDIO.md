@@ -1,3 +1,0 @@
-# Batch 34 — Agency Studio visual integration
-
-The supplied concept is retained in docs/design/agency-studio-reference.png. The dashboard uses original team and guide artwork, responsive HTML/CSS, existing authenticated overview, and read-only transaction summaries. Existing controls and authorization remain unchanged. No new mutation endpoints or execution privileges. Counts reflect recorded data, not health checks. Historical acceptance is explicitly labeled. Transaction snapshots are not atomic with queue snapshots. No external dependencies added. Ground Zerro tests: 73 passed. Syntax checks passed. Browser screenshot attempt timed out; pixel-level equivalence and authenticated browser workflows are not verified. Full framework regression remains outstanding.

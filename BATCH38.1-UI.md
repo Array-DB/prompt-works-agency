@@ -1,2 +1,0 @@
-# Batch 38.1 — UI correction
-Original clover and architecture logos unchanged. New cube emblem and three original mascot images in drawer. Existing icon routes prefer installed Lucide SVGs, otherwise use bundled custom outline fallbacks. Logo toggles fixed drawer; content translates without resizing. Escape and route selection close drawer. Matrix minimum width removed. 99 G0 tests passed; browser layout not verified. No dependency or authorization changes.
