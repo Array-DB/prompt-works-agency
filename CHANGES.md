@@ -1,3 +1,10 @@
+## Documentation and visual identity refresh (no version change)
+
+- Consolidated obsolete Markdown snapshots into [the commit-pinned historical index](docs/HISTORY.md); current runtime guidance and acceptance inputs remain in place.
+- Refreshed the repository homepage, visual identity guide, conceptual system map and historical release-evidence chart. No runtime, license, dependency or feature-status changes.
+
+Historical entries below describe their original releases; some filenames now live in the [archive](docs/HISTORY.md).
+
 ## 5.30.0-alpha.19 — Application Runtime Manager (Batch 112)
 
 - Discover supported application entry points in validated mission workspaces and explicitly launch from Mission Control.
@@ -707,7 +714,7 @@ Run `npm run studio -- --offline`, open http://127.0.0.1:8765 and enter the sess
 
 ## 4.2.0-alpha.1 — Audit baseline
 
-See `docs/FEATURE-AUDIT-4.2.md` and `docs/INTEGRATION-AUDIT-4.2.md`. Targeted source reassessment and completion gates; no runtime changes.
+See [docs/FEATURE-AUDIT-4.2.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/FEATURE-AUDIT-4.2.md) and [docs/INTEGRATION-AUDIT-4.2.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/INTEGRATION-AUDIT-4.2.md). Targeted source reassessment and completion gates; no runtime changes.
 
 ## v4.3.0-alpha.1 — Unified Agency Foundation
 

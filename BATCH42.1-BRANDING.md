@@ -1,2 +1,0 @@
-# Batch 42.1 — Header branding
-Adds the supplied Neon Logo as assets/Neon_Logo.png, preserving its alpha channel. The existing cube emblem and new motor emblem share a flex group after the connection control, using the existing responsive icon sizes. Existing static asset routing serves the new PNG. No execution or authorization changes. G0 regression suite: 119 passed. Browser visual verification not performed.

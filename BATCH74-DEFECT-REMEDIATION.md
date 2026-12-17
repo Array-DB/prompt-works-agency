@@ -1,4 +1,0 @@
-# Batch 74 — Evidence collector timeout
-Batch 73 collector invoked checks without a deadline. A stalled check could prevent the summary from being produced. Batch 74 wraps each check with GNU timeout, default 120 seconds, configurable via G0_CHECK_TIMEOUT (1–9999 seconds), with a five-second kill grace. A timed-out check normally records 124; forced termination may record 137. Other checks continue. This does not guarantee termination of detached descendants. Linux/GNU coreutils required.
-
-A disposable fixture simulates a slow npm check, verifies timeout 124, subsequent acceptance check and unchanged lockfile. Dedicated test 1/1; G0 suite 154/154. No production changes or formal acceptance promotion. Actual Manjaro, full framework and live Studio verification remain pending. The timeout fixture verifies the corrected behavior; no pre-patch execution was performed.

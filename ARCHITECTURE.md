@@ -32,13 +32,13 @@ Terminal jobs clear stored objectives on completion or cancellation; interrupted
 
 ## 5.19.0-alpha.1
 
-Research Studio passes the same Ground Zerro knowledge store to authenticated document handlers only when explicitly enabled. Workflow summaries read the existing final snapshot directory and return IDs and states. Definitions use an append-only version key in SQLite. Host capabilities remain runtime-only. Durable retry commits parent and child before dispatch. Legacy CLI execution still requires parity review. See docs/RELEASE-5.19.0-alpha.1.md.
+Research Studio passes the same Ground Zerro knowledge store to authenticated document handlers only when explicitly enabled. Workflow summaries read the existing final snapshot directory and return IDs and states. Definitions use an append-only version key in SQLite. Host capabilities remain runtime-only. Durable retry commits parent and child before dispatch. Legacy CLI execution still requires parity review. See [docs/RELEASE-5.19.0-alpha.1.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/RELEASE-5.19.0-alpha.1.md).
 
 ## 5.20.0-alpha.1
 
 Ground Zerro passes workflowFile to Foundation. The optional journal schedules validated YAML through the existing WorkflowEngine, using a SQLite row to persist attempt outcomes before acknowledging completion. Claims, approval decisions and final snapshot publication are separate durability boundaries. Journal recovery requires explicit host confirmation. Direct workflows.run remains the compatible non-journaled entry point. Queue jobs and workflow attempts supply UUID correlation IDs to runtime traces.
 
-Private and shared memory stores register SQLite functions on each connection. AES-GCM authenticates record ID, owner or team, kind or author and field name. Maintenance retains original ciphertext for stale-plan checks and uses the decoded content for deduplication and vector invalidation. The independent KnowledgeBase uses an FTS5 trigram index when available, paginated scanning otherwise, and optional source validation before returning a research answer. See docs/RELEASE-5.20.0-alpha.1.md for limitations.
+Private and shared memory stores register SQLite functions on each connection. AES-GCM authenticates record ID, owner or team, kind or author and field name. Maintenance retains original ciphertext for stale-plan checks and uses the decoded content for deduplication and vector invalidation. The independent KnowledgeBase uses an FTS5 trigram index when available, paginated scanning otherwise, and optional source validation before returning a research answer. See [docs/RELEASE-5.20.0-alpha.1.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/RELEASE-5.20.0-alpha.1.md) for limitations.
 
 ## 5.21 runtime boundaries
 

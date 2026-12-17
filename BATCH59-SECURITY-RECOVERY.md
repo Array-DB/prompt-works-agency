@@ -1,5 +1,0 @@
-# Batch 59 — Security and recovery review
-
-Three new isolated tests in `ground-zerro/recovery-boundaries.test.mjs` cover locked continuity reporting, malformed continuity preservation and lock cleanup, and reporting without continuity configuration. All 147 G0 tests passed under Node 22.16.0 (2558.099768 ms). See `ground-zerro/verification/g059-tests.log`.
-
-Production source, dependencies and authorization policies are unchanged. Existing lifecycle tests cover stale revisions, source preservation and exclusion of checkpoint notes from Studio reports. Generated Obsidian snapshots intentionally contain checkpoint notes; protect the vault accordingly. Project titles are visible in reports. Checksums are not signatures. Exclusive locks and atomic file replacement do not establish crash durability, cross-registry atomicity or isolation from a privileged local writer. Restoration in the new test uses a saved fixture, not an automatic recovery feature. Live HTTP/browser, actual process interruption, power loss and independent security assessment remain unverified. No acceptance promotions; Beta remains blocked. Use STUDIO_PORT=0 for startup.

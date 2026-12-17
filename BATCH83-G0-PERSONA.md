@@ -1,3 +1,0 @@
-# Batch 83 — Agent G0 local persona (experimental)
-
-Install and start Ollama locally, then run `ollama pull qwen2.5-coder:7b`. Start Studio using the existing `npm run studio` command and connect with its session token. Ask Chat uses a fixed loopback Ollama endpoint, CPU-only inference, 4096 context and 768 output tokens. Ctrl+Enter sends; Clear chat clears browser conversation history. No tools or cloud fallback. The last three exchanges are sent with each request, truncated to 2000 characters each. Long inputs may exceed model context. Responses are plain text. The existing task runtime is unchanged. No live model or browser validation was performed; focused mocked tests and syntax checks only. Offline Studio's task mock does not mock this new local chat endpoint.

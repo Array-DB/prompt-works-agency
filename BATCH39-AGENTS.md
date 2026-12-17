@@ -1,3 +1,0 @@
-# Batch 39 — Specialized Agent Registry
-
-Read-only, file-backed catalog of twelve declared planning specializations. Run `node examples/list-agents.mjs` to inspect. Optional argument: trusted local JSON catalog path. Profiles are bounded and validated; unknown fields, duplicate identities and self-asserted permissions/evidence are rejected. Query results are detached copies. No executable agents, authorization, automatic selection, evidence promotion or UI changes are introduced. Catalog editing is manual; no transactional writer or evidence review workflow is provided. Existing UI retains Batch 38.2 label. G0 regression: 104 passed, see verification/g039-tests.log under ground-zerro. Full framework and browser checks not run.

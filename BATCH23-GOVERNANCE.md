@@ -1,3 +1,0 @@
-# Batch 23 — Authenticated Governance & Permissions
-
-Local bearer-token authentication and role-specific wrappers for integration and review. Trusted host must provision high-entropy tokens and keep raw engines and session objects inaccessible to untrusted callers. No token issuance, expiry, revocation, network endpoint, rate limiting, or tamper-resistant audit storage. Review test uses a stub session; existing integration tests exercise the real engines separately. Dependency recovery, browser verification and full regression remain outstanding. Historical acceptance unchanged (90 accepted, 41 open).

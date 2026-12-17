@@ -1,2 +1,0 @@
-# Batch 34.1 — Branding
-Install the local icon package with `npm install --save-exact lucide-static@0.468.0` before starting Studio. The registry was unavailable in the build environment; package installation and lockfile update must be performed locally. SVGs are served from a fixed allowlist; no CDN. Original logo is included. Startup defaults to an OS-assigned loopback port; optionally set STUDIO_PORT. Ground Zerro tests: 73 passed. Browser verification pending.

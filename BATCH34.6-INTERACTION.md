@@ -1,2 +1,0 @@
-# Batch 34.5–34.6
-Nine native cube buttons inspect authenticated overview checkpoint cells. Five native motor buttons inspect the central runtime checkpoint or explicitly report unmapped satellites. CSS animation is local only, with speed selection, reset, pathway toggle and reduced-motion support. No execution endpoints added. Token changes and request failures clear new inspector evidence. R1–R4 are provisional visual identifiers. Browser interaction and pixel accuracy remain unverified. Existing 73 tests pass; no new browser tests run.

@@ -1,2 +1,0 @@
-# Batch 99 — Journals desktop integration
-Explicit setup/import from authenticated desktop Studio for the dedicated default vault. Existing notes are preserved. Custom registry configurations retain the manual workflow. The open link uses an absolute note path, not a guessed vault name. Obsidian may still require opening the folder as a vault once. No background sync, snapshot publication or execution authorization. Live GNOME/Obsidian verification outstanding.

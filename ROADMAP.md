@@ -139,7 +139,7 @@ Run `npm run studio -- --offline`, open http://127.0.0.1:8765 and enter the sess
 
 ## 4.2.0-alpha.1 — Audit baseline
 
-See `docs/FEATURE-AUDIT-4.2.md` and `docs/INTEGRATION-AUDIT-4.2.md`. Targeted source reassessment and completion gates; no runtime changes.
+See [docs/FEATURE-AUDIT-4.2.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/FEATURE-AUDIT-4.2.md) and [docs/INTEGRATION-AUDIT-4.2.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/INTEGRATION-AUDIT-4.2.md). Targeted source reassessment and completion gates; no runtime changes.
 
 ## v4.3.0-alpha.1 — Unified Agency Foundation
 
@@ -164,7 +164,7 @@ See `docs/GROUND-ZERRO.md` for the integrated research SDK and limitations. Feat
 
 ## Mandatory completion program
 
-See [FEATURE-COMPLETION](docs/FEATURE-COMPLETION.md). All 131 original requirements remain mandatory; acceptance gates take precedence over research expansion.
+See [FEATURE-COMPLETION](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/FEATURE-COMPLETION.md). All 131 original requirements remain mandatory; acceptance gates take precedence over research expansion.
 
 5.7.0-alpha.1: initial security completion increment delivered; OS isolation and other acceptance gates remain open. Next workstream: Agency Core, without closing security backlog.
 
@@ -189,19 +189,19 @@ Eight-milestone batches replace five. AgentDirectory supports durable tool-free 
 `MemoryEngine(agency, teams, {directory, provider, guard, retention})` composes private and shared memory, hybrid retrieval and retention in one SQLite file. Use `forAgent(id)` or `forMember(team,id)` for guarded handles, and `search(id,{query,hybrid:true})` for optional embedding retrieval. `ollamaEmbeddings({model,dimensions})` uses the fixed local Ollama endpoint; model installation and live service are required. Shared grants remain explicit and session-local. `maintain()` previews configured retention rules; `maintain({confirm:true})` recomputes and applies them, without a background scheduler. Duplicate deletion now checks the surviving anchor inside the transaction. Ground Zerro owns the composed engine and exposes `memoryEngine` alongside existing memory, experience and adaptive services; raw trusted-host interfaces remain available. Persistent Studio automatically displays recent per-agent record counts (up to 100 records per agent), not content. Studio does not automatically record task memory. Eight new tests passed, 271 total using recovered dependencies. Live Ollama, clean installation, browser rendering and independent security review remain unverified. No formal feature acceptance changes.
 
 ## 5.13.0-alpha.1 — Integration development snapshot
-Opt-in research Studio composition; see docs/RELEASE-5.13.0-alpha.1.md. This snapshot does not complete the planned Knowledge workstream or any formal acceptance gate.
+Opt-in research Studio composition; see [docs/RELEASE-5.13.0-alpha.1.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/RELEASE-5.13.0-alpha.1.md). This snapshot does not complete the planned Knowledge workstream or any formal acceptance gate.
 
 ## 5.13.0-alpha.2 — Knowledge integration
-Persistent opt-in embedding cache, document inventory and explicit governed research retrieval. See docs/RELEASE-5.13.0-alpha.2.md. Acceptance gates remain open.
+Persistent opt-in embedding cache, document inventory and explicit governed research retrieval. See [docs/RELEASE-5.13.0-alpha.2.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/RELEASE-5.13.0-alpha.2.md). Acceptance gates remain open.
 
 ## 5.14.0-alpha.1 — Protocol compatibility increment
-Legacy context discovery now supports AGENTS.md as a third fallback. See docs/RELEASE-5.14.0-alpha.1.md. Protocol acceptance remains pending.
+Legacy context discovery now supports AGENTS.md as a third fallback. See [docs/RELEASE-5.14.0-alpha.1.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/RELEASE-5.14.0-alpha.1.md). Protocol acceptance remains pending.
 
 ## v5.15.0-alpha.1 — Workflow persistence increment
 Foundation accepts optional workflowStore and workflowCheckpointStore. Ground Zerro supplies separate SnapshotStore directories for final reports and attempt checkpoints. Unexpected gateway exceptions are recorded without automatic retry. Checkpoints are diagnostic snapshots, not resumable execution state. Scheduling and automatic recovery remain outstanding.
 
 ### v5.16.0-alpha.1 increment
-Developer lexical search and npm lockfile inspection added; candidate evidence for 06.08 and 06.15. Semantic indexing, verified generated changes, live GitHub and LSP integration remain pending. See docs/RELEASE-5.16.0-alpha.1.md.
+Developer lexical search and npm lockfile inspection added; candidate evidence for 06.08 and 06.15. Semantic indexing, verified generated changes, live GitHub and LSP integration remain pending. See [docs/RELEASE-5.16.0-alpha.1.md](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/RELEASE-5.16.0-alpha.1.md).
 
 ### v5.17.0-alpha.1
 Authenticated task inventory and local JavaScript client with TypeScript declarations. Candidate evidence only; browser, editor, headless and typed compilation acceptance remain pending.

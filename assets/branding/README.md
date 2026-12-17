@@ -1,15 +1,13 @@
-# Prompt Works Agency branding
+# PromptWorks branding assets
 
-Black, metallic gold and neon cyan. Artwork supplied by the project owner. Illustrations are promotional, not interface screenshots.
+Black graphite, metallic gold and cyan. Owner-supplied artwork is promotional, except for explicitly identified screenshots in the separate showcase directory.
 
-| Asset | Suggested use |
-| --- | --- |
-| [hero-banner.webp](hero-banner.webp) | README header |
-| [mascot.webp](mascot.webp) | Repository avatar |
-| [command-center.webp](command-center.webp) | Social preview source |
-| [agency-team.webp](agency-team.webp) | Team illustration |
-| [agent-team.webp](agent-team.webp) | Alternate team banner |
-| [developer-agent.webp](developer-agent.webp) | Developer illustration |
-| [studio-banner.webp](studio-banner.webp) | Alternate wide banner |
+Start with the [visual identity and asset guide](../../docs/GITHUB-BRAND-GUIDE.md). It documents where to use the available artwork, screenshots, icons, diagram and chart.
 
-Existing application icons remain unchanged.
+- [Agency team hero](../github-showcase/agency-team-new.webp)
+- [CLI banner](hero-banner.webp)
+- [Agent G0 mascot](mascot.webp)
+- [Repository architecture](repository-architecture.svg)
+- [Historical release evidence](repository-release-evidence.svg)
+
+Existing application icons and artwork are unchanged.

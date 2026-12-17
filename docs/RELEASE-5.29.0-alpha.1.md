@@ -1,8 +1,8 @@
 # Prompt Works Agency 5.29.0-alpha.1
 
 Development prerelease · 90 of 131 requirements accepted · 41 open.
-[Engineering register](ACCEPTANCE-5.29.md) · [Test logs](checks-5.29/) ·
-[Prior operator and migration guide](RELEASE-5.28.0-alpha.1.md)
+[Engineering register](ACCEPTANCE-5.29.md) · Test logs referenced by the original release archive (not checked into this GitHub tree) ·
+[Prior operator and migration guide](https://github.com/Array-DB/prompt-works-agency/blob/90cb548f28232a372993996cc20b1de158b9504e/docs/RELEASE-5.28.0-alpha.1.md)
 
 ## Install and start
 
@@ -74,20 +74,20 @@ model files are separate from that audit and are not redistributed.
 The 15 decisions added since 5.28 cover 01.07, 02.01, 03.10, 04.03, 04.06,
 04.07, 04.09, 04.11, 05.04, 06.07, 08.05, 08.06, 08.07, 08.11 and 11.10.
 
-- [Search](checks-5.29/live-search.log) records three GitHub and three Hub
+- Search (historical archive log: `checks-5.29/live-search.log`; not present in this GitHub tree) records three GitHub and three Hub
   results plus the public nodejs/node branch and observed commit.
-- [Provider run](checks-5.29/live-providers.log) records real Qwen and SmolLM
+- Provider run (historical archive log: `checks-5.29/live-providers.log`; not present in this GitHub tree) records real Qwen and SmolLM
   inference, 401 denial, model pins and actual server stop/restart. These are
   local compatible servers. No hosted account, cost or billing proof follows.
-- [Planning](checks-5.29/live-planning.log) records the generated graph.
+- Planning (historical archive log: `checks-5.29/live-planning.log`; not present in this GitHub tree) records the generated graph.
   Review confirmed one schema prerequisite, two independent implementation
   and malformed-input testing branches, and a release decision joining both
   within eight steps. The graph did not execute. Earlier malformed, cyclic
   and duplicate-ID attempts remain recorded. One benchmark does not establish
   general model reliability.
-- [Embeddings](checks-5.29/live-embeddings.log) reports 12/12 top-ranked
+- Embeddings (historical archive log: `checks-5.29/live-embeddings.log`; not present in this GitHub tree) reports 12/12 top-ranked
   matches for both memory and documents before and after reopening. This
-  is a small authored English sample. [RAG](checks-5.29/live-rag.log)
+  is a small authored English sample. RAG (historical archive log: `checks-5.29/live-rag.log`; not present in this GitHub tree)
   returned the correct locker and citation from two records, then denied the
   deleted citation. Earlier failed attempts are included alongside the logs.
 - The initial manager regression came from private fields on prototype-based
