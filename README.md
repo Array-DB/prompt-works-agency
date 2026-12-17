@@ -33,10 +33,10 @@ PromptWorks is a **source-available agentic development framework** for develope
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="assets/branding/agent-g0.webp" width="66" alt="Agent G0"><br><b>Agent G0</b><br>Mission Commander</td>
-<td align="center" width="25%"><img src="src/agency/studio/icons/network.svg" width="29" alt=""><br><b>12</b><br>Planning specialists</td>
-<td align="center" width="25%"><img src="src/agency/studio/icons/code.svg" width="29" alt=""><br><b>3</b><br>Built-in SDK agents</td>
-<td align="center" width="25%"><img src="src/agency/studio/icons/search.svg" width="29" alt=""><br><b>6</b><br>Search adapters</td>
+<td align="center" width="25%"><img src="assets/branding/agent-g0.webp" height="120" alt="Agent G0 — Mission Commander"><br><b>Agent G0</b><br>Mission Commander</td>
+<td align="center" width="25%"><img src="assets/branding/agent-planning.webp" height="120" alt="Robot strategist with a holographic planning blueprint"><br><b>12</b><br>Planning specialists</td>
+<td align="center" width="25%"><img src="assets/branding/agent-sdk.webp" height="120" alt="Robot developer holding a holographic code panel"><br><b>3</b><br>Built-in SDK agents</td>
+<td align="center" width="25%"><img src="assets/branding/agent-search.webp" height="120" alt="Robot detective with a holographic magnifying glass"><br><b>6</b><br>Search adapters</td>
 </tr>
 </table>
 
