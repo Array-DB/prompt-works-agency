@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/github-showcase/agency-team-new.webp" alt="PromptWorks Agency" width="100%" /></p>
 <h1 align="center">PromptWorks Framework</h1>
 <p align="center"><strong>Build agents. Assemble workforces. Turn ideas into working software.</strong></p>
-<p align="center">Prompt Works Agency · Powered by AGI-G0 · Created by Antonio</p>
+<p align="center">Prompt Works Agency · Powered by AGI-G0 · Created by Array</p>
 <p align="center"><img src="https://img.shields.io/badge/version-5.30.0--alpha.19-00CFE8" alt="Version" /> <img src="https://img.shields.io/badge/status-development%20alpha-yellow" alt="Alpha" /> <img src="https://img.shields.io/badge/Node.js-24-339933" alt="Node 24 recommended" /> <a href="LICENSE"><img src="https://img.shields.io/badge/license-PromptWorks%20Dual%20v1.0-blue" alt="License" /></a></p>
 <p align="center"><a href="#what-can-you-build">Build with PromptWorks</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="#release-status">Release status</a></p>
 
